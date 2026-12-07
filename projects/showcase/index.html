@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'">
+  <title>Що вміє сучасний сайт — живе демо</title>
+  <meta name="description" content="Інтерактивна демо-сторінка: запис на прийом, кошик замовлення, форма з перевіркою, темна тема та інше — усе можна спробувати.">
+  <meta name="theme-color" content="#F3EFE7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#demos">Перейти до демо</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="nav__brand" href="../../">← Портфоліо</a>
+      <span class="nav__tag">Живе демо</span>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Змінити тему">
+        <span class="theme-btn__dot" aria-hidden="true"></span><span data-theme-label>Темна тема</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <canvas class="hero__dots" aria-hidden="true"></canvas>
+      <div class="wrap hero__in">
+        <p class="eyebrow">Демо-сторінка · грудень 2026</p>
+        <h1 class="hero__title">Що вміє сучасний сайт.<br><span>Не читайте — натискайте.</span></h1>
+        <p class="hero__lead">Тут зібрано те, що я можу додати на сайт вашого бізнесу: запис клієнтів, кошик замовлення, форму, яка не дає помилитися, темну тему. Кожен блок нижче працює по-справжньому.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#demos">Спробувати</a>
+          <a class="btn btn--ghost" href="https://t.me/AWDBerd" target="_blank" rel="noopener">Написати в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live stats -->
+    <section class="stats" aria-label="Цифри цієї сторінки">
+      <div class="wrap stats__grid">
+        <div class="stat reveal"><b data-count="load" data-suffix=" с">0</b><span>завантаження цієї сторінки на вашому пристрої</span></div>
+        <div class="stat reveal"><b data-count="weight" data-suffix=" КБ">0</b><span>важить уся сторінка разом зі шрифтами</span></div>
+        <div class="stat reveal"><b data-count="libs">0</b><span>сторонніх бібліотек — чистий HTML, CSS і JS</span></div>
+        <div class="stat reveal"><b data-count="width" data-suffix=" px">0</b><span>ширина вашого екрана — сторінка підлаштовується</span></div>
+      </div>
+    </section>
+
+    <!-- Demos -->
+    <section class="demos" id="demos">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">01 — Інтерактив</p>
+          <h2>Шість речей, які продають за вас</h2>
+        </header>
+
+        <div class="grid">
+          <!-- Booking -->
+          <article class="card card--wide reveal" aria-labelledby="t-book">
+            <div class="card__head">
+              <h3 id="t-book">Онлайн-запис</h3>
+              <p>Для барбершопу, салону, клініки. Клієнт сам обирає день і час — без дзвінків.</p>
+            </div>
+            <div class="book">
+              <div class="book__days" role="radiogroup" aria-label="День" data-days></div>
+              <div class="book__slots" role="radiogroup" aria-label="Час" data-slots></div>
+              <div class="book__foot">
+                <p class="book__summary" data-book-summary aria-live="polite">Оберіть день і час</p>
+                <button class="btn btn--accent" type="button" data-book-confirm disabled>Записатися</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cart -->
+          <article class="card reveal" aria-labelledby="t-cart">
+            <div class="card__head">
+              <h3 id="t-cart">Замовлення з меню</h3>
+              <p>Кав’ярня чи доставка: додайте страви — сума рахується одразу.</p>
+            </div>
+            <ul class="menu" data-menu></ul>
+            <div class="cart">
+              <span>Разом: <b data-cart-total>0 грн</b></span>
+              <button class="btn btn--accent btn--sm" type="button" data-cart-order disabled>Замовити</button>
+            </div>
+          </article>
+
+          <!-- Form -->
+          <article class="card reveal" aria-labelledby="t-form">
+            <div class="card__head">
+              <h3 id="t-form">Форма без помилок</h3>
+              <p>Номер форматується сам, а підказка з’являється, поки людина ще пише.</p>
+            </div>
+            <form class="form" data-form novalidate>
+              <label class="field">
+                <span>Ім’я</span>
+                <input name="name" autocomplete="name" placeholder="Олена" required minlength="2">
+                <small data-err></small>
+              </label>
+              <label class="field">
+                <span>Телефон</span>
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+                <small data-err></small>
+              </label>
+              <button class="btn btn--accent" type="submit">Надіслати</button>
+              <p class="form__note">Демо: дані нікуди не відправляються.</p>
+            </form>
+          </article>
+
+          <!-- Before / after -->
+          <article class="card card--wide reveal" aria-labelledby="t-ba">
+            <div class="card__head">
+              <h3 id="t-ba">До і після</h3>
+              <p>Потягніть повзунок. Так можна показати ремонт, стрижку, чистку авто — або редизайн сайту.</p>
+            </div>
+            <div class="ba" data-ba>
+              <div class="ba__layer ba__old" aria-hidden="true">
+                <div class="old-site">
+                  <div class="old-site__bar">ЛАСКАВО ПРОСИМО НА НАШ САЙТ!!!</div>
+                  <div class="old-site__body">
+                    <div class="old-site__menu">Головна<br>Про нас<br>Послуги<br>Ціни<br>Контакти<br>Гостьова</div>
+                    <div class="old-site__text">Наша компанія працює на ринку з 2009 року та надає широкий спектр послуг. Для отримання детальної інформації телефонуйте за номером, вказаним у розділі «Контакти». Сайт найкраще переглядати в розширенні 1024×768.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ba__layer ba__new" aria-hidden="true">
+                <div class="new-site">
+                  <p class="new-site__title">Ремонт техніки за 1 день</p>
+                  <p class="new-site__sub">Діагностика безкоштовно. Гарантія 6 місяців.</p>
+                  <div class="new-site__row"><i>Записатися</i><u>Подзвонити</u></div>
+                </div>
+              </div>
+              <span class="ba__tag ba__tag--l" aria-hidden="true">До</span>
+              <span class="ba__tag ba__tag--r" aria-hidden="true">Після</span>
+              <span class="ba__handle" aria-hidden="true"></span>
+              <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Порівняння: до і після">
+            </div>
+          </article>
+
+          <!-- Theme -->
+          <article class="card reveal" aria-labelledby="t-theme">
+            <div class="card__head">
+              <h3 id="t-theme">Темна тема</h3>
+              <p>Сайт запам’ятовує вибір і поважає налаштування телефона. Перемкніть — зміниться вся сторінка.</p>
+            </div>
+            <button class="switch" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Темна тема">
+              <span class="switch__knob"></span>
+            </button>
+          </article>
+
+          <!-- FAQ -->
+          <article class="card reveal" aria-labelledby="t-faq">
+            <div class="card__head">
+              <h3 id="t-faq">Питання й відповіді</h3>
+              <p>Знімає типові запитання ще до дзвінка.</p>
+            </div>
+            <div class="faq">
+              <details name="faq" open><summary>Чи буде сайт працювати на телефоні?</summary><p>Так. Ця сторінка — приклад: змініть ширину вікна, і блоки перебудуються.</p></details>
+              <details name="faq"><summary>Чи зможу я сам міняти ціни?</summary><p>Так, можна зробити простий спосіб редагувати тексти й ціни без програміста.</p></details>
+              <details name="faq"><summary>Куди приходять заявки?</summary><p>На пошту або в Telegram — як вам зручніше.</p></details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="end">
+      <div class="wrap end__in reveal">
+        <h2>Хочете щось із цього на своєму сайті?</h2>
+        <p>Напишіть, чим займається ваш бізнес — підкажу, що з цього вам справді потрібно, а що зайве.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="https://t.me/AWDBerd" target="_blank" rel="noopener">Telegram @AWDBerd</a>
+          <a class="btn btn--ghost-inv" href="../../#contact">Залишити заявку</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">Арсеній Богун · веб-розробка для малого бізнесу</div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

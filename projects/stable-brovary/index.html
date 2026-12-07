@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stable Brovary — кінно-спортивна школа у Броварах</title>
+<meta name="description" content="Кінні прогулянки, тренування з верхової їзди, фотосесії з кіньми та іпотерапія у Броварах. Вт–нд, 09:00–19:00. Онлайн-запис.">
+<meta name="theme-color" content="#F3EDE3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://imprx.easyweek.io">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="https://imprx.easyweek.io/_/rs:fill:2000:1300:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMwNWQ1YmE4NWJiOTIyZjg4YTA3ZGJiZTdkYzYwZDk0M2UwZjcwMWUwYzMyMTU4MzNiNzNhNTE2NWNlNzMzM180NjcyeDQ2NzIuanBn.webp" fetchpriority="high">
+<style>
+/* VOICE  тихо, тепло, без поспіху — як прогулянка кроком
+   PICTURE справжні фото стайні: осінь, коні, люди
+   COLOUR кремовий папір, темний шоколад, сідельна шкіра як акцент
+   TYPE   Cormorant Garamond для заголовків + Manrope для тексту
+   HEADER як у equides: ховається при гортанні вниз, повертається вгору, меню виїжджає зверху */
+:root{
+  --paper:#FAF7F1; --cream:#F3EDE3; --sand:#E8DECF;
+  --ink:#241C15; --muted:#6F6357; --line:rgba(36,28,21,.14);
+  --saddle:#8B5A36; --saddle-d:#6E4427;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(20px,5vw,72px); --hh:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--saddle)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--saddle);outline-offset:3px;border-radius:4px}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn--fill{background:var(--saddle);color:#fff}
+.btn--fill:hover{background:var(--saddle-d)}
+.btn--ghost{border-color:currentColor;background:transparent}
+.btn--ghost:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ============ HEADER ============ */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);color:#fff;
+  transition:transform .5s var(--ease),background-color .35s,color .35s,box-shadow .35s}
+.hdr__in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:none;padding:0 var(--pad)}
+.hdr.is-solid{background:rgba(250,247,241,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr.is-hidden{transform:translateY(-100%)}
+.menu-open .hdr{background:transparent;color:var(--ink);box-shadow:none;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.burger{justify-self:start;display:inline-flex;align-items:center;gap:14px;background:none;border:0;color:inherit;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:12px 8px 12px 0}
+.burger__ico{position:relative;width:30px;height:12px}
+.burger__ico i{position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .5s var(--ease-io),top .5s var(--ease-io),width .4s var(--ease)}
+.burger__ico i:first-child{top:0}
+.burger__ico i:last-child{top:10px;width:70%}
+.burger:hover .burger__ico i:last-child{width:100%}
+.menu-open .burger__ico i:first-child{top:5px;transform:rotate(45deg)}
+.menu-open .burger__ico i:last-child{top:5px;width:100%;transform:rotate(-45deg)}
+.burger__lbl{position:relative;display:grid;overflow:hidden}
+.burger__lbl span{grid-area:1/1;transition:transform .5s var(--ease-io)}
+.burger__lbl span+span{transform:translateY(110%)}
+.menu-open .burger__lbl span:first-child{transform:translateY(-110%)}
+.menu-open .burger__lbl span+span{transform:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand__mark{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line)}
+.brand__mark img{width:34px;height:34px;object-fit:contain}
+.brand__name{font:600 24px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
+.hdr__end{justify-self:end;display:flex;align-items:center;gap:22px}
+.hdr__tel{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.hdr__tel:hover{text-decoration:underline;text-underline-offset:4px}
+.hdr .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* ============ MENU PANEL (slides down) ============ */
+.menu{position:fixed;inset:0 0 auto;z-index:40;max-height:100dvh;overflow:auto;background:var(--cream);
+  clip-path:inset(0 0 100% 0);visibility:hidden;
+  transition:clip-path .75s var(--ease-io),visibility 0s .75s}
+.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .75s var(--ease-io),visibility 0s}
+.menu__in{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,80px);padding:calc(var(--hh) + 28px) var(--pad) 40px}
+.menu__nav{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--line)}
+.menu__nav li{border-bottom:1px solid var(--line);overflow:hidden}
+.menu__nav a{display:flex;align-items:baseline;gap:14px;padding:16px 0;text-decoration:none;font:500 clamp(28px,3.4vw,44px)/1.05 var(--serif);
+  transform:translateY(105%);transition:transform .7s var(--ease),color .2s}
+.menu__nav a small{font:600 11px/1 var(--sans);letter-spacing:.1em;color:var(--muted)}
+.menu__nav a:hover{color:var(--saddle)}
+.menu-open .menu__nav a{transform:none;transition-delay:calc(.18s + var(--i) * .045s)}
+.menu__side{display:grid;grid-template-rows:auto 1fr;gap:24px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s var(--ease)}
+.menu-open .menu__side{opacity:1;transform:none;transition-delay:.4s}
+.menu__photo{aspect-ratio:16/10;border-radius:4px;object-fit:cover;width:100%}
+.menu__info{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;font-size:15px;align-content:start}
+.menu__info b{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.menu__info a{text-decoration:none}.menu__info a:hover{color:var(--saddle)}
+.menu__cta{grid-column:1/-1;justify-self:start;margin-top:6px}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(36,28,21,.4);opacity:0;pointer-events:none;transition:opacity .5s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+.menu-open{overflow:hidden}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#3b2c20}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.08);animation:heroZoom 2.4s var(--ease) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,9,.45) 0%,rgba(20,14,9,0) 24%,rgba(20,14,9,.1) 44%,rgba(20,14,9,.78) 100%),linear-gradient(90deg,rgba(20,14,9,.35),rgba(20,14,9,0) 60%)}
+.hero__body{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px);width:100%}
+.hero h1{font-size:clamp(54px,9.4vw,148px);font-weight:500;line-height:.92;max-width:11ch}
+.hero h1 em{font-style:italic;color:#F0DCC4}
+.hero__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px;margin-top:clamp(24px,3vw,40px)}
+.hero__lead{max-width:440px;font-size:17px;color:rgba(255,255,255,.88)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero__meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 36px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px;margin-top:clamp(28px,4vw,48px);font-size:14px;color:rgba(255,255,255,.8)}
+.hero__meta span{display:flex;gap:10px;align-items:center}
+.hero__meta i{width:6px;height:6px;border-radius:50%;background:#F0DCC4}
+.rise{opacity:0;transform:translateY(22px);animation:rise 1s var(--ease) forwards;animation-delay:calc(.25s + var(--d,0) * .12s)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes heroZoom{to{transform:scale(1)}}
+
+/* ============ SECTIONS ============ */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec--cream{background:var(--cream)}
+.sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec__head h2{font-size:clamp(42px,5.6vw,84px);margin-top:18px}
+.sec__head p{color:var(--muted);max-width:460px;font-size:17px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,110px);align-items:center}
+.about__pics{position:relative;padding-bottom:18%}
+.about__pics img{border-radius:4px;object-fit:cover}
+.about__a{width:78%;aspect-ratio:4/5}
+.about__b{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border:8px solid var(--paper)}
+.about h2{font-size:clamp(40px,5vw,72px);margin:18px 0 28px}
+.about h2 em{font-style:italic;color:var(--saddle)}
+.about__text{display:grid;gap:16px;color:var(--muted);font-size:17px;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.stats div{padding:22px 18px 0 0}
+.stats b{display:block;font:500 clamp(40px,4.4vw,58px)/1 var(--serif);font-variant-numeric:lining-nums}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
+
+/* services list with hover preview */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{border-bottom:1px solid var(--line)}
+.svc__row{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1.4fr) 110px 150px;gap:24px;align-items:center;padding:26px 0;transition:padding .45s var(--ease),background .3s}
+.svc__n{font:600 12px/1 var(--sans);letter-spacing:.1em;color:var(--muted)}
+.svc h3{font-size:clamp(26px,2.6vw,36px);transition:color .25s,transform .45s var(--ease)}
+.svc p{color:var(--muted);font-size:15px;line-height:1.55}
+.svc__t{font-size:14px;color:var(--muted);white-space:nowrap}
+.svc__p{font:500 clamp(24px,2.2vw,30px)/1 var(--serif);text-align:right;white-space:nowrap;font-variant-numeric:lining-nums}
+.svc__p small{font:500 13px var(--sans);color:var(--muted);margin-left:2px}
+.svc__thumb{display:none}
+@media (hover:hover) and (pointer:fine){
+  .svc li:hover h3{color:var(--saddle);transform:translateX(10px)}
+}
+.peek{position:fixed;left:0;top:0;z-index:30;width:280px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;pointer-events:none;opacity:0;scale:.85;
+  transition:opacity .3s,scale .45s var(--ease);box-shadow:0 30px 60px -20px rgba(36,28,21,.45)}
+.peek.on{opacity:1;scale:1}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
+
+/* passes */
+.passes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pass{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:36px 32px 32px;display:flex;flex-direction:column;gap:22px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pass:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(36,28,21,.35)}
+.pass--best{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pass__tag{position:absolute;top:20px;right:20px;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--saddle);color:#fff}
+.pass__n{font:500 96px/.8 var(--serif);font-variant-numeric:lining-nums}
+.pass__n small{font:500 24px var(--serif);margin-left:8px;font-style:italic}
+.pass__price{font:500 34px/1 var(--serif);padding-top:22px;border-top:1px solid var(--line)}
+.pass--best .pass__price{border-color:rgba(255,255,255,.18)}
+.pass__per{font-size:14px;opacity:.7;margin-top:-12px}
+.pass .btn{margin-top:auto;align-self:flex-start}
+.pass--best .btn--ghost:hover{background:rgba(255,255,255,.1)}
+.pass:not(.pass--best) .btn--ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.passes-note{margin-top:22px;color:var(--muted);font-size:14px}
+
+/* wide image break */
+.band{position:relative;height:clamp(420px,72vh,760px);overflow:hidden;color:#fff;display:grid;align-items:end}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,9,.6),rgba(20,14,9,0) 60%)}
+.band blockquote{position:relative;z-index:1;margin:0;padding-bottom:clamp(36px,6vw,64px);font:italic 500 clamp(30px,4vw,58px)/1.08 var(--serif);max-width:20ch}
+
+/* gifts */
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.gift__img{position:sticky;top:calc(var(--hh) + 24px);border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.gift h2{font-size:clamp(42px,5.4vw,80px);margin:18px 0 22px}
+.gift__lead{color:var(--muted);font-size:17px;max-width:480px}
+.glist{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.glist li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.glist span{font-size:16px}
+.glist small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.glist b{font:500 26px/1 var(--serif);white-space:nowrap;font-variant-numeric:lining-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 22px/1 var(--serif)}
+
+/* gallery strip */
+.strip{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;grid-template-rows:auto auto;gap:14px}
+.strip figure{margin:0;overflow:hidden;border-radius:4px;background:var(--sand)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip .t{grid-row:span 2}
+.strip figure:not(.t){aspect-ratio:1}
+.strip-foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s}
+.link:hover{color:var(--saddle)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.rev{display:flex;flex-direction:column;gap:22px;padding-top:26px;border-top:1px solid var(--ink)}
+.rev q{font:500 clamp(22px,2vw,27px)/1.25 var(--serif);quotes:"«" "»"}
+.rev cite{font-style:normal;font-size:14px;color:var(--muted);margin-top:auto}
+.rating{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--muted)}
+.rating b{font:500 56px/1 var(--serif);color:var(--ink)}
+.stars{color:var(--saddle);letter-spacing:3px;font-size:16px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(32px,6vw,100px);align-items:start}
+.faq h2{font-size:clamp(42px,5vw,72px);margin-top:18px}
+.faq__side{position:sticky;top:calc(var(--hh) + 24px)}
+.faq__side p{color:var(--muted);margin-top:22px;max-width:340px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font:500 clamp(22px,2.2vw,28px)/1.2 var(--serif)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;transition:transform .4s var(--ease),background .25s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;translate:-50% -50%}
+.qa summary i::after{rotate:90deg;transition:rotate .4s var(--ease)}
+.qa details[open] summary i{background:var(--ink);color:var(--paper)}
+.qa details[open] summary i::after{rotate:0deg}
+.qa summary:hover{color:var(--saddle)}
+.qa__a{overflow:hidden}
+.qa__a p{padding:0 60px 26px 0;color:var(--muted)}
+
+/* contacts */
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:stretch}
+.contact h2{font-size:clamp(46px,6vw,92px);margin:18px 0 36px}
+.cinfo{display:grid;gap:26px;font-size:17px}
+.cinfo b{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.cinfo a{text-decoration:none}.cinfo a:hover{color:var(--saddle)}
+.cinfo .big{font:500 34px/1.1 var(--serif)}
+.hours{display:grid;grid-template-columns:auto auto;gap:4px 28px;justify-content:start;font-variant-numeric:tabular-nums}
+.hours .off{color:var(--muted)}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;transition:background .25s,color .25s}
+.socials a:hover{background:var(--ink);color:var(--paper)}
+.map{min-height:460px;border-radius:4px;overflow:hidden;background:var(--sand)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.55) sepia(.2) contrast(.95)}
+
+/* footer */
+.foot{background:var(--ink);color:rgba(250,247,241,.7);padding:clamp(64px,8vw,110px) 0 34px;font-size:14px}
+.foot__big{font:500 clamp(48px,10vw,170px)/.9 var(--serif);color:var(--paper);letter-spacing:-.02em}
+.foot__big em{color:#D9B48F}
+.foot__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:clamp(40px,6vw,80px);padding-top:26px;border-top:1px solid rgba(250,247,241,.14)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--paper)}
+.foot__links{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* sticky mobile booking */
+.mbook{display:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .svc__row{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"n h p" "n d d" "n t t";gap:8px 18px}
+  .svc__n{grid-area:n;align-self:start;padding-top:10px}.svc h3{grid-area:h}.svc p{grid-area:d}.svc__t{grid-area:t}.svc__p{grid-area:p}
+  .passes{grid-template-columns:1fr 1fr}
+  .pass--best{grid-row:span 1}
+}
+@media (max-width:860px){
+  :root{--hh:64px}
+  .burger__lbl,.hdr__tel{display:none}
+  .brand__name{font-size:21px}
+  .brand__mark{width:34px;height:34px}.brand__mark img{width:28px;height:28px}
+  .hdr .btn{height:40px;padding:0 16px;font-size:13px}
+  .menu__in{grid-template-columns:1fr;padding-bottom:110px}
+  .menu__nav{grid-template-columns:1fr}
+  .menu__nav a{padding:13px 0}
+  .menu__photo{display:none}
+  .sec__head,.about,.gift,.faq,.contact{grid-template-columns:1fr}
+  .about__pics{order:-1}
+  .gift__img,.faq__side{position:static}
+  .gift__img{aspect-ratio:4/3}
+  .passes{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip .t{grid-row:auto;aspect-ratio:3/4}
+  .revs{grid-template-columns:1fr}
+  .map,.map iframe{min-height:340px}
+  .mbook{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:35;justify-content:center;height:54px;box-shadow:0 14px 30px -10px rgba(36,28,21,.5);
+    transform:translateY(160%);transition:transform .5s var(--ease)}
+  .mbook.on{transform:none}
+  .menu-open .mbook{transform:translateY(160%)}
+  .foot{padding-bottom:100px}
+}
+@media (max-width:520px){
+  .hdr__end .btn span{display:none}
+  .hdr__end .btn{width:40px;padding:0;justify-content:center}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .hero__img{object-position:42% 50%}
+  .hero::after{background:linear-gradient(180deg,rgba(20,14,9,.5) 0%,rgba(20,14,9,.05) 18%,rgba(20,14,9,.55) 45%,rgba(20,14,9,.85) 100%)}
+  .hero__cta{width:100%;flex-direction:column}
+  .hero__cta .btn{justify-content:center;white-space:nowrap}
+  .hero__meta{gap:6px 20px;font-size:13px}
+  .stats b{font-size:36px}
+  .menu__info{grid-template-columns:1fr}
+  .qa__a p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="burger__ico" aria-hidden="true"><i></i><i></i></span>
+      <span class="burger__lbl"><span>Меню</span><span aria-hidden="true">Закрити</span></span>    </button>
+    <a class="brand" href="#top" aria-label="Stable Brovary — на початок">
+      <span class="brand__mark"><img src="https://imprx.easyweek.io/_/rs:fit:96:96:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjUtMTItMzAvOGI4NzE5OTk2ZmY1NGU2ZmMzZWIzYTRmMjhlMDA3NjY1N2JhMjc1ZTIyYTM0NTMzZDNkYzkyZDM1NGYwYTNjOV82MzB4NjAyLnBuZw.webp" width="34" height="34" alt=""></span>
+      <span class="brand__name">Stable Brovary</span>
+    </a>
+    <div class="hdr__end">
+      <a class="hdr__tel" href="tel:+380937812834">+38 093 781 28 34</a>
+      <a class="btn btn--fill" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener" aria-label="Записатися онлайн">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg><span>Записатися</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<nav class="menu" id="menu" aria-label="Головне меню">
+  <div class="menu__in">
+    <ul class="menu__nav">
+      <li><a href="#about" style="--i:0"><small>01</small>Про стайню</a></li>
+      <li><a href="#services" style="--i:1"><small>02</small>Послуги й ціни</a></li>
+      <li><a href="#passes" style="--i:2"><small>03</small>Абонементи</a></li>
+      <li><a href="#gifts" style="--i:3"><small>04</small>Сертифікати</a></li>
+      <li><a href="#gallery" style="--i:4"><small>05</small>Галерея</a></li>
+      <li><a href="#reviews" style="--i:5"><small>06</small>Відгуки</a></li>
+      <li><a href="#faq" style="--i:6"><small>07</small>Питання</a></li>
+      <li><a href="#contacts" style="--i:7"><small>08</small>Як нас знайти</a></li>
+    </ul>
+    <div class="menu__side">
+      <img class="menu__photo" src="https://imprx.easyweek.io/_/rs:fill:800:500:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDgtMTEvZTU2OWVkMzFlYzA4ZDg1MDA4MTdkMDYzOTBmMmY5NzA1YWRmMmI2ZWVjM2Y4YThhMDBkZjE1ODU4OGZlNTY1Nl8xMjgweDc1Ni5qcGc.webp" width="800" height="500" alt="Вершниця на коні на піщаному манежі стайні" loading="lazy">
+      <div class="menu__info">
+        <div><b>Адреса</b><a href="https://maps.app.goo.gl/dngchVm1we6sMVVs6" target="_blank" rel="noopener">Бровари,<br>вул. Олега Онікієнка, 77Д</a></div>
+        <div><b>Телефон</b><a href="tel:+380937812834">+38 093 781 28 34</a></div>
+        <div><b>Графік</b>Вт–Нд, 09:00–19:00<br>Пн — вихідний</div>
+        <div><b>Соцмережі</b><a href="https://www.instagram.com/stable.brovary/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@stablebrovary" target="_blank" rel="noopener">TikTok</a></div>
+        <a class="btn btn--fill menu__cta" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener">Записатися онлайн</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <img class="hero__img" src="https://imprx.easyweek.io/_/rs:fill:2000:1300:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMwNWQ1YmE4NWJiOTIyZjg4YTA3ZGJiZTdkYzYwZDk0M2UwZjcwMWUwYzMyMTU4MzNiNzNhNTE2NWNlNzMzM180NjcyeDQ2NzIuanBn.webp"
+      srcset="https://imprx.easyweek.io/_/rs:fill:900:1400:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMwNWQ1YmE4NWJiOTIyZjg4YTA3ZGJiZTdkYzYwZDk0M2UwZjcwMWUwYzMyMTU4MzNiNzNhNTE2NWNlNzMzM180NjcyeDQ2NzIuanBn.webp 900w,
+              https://imprx.easyweek.io/_/rs:fill:2000:1300:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMwNWQ1YmE4NWJiOTIyZjg4YTA3ZGJiZTdkYzYwZDk0M2UwZjcwMWUwYzMyMTU4MzNiNzNhNTE2NWNlNzMzM180NjcyeDQ2NzIuanBn.webp 2000w"
+      sizes="100vw" width="2000" height="1300" alt="Троє вершниць на прогулянці верхи луком біля стайні" fetchpriority="high">
+    <div class="hero__body wrap">
+      <p class="eyebrow rise" style="--d:0;color:#F0DCC4">Кінно-спортивна школа · Бровари</p>
+      <h1 class="rise" style="--d:1;margin-top:20px">Час <em>з кіньми</em> без поспіху</h1>
+      <div class="hero__row">
+        <p class="hero__lead rise" style="--d:2">Прогулянки верхи, тренування, фотосесії, екскурсії та іпотерапія. Для дітей і дорослих, з першого разу в сідлі. Поруч з вами завжди інструктор.</p>
+        <div class="hero__cta rise" style="--d:3">
+          <a class="btn btn--fill" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener">Записатися онлайн</a>
+          <a class="btn btn--ghost" href="#services">Послуги й ціни</a>
+        </div>
+      </div>
+      <div class="hero__meta rise" style="--d:4">
+        <span><i></i>вул. Олега Онікієнка, 77Д</span>
+        <span><i></i>Вт–Нд, 09:00–19:00</span>
+        <span><i></i>Працюємо цілий рік</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about__pics rv">
+        <img class="about__a" src="https://imprx.easyweek.io/_/rs:fill:800:1000:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjUtMTItMzAvNmNjYmEyMTBmMjA0ODQyMjhlNDg2Yzg1YmM4NjY0ZGE4Y2IyN2VjZmQzNGQwZjY2OTFmZjNhMzU4N2IxZGIwY180NjcyeDcwMDguanBn.webp" width="800" height="1000" alt="Дитяча група на екскурсії біля коня під осінніми дубами" loading="lazy">
+        <img class="about__b" src="https://imprx.easyweek.io/_/rs:fill:600:600:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvMzVkMmM4N2U3YWM0M2IyNjUxYjZlMjdkMWFhNGU1ZTQyMWEzNmNlZGEyMDZkMjY4MTIwMDE1NGNlZDE2ZTZjZV84NTN4ODUzLmpwZw.webp" width="600" height="600" alt="Дівчина обіймає сірого коня" loading="lazy">
+      </div>
+      <div class="rv">
+        <p class="eyebrow">Про стайню</p>
+        <h2>Місце, де люди й коні <em>знаходять спільну мову</em></h2>
+        <div class="about__text">
+          <p>Ми відкриті для дітей, дорослих і цілих родин. Хтось приходить навчитися верхової їзди, хтось — просто відпочити серед природи, а хтось — за красивими кадрами.</p>
+          <p>Наші коні терплячі й дружні. Коня ми підбираємо під кожного гостя, а інструктор супроводжує будь-яку послугу від початку до кінця.</p>
+        </div>
+        <div class="stats">
+          <div><b>5.0</b><span>рейтинг за перевіреними відгуками</span></div>
+          <div><b>8</b><span>інструкторів і фахівців у команді</span></div>
+          <div><b>0</b><span>років досвіду потрібно, щоб почати</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec sec--cream" id="services">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><p class="eyebrow">Послуги й ціни</p><h2>Оберіть свій формат</h2></div>
+        <p>Усі заняття проходять з інструктором і лише в безпечну погоду. Максимальна вага вершника — 90 кг.</p>
+      </div>
+      <ul class="svc" id="svc">
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMwNWQ1YmE4NWJiOTIyZjg4YTA3ZGJiZTdkYzYwZDk0M2UwZjcwMWUwYzMyMTU4MzNiNzNhNTE2NWNlNzMzM180NjcyeDQ2NzIuanBn">
+          <div class="svc__row"><span class="svc__n">01</span><h3>Прогулянка верхи</h3><p>Спокійний крок, тиша й природа. Підходить тим, хто сідає в сідло вперше. Можна кількома особами.</p><span class="svc__t">1 година</span><span class="svc__p">1 100<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvNjQ4NjY4MTg4YmE1M2MwNjVhMjFjZGVmMDVlYmEzZjIzNjM4NDkzMjZiOTE0ODZiYTU2NmY4ZTQ2MDM3MjY1OV84NTN4ODUzLmpwZw">
+          <div class="svc__row"><span class="svc__n">02</span><h3>Тренування</h3><p>Системна робота над посадкою, впевненістю й контактом з конем. Для будь-якого рівня.</p><span class="svc__t">45 хвилин</span><span class="svc__p">1 000<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMyNzNjMWE4MThkZTllOTBjYjc4MDY1YjA0M2M1NmExYmE2ZDI0MzA3MzcyNzE5YTkwNGYzOGYwZGM4MzZiY184Mjl4ODI5LmpwZw">
+          <div class="svc__row"><span class="svc__n">03</span><h3>Фотосесія з фотографом</h3><p>Штатний фотограф стайні, зміна образів і локацій. Оренда коня вже у вартості, масть обираєте ви.</p><span class="svc__t">1 година</span><span class="svc__p">3 500<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjUtMTItMjkvMGJiMzBkMDY2YThhNGE2ZGE2MGNjYTk2NTc0NzUyM2ZkZTY3ODc3N2Q5NTZkODc5MTMzMjIwN2NlNTIyYjcxZl80MTJ4MzY0LnBuZw">
+          <div class="svc__row"><span class="svc__n">04</span><h3>Романтична прогулянка</h3><p>Для двох: прогулянка верхи, екскурсія по стайні й фото-відеосупровід.</p><span class="svc__t">1,5 години</span><span class="svc__p">4 000<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvODZkZDNkNTA5ZDZmNDA3MWU5MzgyMTViMTRlNzJmYTQ1MTMwMzExZmU3ZmZkZmJhYjljMDQ2ZTI3NmRiMGJjM184NTN4ODUzLmpwZw">
+          <div class="svc__row"><span class="svc__n">05</span><h3>Екскурсія з катанням</h3><p>Розповідь про коней і стайню плюс катання з інструктором. Діти до 5 років на розповідь — безкоштовно.</p><span class="svc__t">30 хвилин</span><span class="svc__p">400<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvMzVkMmM4N2U3YWM0M2IyNjUxYjZlMjdkMWFhNGU1ZTQyMWEzNmNlZGEyMDZkMjY4MTIwMDE1NGNlZDE2ZTZjZV84NTN4ODUzLmpwZw">
+          <div class="svc__row"><span class="svc__n">06</span><h3>Догляд і сідлання</h3><p>Чистка, косички, купання, сідлання. Класно поєднувати з тренуванням чи прогулянкою.</p><span class="svc__t">35 хвилин</span><span class="svc__p">500<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvN2ZjYjQyODk2MDVmNTMwYTg5MjRjNThjMGVhM2VmMTMyODBhNjdlN2NkNjU1MjFhZGQ2YjMyNDUwOTU0MjVhOF84NTN4ODUzLmpwZw">
+          <div class="svc__row"><span class="svc__n">07</span><h3>Робота з конем у руках</h3><p>Робота на корді: розігрів, слухняність і взаєморозуміння між конем та людиною.</p><span class="svc__t">35 хвилин</span><span class="svc__p">500<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDgtMTEvZTU2OWVkMzFlYzA4ZDg1MDA4MTdkMDYzOTBmMmY5NzA1YWRmMmI2ZWVjM2Y4YThhMDBkZjE1ODU4OGZlNTY1Nl8xMjgweDc1Ni5qcGc">
+          <div class="svc__row"><span class="svc__n">08</span><h3>Їзда без сідла</h3><p>Краще відчуття коня, баланс і посадка. Обмеження по вазі — до 80 кг.</p><span class="svc__t">35 хвилин</span><span class="svc__p">1 000<small>₴</small></span></div></li>
+        <li data-img="aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjUtMTItMzAvNmNjYmEyMTBmMjA0ODQyMjhlNDg2Yzg1YmM4NjY0ZGE4Y2IyN2VjZmQzNGQwZjY2OTFmZjNhMzU4N2IxZGIwY180NjcyeDcwMDguanBn">
+          <div class="svc__row"><span class="svc__n">09</span><h3>Іпотерапія</h3><p>Заняття з інструктором-дефектологом для дітей і дорослих: м'яка підтримка, розвиток і відновлення.</p><span class="svc__t">за записом</span><span class="svc__p" style="font-size:20px">уточнюйте</span></div></li>
+      </ul>
+      <div class="svc-note rv">
+        <span>Polaroid-фото на згадку — 80 ₴ за знімок.</span>
+        <a class="btn btn--fill" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener">Обрати час онлайн</a>
+      </div>
+    </div>
+  </section>
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+  <!-- PASSES -->
+  <section class="sec" id="passes">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><p class="eyebrow">Абонементи</p><h2>Регулярні тренування</h2></div>
+        <p>Займайтеся системно і бачте прогрес. Абонемент діє 1,5 місяця з моменту покупки, буває фізичний та електронний.</p>
+      </div>
+      <div class="passes">
+        <article class="pass rv">
+          <div class="pass__n">4<small>тренування</small></div>
+          <div class="pass__price">4 000 ₴</div>
+          <p class="pass__per">1 000 ₴ за тренування</p>
+          <a class="btn btn--ghost" href="tel:+380937812834">Замовити</a>
+        </article>
+        <article class="pass pass--best rv">
+          <span class="pass__tag">Вигідніше</span>
+          <div class="pass__n">8<small>тренувань</small></div>
+          <div class="pass__price">7 600 ₴</div>
+          <p class="pass__per">950 ₴ за тренування</p>
+          <a class="btn btn--ghost" href="tel:+380937812834">Замовити</a>
+        </article>
+        <article class="pass rv">
+          <div class="pass__n">12<small>тренувань</small></div>
+          <div class="pass__price">10 800 ₴</div>
+          <p class="pass__per">900 ₴ за тренування</p>
+          <a class="btn btn--ghost" href="tel:+380937812834">Замовити</a>
+        </article>
+      </div>
+      <p class="passes-note">Скасування менш ніж за 12 годин до заняття оплачується повністю: інструктор і кінь уже заброньовані для вас.</p>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section class="band" aria-label="Манеж стайні">
+    <img id="bandImg" src="https://imprx.easyweek.io/_/rs:fill:2000:1200:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDgtMTEvZTU2OWVkMzFlYzA4ZDg1MDA4MTdkMDYzOTBmMmY5NzA1YWRmMmI2ZWVjM2Y4YThhMDBkZjE1ODU4OGZlNTY1Nl8xMjgweDc1Ni5qcGc.webp" width="2000" height="1200" alt="Вершниця на коні на великому піщаному манежі серед тополь" loading="lazy">
+    <div class="wrap"><blockquote class="rv">Безпека, спокій і повага до коня — у кожному занятті.</blockquote></div>
+  </section>
+
+  <!-- GIFTS -->
+  <section class="sec sec--cream" id="gifts">
+    <div class="wrap gift">
+      <img class="gift__img rv" src="https://imprx.easyweek.io/_/rs:fill:900:1125:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjcvOTM5OTg1MTUzMjFlZjQyY2NiYjI5ZGI1YjFiMGNhNjQzZTk2ODc4NDlmZjljMmZjYjg2Y2U0ZGVlNWUxMDJlYl80NjcyeDcwMDguanBn.webp" width="900" height="1125" alt="Камера миттєвого друку і фото з прогулянки верхи" loading="lazy">
+      <div class="rv">
+        <p class="eyebrow">Подарункові сертифікати</p>
+        <h2>Подаруйте день серед коней</h2>
+        <p class="gift__lead">Фізичні та електронні сертифікати діють 6 місяців. Найпростіше — сертифікат на суму: одержувач сам обере послугу.</p>
+        <div class="chips" aria-label="Сертифікати на суму"><span>1 000 ₴</span><span>3 000 ₴</span><span>5 000 ₴</span><span>10 000 ₴</span></div>
+        <ul class="glist">
+          <li><span>Прогулянка верхи<small>30 хв, 1 особа</small></span><b>1 000 ₴</b></li>
+          <li><span>Прогулянка верхи<small>1 год, 1 особа</small></span><b>1 300 ₴</b></li>
+          <li><span>Тренування<small>45 хв</small></span><b>1 200 ₴</b></li>
+          <li><span>Фотосесія з фотографом<small>30 хв, оренда коня включена</small></span><b>2 700 ₴</b></li>
+          <li><span>Фотосесія з фотографом<small>1 год, оренда коня включена</small></span><b>3 700 ₴</b></li>
+          <li><span>Романтична прогулянка «Все включено»<small>1,5 год, 2 особи</small></span><b>4 200 ₴</b></li>
+        </ul>
+        <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn--fill" href="tel:+380937812834">Замовити сертифікат</a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/stable.brovary/" target="_blank" rel="noopener">Написати в Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><p class="eyebrow">Галерея</p><h2>Життя стайні</h2></div>
+        <p>Тренування, прогулянки, фотосесії й тихі моменти між людиною та конем.</p>
+      </div>
+      <div class="strip">
+        <figure class="t rv"><img src="https://imprx.easyweek.io/_/rs:fill:700:1000:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMyNzNjMWE4MThkZTllOTBjYjc4MDY1YjA0M2M1NmExYmE2ZDI0MzA3MzcyNzE5YTkwNGYzOGYwZGM4MzZiY184Mjl4ODI5LmpwZw.webp" width="700" height="1000" alt="Фотосесія: дівчина верхи на гнідому коні" loading="lazy"></figure>
+        <figure class="rv"><img src="https://imprx.easyweek.io/_/rs:fill:600:600:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvNjQ4NjY4MTg4YmE1M2MwNjVhMjFjZGVmMDVlYmEzZjIzNjM4NDkzMjZiOTE0ODZiYTU2NmY4ZTQ2MDM3MjY1OV84NTN4ODUzLmpwZw.webp" width="600" height="600" alt="Вершник на вороному коні" loading="lazy"></figure>
+        <figure class="rv"><img src="https://imprx.easyweek.io/_/rs:fill:600:600:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvODZkZDNkNTA5ZDZmNDA3MWU5MzgyMTViMTRlNzJmYTQ1MTMwMzExZmU3ZmZkZmJhYjljMDQ2ZTI3NmRiMGJjM184NTN4ODUzLmpwZw.webp" width="600" height="600" alt="Інструкторка допомагає дитині верхи на рудому коні" loading="lazy"></figure>
+        <figure class="t rv"><img src="https://imprx.easyweek.io/_/rs:fill:700:1000:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvZTMzZmRhYjEyYzY1YWUyOTk2MGJkNGZiZWU4MGUxNGY4MDM2ZDMyOTliMGVhMGM3YTdhN2IxOGI2Mjk4ZDlkYV84NTR4ODU0LmpwZw.webp" width="700" height="1000" alt="Фотографка стайні під час зйомки" loading="lazy"></figure>
+        <figure class="rv"><img src="https://imprx.easyweek.io/_/rs:fill:600:600:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjYtMDQtMjEvN2ZjYjQyODk2MDVmNTMwYTg5MjRjNThjMGVhM2VmMTMyODBhNjdlN2NkNjU1MjFhZGQ2YjMyNDUwOTU0MjVhOF84NTN4ODUzLmpwZw.webp" width="600" height="600" alt="Робота з вороним конем на корді" loading="lazy"></figure>
+        <figure class="rv"><img src="https://imprx.easyweek.io/_/rs:fill:600:600:1:0/dpr:1/aHR0cHM6Ly9zdG9yYWdlMi5lYXN5d2Vlay5pby9wcm9jZXNzZWQvaW1hZ2VzLzIwMjUtMTItMjkvMGJiMzBkMDY2YThhNGE2ZGE2MGNjYTk2NTc0NzUyM2ZkZTY3ODc3N2Q5NTZkODc5MTMzMjIwN2NlNTIyYjcxZl80MTJ4MzY0LnBuZw.webp" width="600" height="600" alt="Пара з білим конем під час романтичної прогулянки" loading="lazy"></figure>
+      </div>
+      <div class="strip-foot rv">
+        <span style="color:var(--muted)">430+ дописів і 5 700 читачів в Instagram</span>
+        <a class="link" href="https://www.instagram.com/stable.brovary/" target="_blank" rel="noopener">Більше в @stable.brovary →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec sec--cream" id="reviews">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><p class="eyebrow">Відгуки</p><h2>Що кажуть гості</h2></div>
+        <div class="rating"><b>5.0</b><div><div class="stars" aria-hidden="true">★★★★★</div>перевірені відгуки в EasyWeek</div></div>
+      </div>
+      <div class="revs">
+        <figure class="rev rv"><q>Це було неймовірно круто і емоційно. Наша інструкторка — найкраща, з нею було спокійно і впевнено. Повернемось обов'язково!</q><cite>Маргарита й Ліна</cite></figure>
+        <figure class="rev rv"><q>Атмосфера супер, спокійно та комфортно, коні доглянуті й дуже контактні, інструктори завжди привітливі.</q><cite>Олександра</cite></figure>
+        <figure class="rev rv"><q>Добра тренерка! Взяла в неї абонемент. Пораджу друзям це місце.</q><cite>Богдана</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap faq">
+      <div class="faq__side rv">
+        <p class="eyebrow">Перед першим візитом</p>
+        <h2>Часті питання</h2>
+        <p>Після запису ми надсилаємо файл з правилами стайні, технікою безпеки й порадами щодо одягу.</p>
+      </div>
+      <div class="qa rv">
+        <details><summary>Чи потрібен досвід?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Ні. Ми працюємо з гостями будь-якого рівня — від першого знайомства з конем до регулярних тренувань. Інструктор допоможе впевнено сісти в сідло.</p></div></details>
+        <details><summary>Яка максимальна вага вершника?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Для занять, прогулянок та оренди коня — до 90 кг. Для їзди без сідла — до 80 кг. Так безпечно і для вас, і для коня.</p></div></details>
+        <details><summary>Як одягнутися?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Зручні спортивні штани або лосини. Взуття закрите, з рівною підошвою і невеликим підбором 1–2 см. Не підійде платформа, високі підбори чи відкрите взуття.</p></div></details>
+        <details><summary>Які послуги підходять дітям?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Екскурсії, тренування, прогулянки, іпотерапія та фотосесії. Ми враховуємо вік, підготовку та особливості кожної дитини.</p></div></details>
+        <details><summary>Ви працюєте взимку?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Так, цілий рік. У сильні опади чи ожеледицю заняття можуть перенести — заради безпеки гостей і коней.</p></div></details>
+        <details><summary>Як записатися?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Онлайн через сторінку запису, телефоном +38 093 781 28 34 або в повідомленнях Instagram.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="sec sec--cream" id="contacts">
+    <div class="wrap contact">
+      <div class="rv">
+        <p class="eyebrow">Як нас знайти</p>
+        <h2>Приїжджайте в гості</h2>
+        <div class="cinfo">
+          <div><b>Телефон</b><a class="big" href="tel:+380937812834">+38 093 781 28 34</a></div>
+          <div><b>Адреса</b><a href="https://maps.app.goo.gl/dngchVm1we6sMVVs6" target="_blank" rel="noopener">м. Бровари, вул. Олега Онікієнка, 77Д</a></div>
+          <div><b>Графік</b>
+            <div class="hours"><span>Вівторок — Неділя</span><span>09:00–19:00</span><span class="off">Понеділок</span><span class="off">вихідний</span></div>
+          </div>
+          <div class="socials">
+            <a href="https://www.instagram.com/stable.brovary/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@stablebrovary" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.threads.com/@stable.brovary" target="_blank" rel="noopener">Threads</a>
+          </div>
+          <a class="btn btn--fill" style="justify-self:start" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener">Записатися онлайн</a>
+        </div>
+      </div>
+      <div class="map rv">
+        <iframe title="Карта: Stable Brovary, вул. Олега Онікієнка, 77Д" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%9E%D0%BB%D0%B5%D0%B3%D0%B0%20%D0%9E%D0%BD%D1%96%D0%BA%D1%96%D1%94%D0%BD%D0%BA%D0%B0%2077%D0%94%2C%20%D0%91%D1%80%D0%BE%D0%B2%D0%B0%D1%80%D0%B8&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big">Stable <em>Brovary</em></p>
+    <div class="foot__row">
+      <span>© <span id="yr">2026</span> Stable Brovary · кінно-спортивна школа</span>
+      <nav class="foot__links" aria-label="Нижнє меню">
+        <a href="#services">Послуги</a><a href="#passes">Абонементи</a><a href="#gifts">Сертифікати</a><a href="#contacts">Контакти</a>
+        <a href="https://send.monobank.ua/jar/8rXRT8wuW6" target="_blank" rel="noopener">Банка на підтримку стайні</a>
+      </nav>
+      <span>Демо-концепт сайту · <a href="https://t.me/AWDBerd" target="_blank" rel="noopener">Арсеній Богун</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn--fill mbook" id="mbook" href="https://booking.easyweek.com.ua/stablebrovary" target="_blank" rel="noopener">Записатися онлайн</a>
+
+<script>
+(() => {
+  const root = document.documentElement, body = document.body;
+  const hdr = document.getElementById('hdr'), burger = document.getElementById('burger');
+  const menu = document.getElementById('menu'), scrim = document.getElementById('scrim');
+  const main = document.getElementById('main'), mbook = document.getElementById('mbook');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastY = scrollY, open = false;
+
+  /* header: solid after hero top, hides on scroll down, returns on scroll up */
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle('is-solid', y > 40);
+    if (!open) {
+      if (y > lastY && y > 160) hdr.classList.add('is-hidden');
+      else if (y < lastY - 4 || y < 160) hdr.classList.remove('is-hidden');
+    }
+    mbook.classList.toggle('on', y > innerHeight * .8 && y + innerHeight < document.body.scrollHeight - 300);
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* slide-down menu */
+  const setMenu = (v) => {
+    open = v;
+    body.classList.toggle('menu-open', v);
+    burger.setAttribute('aria-expanded', v);
+    burger.setAttribute('aria-label', v ? 'Закрити меню' : 'Відкрити меню');
+    main.inert = v; document.querySelector('.foot').inert = v;
+    if (v) { hdr.classList.remove('is-hidden'); menu.querySelector('a').focus({ preventScroll: true }); }
+  };
+  burger.setAttribute('aria-label', 'Відкрити меню');
+  burger.addEventListener('click', () => setMenu(!open));
+  scrim.addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setMenu(false); burger.focus(); } });
+  menu.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setMenu(false); });
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach((el, i, all) => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+    el.style.transitionDelay = (sib.indexOf(el) % 4) * 80 + 'ms';
+    io.observe(el);
+  });
+
+  /* service list: photo follows the cursor (mouse only) */
+  const peek = document.getElementById('peek'), pimg = peek.querySelector('img');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const src = b => `https://imprx.easyweek.io/_/rs:fill:560:700:1:0/dpr:1/${b}.webp`;
+    document.querySelectorAll('#svc li').forEach(li => { const im = new Image(); im.src = src(li.dataset.img); });
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => {
+      x += (tx - x) * .16; y += (ty - y) * .16;
+      peek.style.transform = `translate(${x}px,${y}px) rotate(${(tx - x) * .04}deg)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(loop) : 0;
+    };
+    const svc = document.getElementById('svc');
+    svc.addEventListener('pointermove', e => {
+      tx = e.clientX + 28; ty = e.clientY - 180;
+      if (tx + 290 > innerWidth) tx = e.clientX - 308;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    svc.addEventListener('pointerover', e => {
+      const li = e.target.closest('li'); if (!li) return;
+      const s = src(li.dataset.img);
+      if (pimg.getAttribute('src') !== s) pimg.src = s;
+      if (!peek.classList.contains('on')) { x = tx = e.clientX + 28; y = ty = e.clientY - 180; }
+      peek.classList.add('on');
+    });
+    svc.addEventListener('pointerleave', () => peek.classList.remove('on'));
+  }
+
+  /* gentle parallax on the wide image */
+  const band = document.getElementById('bandImg');
+  if (!reduce) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const r = band.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) {
+          const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          band.style.transform = `translate3d(0,${p * -60}px,0)`;
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* FAQ: animate open/close height */
+  document.querySelectorAll('.qa details').forEach(d => {
+    const s = d.querySelector('summary'), a = d.querySelector('.qa__a');
+    s.addEventListener('click', e => {
+      if (reduce) return;
+      e.preventDefault();
+      if (d.open) {
+        const an = a.animate({ height: [a.offsetHeight + 'px', '0px'], opacity: [1, 0] }, { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+        an.onfinish = () => d.open = false;
+      } else {
+        d.open = true;
+        a.animate({ height: ['0px', a.offsetHeight + 'px'], opacity: [0, 1] }, { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
