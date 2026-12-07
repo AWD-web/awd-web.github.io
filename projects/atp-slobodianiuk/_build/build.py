@@ -3,7 +3,7 @@
 Усі адреси сторінок, тексти, таблиці, посилання й механіка (слайдер, акордеон ТО, алфавіт
 запчастин, карта) лишаються ті самі; змінюється лише оформлення.
 
-  python build.py                 # картинки беруться з http://atpslobodianiuk.com/images/...
+  python build.py                 # картинки беруться з https://atpslobodianiuk.com/images/...
   python build.py --local-images  # для заливки на хостинг клієнта поруч зі старою папкою images/
   python build.py --fetch         # перед збиранням ще раз скачати сторінки старого сайту в src/
 """
@@ -17,7 +17,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
 OUT = os.path.dirname(HERE)
-SITE = "http://atpslobodianiuk.com/"
+SITE = "https://atpslobodianiuk.com/"
 IMG = "" if "--local-images" in sys.argv else SITE
 
 # Стоп-кадри з Unsplash для двох карток, де в клієнта немає фото (сервіс, запчастини).
