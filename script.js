@@ -12,6 +12,28 @@ const CONFIG = {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
+  /* UI texts: Ukrainian page (lang="uk") or English page en/ (lang="en") */
+  const EN = document.documentElement.lang === 'en';
+  const T = EN ? {
+    menuClose: 'Close menu', menuOpen: 'Open menu',
+    errName: 'Tell me what to call you',
+    errContact: 'Leave your Telegram, phone or email so I can reply',
+    errMsg: 'Write a few words about your business',
+    mailOpened: 'Opening your email app with a ready message. If it did not open, message me on Telegram.',
+    sending: 'Sending…',
+    sent: 'Thank you! Request received, I will reply the same day.',
+    failed: 'Could not send. Message me on Telegram @AWDBerd or try again.'
+  } : {
+    menuClose: 'Закрити меню', menuOpen: 'Відкрити меню',
+    errName: 'Напишіть, як до вас звертатися',
+    errContact: 'Залиште Telegram, телефон або email, щоб я міг відповісти',
+    errMsg: 'Напишіть кілька слів про ваш бізнес',
+    mailOpened: 'Відкриваю вашу пошту з готовим листом. Якщо вона не відкрилась — напишіть мені в Telegram.',
+    sending: 'Надсилаю…',
+    sent: 'Дякую! Заявку отримав, відповім того ж дня.',
+    failed: 'Не вдалося надіслати. Напишіть мені в Telegram @AWDBerd або спробуйте ще раз.'
+  };
+
   /* Year */
   $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
@@ -26,7 +48,7 @@ const CONFIG = {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    toggle.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     if (open) { const first = $('a', menu); if (first) first.focus(); }
     else if (focusBack) toggle.focus();
   };
@@ -60,9 +82,9 @@ const CONFIG = {
       status.classList.toggle('is-error', isError);
     };
     const rules = {
-      name: { el: $('#f-name'), err: $('#e-name'), msg: 'Напишіть, як до вас звертатися' },
-      contact: { el: $('#f-contact'), err: $('#e-contact'), msg: 'Залиште Telegram, телефон або email, щоб я міг відповісти' },
-      message: { el: $('#f-msg'), err: $('#e-msg'), msg: 'Напишіть кілька слів про ваш бізнес' }
+      name: { el: $('#f-name'), err: $('#e-name'), msg: T.errName },
+      contact: { el: $('#f-contact'), err: $('#e-contact'), msg: T.errContact },
+      message: { el: $('#f-msg'), err: $('#e-msg'), msg: T.errMsg }
     };
     const check = (r) => {
       const ok = r.el.value.trim().length >= 2;
@@ -91,18 +113,19 @@ const CONFIG = {
       const contact = String(data.get('contact')).trim();
       const type = String(data.get('type'));
       const message = String(data.get('message')).trim();
-      const subject = `Заявка на сайт: ${type}`;
+      // Lead emails stay in Ukrainian for me; (EN) marks a request from the English page
+      const subject = `Заявка на сайт${EN ? ' (EN)' : ''}: ${type}`;
       const body = [`Ім'я: ${name}`, `Контакт: ${contact}`, `Тип сайту: ${type}`, '', message].join('\n');
 
       if (!CONFIG.web3formsKey) {
         openMail(subject, body);
-        say('Відкриваю вашу пошту з готовим листом. Якщо вона не відкрилась — напишіть мені в Telegram.');
+        say(T.mailOpened);
         return;
       }
 
       sending = true;
       submitBtn.disabled = true;
-      say('Надсилаю…');
+      say(T.sending);
       const payload = {
         access_key: CONFIG.web3formsKey,
         subject,
@@ -124,9 +147,9 @@ const CONFIG = {
         if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
         form.reset();
         Object.values(rules).forEach((r) => r.el.removeAttribute('aria-invalid'));
-        say('Дякую! Заявку отримав, відповім того ж дня.');
+        say(T.sent);
       } catch (err) {
-        say('Не вдалося надіслати. Напишіть мені в Telegram @AWDBerd або спробуйте ще раз.', true);
+        say(T.failed, true);
       } finally {
         sending = false;
         submitBtn.disabled = false;
