@@ -67,6 +67,7 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 
 .head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 56px; }
 .head__lead { color: var(--muted); max-width: 32em; }
+.head__konstr { grid-column: -2; justify-self: start; font-weight: 600; }
 .head--side { display: block; margin: 0; }
 .head--side .head__lead { margin-top: 20px; }
 

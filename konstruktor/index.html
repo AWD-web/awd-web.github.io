@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Конструктор сайту — Арсеній Богун</title>
+  <meta name="description" content="Зберіть свій сайт: 10 структур, 10 стилів дизайну і 10 палітр кольорів. Одразу бачите, як він виглядатиме, і скільки коштуватиме.">
+  <meta name="theme-color" content="#F3EFE7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Конструктор сайту — оберіть структуру, дизайн і кольори">
+  <meta property="og:description" content="10 структур, 10 стилів, 10 палітр. Живе превʼю і ціна одразу.">
+  <meta property="og:image" content="https://arsenbogun9835-hub.github.io/assets/img/og.png">
+  <link rel="canonical" href="https://arsenbogun9835-hub.github.io/konstruktor/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&family=Manrope:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=Russo+One&family=Nunito:wght@400;700;800&family=Playfair+Display:wght@600;800&family=Lora:wght@400;600&family=Exo+2:wght@400;600;800&family=Montserrat:wght@400;600;800&family=IBM+Plex+Sans:wght@400;600&family=Rubik+Mono+One&family=Rubik:wght@400;600&display=swap">
+  <link rel="stylesheet" href="konstruktor.css">
+  <script src="konstruktor.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#app">Перейти до конструктора</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="logo" href="../" aria-label="Арсеній Богун, на головну портфоліо">
+      <span class="logo__mark" aria-hidden="true">АБ</span>
+      <span class="logo__name">Арсеній Богун</span>
+    </a>
+    <p class="top__title">Конструктор сайту</p>
+    <a class="top__back" href="../#work">Мої роботи</a>
+  </div>
+</header>
+
+<main id="app" class="app">
+  <section class="panel" aria-label="Налаштування сайту">
+    <div class="panel__head">
+      <h1>Зберіть свій сайт</h1>
+      <p class="muted">Оберіть структуру, дизайн і кольори. Превʼю одразу показує, як виглядатиме сайт, а внизу — скільки він коштує.</p>
+    </div>
+
+    <nav class="steps" aria-label="Кроки">
+      <button type="button" class="steps__btn" data-step="0" aria-current="step"><b>1</b>Структура</button>
+      <button type="button" class="steps__btn" data-step="1"><b>2</b>Дизайн</button>
+      <button type="button" class="steps__btn" data-step="2"><b>3</b>Кольори</button>
+      <button type="button" class="steps__btn" data-step="3"><b>4</b>Додатково</button>
+      <button type="button" class="steps__btn" data-step="4"><b>5</b>Замовити</button>
+    </nav>
+
+    <div class="pane" data-pane="0">
+      <h2 class="pane__h">Яка структура вам потрібна?</h2>
+      <div class="field field--inline">
+        <label for="biz">Назва вашого бізнесу <span class="muted">(зʼявиться в превʼю)</span></label>
+        <input id="biz" type="text" maxlength="40" placeholder="Наприклад, Кавʼярня «Ранок»" autocomplete="organization">
+      </div>
+      <div class="opts" role="radiogroup" aria-label="Структура сайту" data-group="structure"></div>
+    </div>
+
+    <div class="pane" data-pane="1" hidden>
+      <h2 class="pane__h">Оберіть стиль дизайну</h2>
+      <div class="opts opts--2" role="radiogroup" aria-label="Стиль дизайну" data-group="style"></div>
+    </div>
+
+    <div class="pane" data-pane="2" hidden>
+      <h2 class="pane__h">Оберіть кольори</h2>
+      <div class="opts opts--2" role="radiogroup" aria-label="Палітра" data-group="palette"></div>
+      <div class="custom">
+        <label class="custom__pick">
+          <input type="color" id="customColor" value="#c2410c">
+          <span>Свій фірмовий колір</span>
+        </label>
+        <button type="button" class="link" id="customReset" hidden>Скинути</button>
+      </div>
+      <fieldset class="mode">
+        <legend>Тема</legend>
+        <label><input type="radio" name="mode" value="auto" checked> Як у стилі</label>
+        <label><input type="radio" name="mode" value="light"> Світла</label>
+        <label><input type="radio" name="mode" value="dark"> Темна</label>
+      </fieldset>
+    </div>
+
+    <div class="pane" data-pane="3" hidden>
+      <h2 class="pane__h">Що додати до сайту?</h2>
+      <div class="extras" data-group="extras"></div>
+    </div>
+
+    <div class="pane" data-pane="4" hidden>
+      <h2 class="pane__h">Ваше замовлення</h2>
+      <dl class="summary" data-summary></dl>
+      <form class="form" novalidate data-form>
+        <div class="field">
+          <label for="f-name">Ваше імʼя</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+          <p class="field__error" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-contact">Telegram, телефон або email</label>
+          <input id="f-contact" name="contact" type="text" required maxlength="120" aria-describedby="e-contact">
+          <p class="field__error" id="e-contact"></p>
+        </div>
+        <div class="field">
+          <label for="f-msg">Коментар <span class="muted">(необовʼязково)</span></label>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1500" placeholder="Що ще важливо: терміни, приклади сайтів, які подобаються"></textarea>
+        </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <button class="btn btn--solid btn--full" type="submit">Надіслати замовлення</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="share">
+        <button type="button" class="btn btn--ghost" id="copyTg">Скопіювати й написати в Telegram</button>
+        <button type="button" class="btn btn--ghost" id="copyLink">Скопіювати посилання на цей варіант</button>
+      </div>
+      <p class="note muted">Ціна орієнтовна. Точну суму і термін я назву після короткої розмови про ваш бізнес. Оплата частинами: 50 % на старті, 50 % після запуску.</p>
+    </div>
+
+    <div class="total">
+      <div>
+        <p class="total__label">Орієнтовно</p>
+        <p class="total__sum"><span data-total>від 50 $</span> <span class="muted total__days" data-days>· 5 днів</span></p>
+      </div>
+      <div class="total__nav">
+        <button type="button" class="btn btn--ghost" data-prev hidden>Назад</button>
+        <button type="button" class="btn btn--solid" data-next>Далі</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Превʼю сайту">
+    <div class="stage__bar">
+      <div class="stage__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="stage__url" data-url>vash-sait.com.ua</p>
+      <div class="device" role="group" aria-label="Розмір превʼю">
+        <button type="button" data-device="desktop" aria-pressed="true">Компʼютер</button>
+        <button type="button" data-device="mobile" aria-pressed="false">Телефон</button>
+      </div>
+    </div>
+    <div class="stage__view">
+      <div class="frame" data-frame>
+        <div class="site" data-site aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="stage__hint muted">Це макет для вибору напряму. Реальний сайт буде з вашими фото, текстами й контактами.</p>
+  </section>
+</main>
+</body>
+</html>
