@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIPCLAW → VOLTWING · energy drink ad concept</title>
+<meta name="description" content="Scroll-driven ad site for two fictional energy drinks: the black RIPCLAW can turns into the silver-blue VOLTWING can as you scroll. Concept by Arsenii Bohun.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#060705">
+<meta property="og:title" content="RIPCLAW → VOLTWING · one can, two energies">
+<meta property="og:description" content="Scroll and watch the can change brand. Unofficial concept with fictional brands.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060705'/%3E%3Cpath d='M9 6l6 20M15 5l6 21M21 6l4 14' stroke='%238cff2e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060705; --ink:#f3f6ee; --muted:rgba(243,246,238,.66);
+  --acc:#8cff2e; --acc-ink:#071000; --claw:#8cff2e;
+  --m:0; --gx:70%; --gy:50%;
+  --wrap:1240px; --pad:clamp(20px,4vw,48px);
+  --f-rip:"Anton",Impact,sans-serif; --f-body:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{overflow-x:hidden;font-size:17px;line-height:1.55}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--acc);color:var(--acc-ink);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* ---------- fixed stage ---------- */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg{position:absolute;inset:0}
+.bg-rip{background:
+  radial-gradient(circle at var(--gx) var(--gy), rgba(140,255,46,.20), transparent 38%),
+  radial-gradient(ellipse at 50% 120%, rgba(140,255,46,.10), transparent 60%), #060705}
+.bg-volt{opacity:var(--m);background:
+  radial-gradient(circle at var(--gx) var(--gy), rgba(255,199,44,.38), rgba(228,0,43,.16) 16%, transparent 40%),
+  linear-gradient(180deg,#071234 0%,#0f2c7a 48%,#2d63d6 100%)}
+.grain{position:absolute;inset:-50%;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bigword{position:absolute;left:0;top:50%;white-space:nowrap;line-height:.8;transform:translate3d(0,-50%,0);will-change:transform}
+.bigword span{display:block;font-size:clamp(160px,27vw,420px);letter-spacing:-.01em;color:transparent}
+.bw-rip{font-family:var(--f-rip);-webkit-text-stroke:2px rgba(140,255,46,.16)}
+.bw-volt{position:absolute;top:0;left:0;font-family:var(--f-body);font-weight:900;font-style:italic;font-stretch:125%;-webkit-text-stroke:2px rgba(255,255,255,.14);opacity:var(--m)}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.can-wrap{position:absolute;left:0;top:0;will-change:transform}
+.can-wrap svg{display:block;width:100%;height:100%;overflow:visible}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),#fff 0,rgba(255,255,255,.85) 30%,rgba(255,240,200,.4) 70%);opacity:0}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:68px;display:flex;align-items:center}
+.top .wrap{display:flex;align-items:center;gap:28px;width:100%}
+.logo{position:relative;display:block;height:30px;width:150px;text-decoration:none}
+.logo span{position:absolute;left:0;top:0;line-height:30px;white-space:nowrap}
+.logo .l-rip{font-family:var(--f-rip);font-size:27px;letter-spacing:.04em;opacity:calc(1 - var(--m))}
+.logo .l-rip i{color:var(--claw);font-style:normal}
+.logo .l-volt{font-weight:900;font-style:italic;font-stretch:125%;font-size:20px;opacity:var(--m)}
+.logo .l-volt i{color:#ff3b5c;font-style:italic}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 12px;font-size:14px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:10px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;
+  background:var(--acc);color:var(--acc-ink);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background-color .3s,color .3s;box-shadow:0 0 0 0 transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--acc)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(243,246,238,.35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 30px -12px rgba(255,255,255,.4)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- sections ---------- */
+main{position:relative;z-index:2}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sec{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 56px}
+.sec .wrap{width:100%}
+.col{max-width:520px}
+.right .col{margin-left:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2{font-weight:400;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+.rip h1,.rip h2{font-family:var(--f-rip)}
+h1{font-size:clamp(56px,8.4vw,128px)}
+h2{font-size:clamp(44px,5.8vw,88px)}
+.volt h2{font-family:var(--f-body);font-weight:900;font-style:italic;font-stretch:125%;letter-spacing:-.02em;line-height:.95;font-size:clamp(38px,5vw,76px)}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.volt h2 em{font-style:italic}
+.lead{margin-top:24px;font-size:clamp(17px,1.35vw,20px);color:var(--muted);max-width:440px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.fact{display:inline-flex;gap:10px;align-items:center;margin-top:30px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fact b{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(243,246,238,.16)}
+.stat{padding:22px 18px 0 0}
+.stat + .stat{padding-left:18px;border-left:1px solid rgba(243,246,238,.16)}
+.stat b{display:block;font-family:var(--f-rip);font-weight:400;font-size:clamp(38px,4vw,58px);line-height:1;color:var(--ink)}
+.volt .stat b{font-family:var(--f-body);font-weight:900;font-style:italic;font-stretch:125%;font-size:clamp(32px,3.4vw,50px)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.35}
+
+.flavours{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 10px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1.5px rgba(243,246,238,.22);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s}
+.chip i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.chip:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px rgba(243,246,238,.6)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:rgba(243,246,238,.1);box-shadow:inset 0 0 0 2px var(--c)}
+.fl-note{margin-top:20px;min-height:54px;color:var(--muted);max-width:430px}
+
+/* the switch moment */
+.switch{height:340vh;position:relative}
+.switch .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:100px 0 40px}
+.switch h2{text-align:center;font-family:var(--f-rip)}
+.lines{position:relative;margin-top:18px;height:clamp(90px,11vw,170px)}
+.lines p{position:absolute;inset:0;text-align:center;font-family:var(--f-rip);text-transform:uppercase;font-size:clamp(54px,9vw,150px);line-height:1;opacity:0;will-change:transform,opacity}
+.lines p.v{font-family:var(--f-body);font-weight:900;font-style:italic;font-stretch:125%;letter-spacing:-.03em;font-size:clamp(44px,7.4vw,120px)}
+.meter{display:flex;align-items:center;gap:16px;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.meter .bar{width:min(320px,46vw);height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8cff2e,#ffc72c,#e4002b);transform-origin:left;transform:scaleX(var(--m))}
+
+/* pick a side */
+.pick{min-height:100vh;min-height:100svh;padding:110px 0 60px;display:flex;align-items:center}
+.pick h2{text-align:center}
+.pick .sub{text-align:center;margin:18px auto 0;color:var(--muted);max-width:520px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.card{position:relative;border-radius:28px;padding:28px 28px 30px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover{transform:translateY(-2px)}
+.card.c-rip{background:linear-gradient(160deg,#10150c,#050604);box-shadow:inset 0 0 0 1px rgba(140,255,46,.25)}
+.card.c-volt{background:linear-gradient(160deg,#173b98,#0a1a4c);box-shadow:inset 0 0 0 1px rgba(255,199,44,.3)}
+.card .mini{height:280px}
+.card .mini svg{height:100%;width:auto;display:block;margin:0 auto;overflow:visible}
+.card h3{font-size:34px;line-height:1;font-weight:400;text-transform:uppercase}
+.c-rip h3{font-family:var(--f-rip);color:#8cff2e}
+.c-volt h3{font-weight:900;font-style:italic;font-stretch:125%;font-size:28px;color:#fff}
+.card ul{list-style:none;margin:16px 0 22px;color:rgba(243,246,238,.75);font-size:15px}
+.card li{padding:7px 0;border-bottom:1px solid rgba(243,246,238,.12)}
+.card .btn{width:100%}
+.c-rip .btn{background:#8cff2e;color:#071000}
+.c-rip .btn:hover{box-shadow:0 10px 30px -8px #8cff2e}
+.c-volt .btn{background:#e4002b;color:#fff}
+.c-volt .btn:hover{box-shadow:0 10px 30px -8px #e4002b}
+.card .btn[aria-pressed="true"]{background:#fff;color:#0a0a0a}
+.verdict{text-align:center;margin-top:26px;min-height:28px;font-weight:700;letter-spacing:.04em}
+
+footer{position:relative;z-index:2;padding:46px 0 40px;border-top:1px solid rgba(255,255,255,.14);background:rgba(4,10,30,.55);backdrop-filter:blur(8px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+footer p{font-size:14px;color:rgba(243,246,238,.7);max-width:620px}
+footer p b{color:#fff}
+footer .links{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero entrance */
+[data-enter] .e{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+[data-enter] .e:nth-child(2){animation-delay:.12s}
+[data-enter] .e:nth-child(3){animation-delay:.24s}
+[data-enter] .e:nth-child(4){animation-delay:.36s}
+[data-enter] .e:nth-child(5){animation-delay:.48s}
+@keyframes rise{to{opacity:1;transform:none}}
+.capture [data-enter] .e{animation:none;opacity:1;transform:none}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  body{font-size:16px}
+  .top{height:60px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+  .nav{display:none}
+  .top .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:13px}
+  .sec{align-items:flex-start;padding:88px 0 0;min-height:100vh;min-height:100svh}
+  .col,.right .col{max-width:none;margin:0}
+  .right .col{text-align:left}
+  h1{font-size:clamp(46px,13vw,72px)}
+  h2{font-size:clamp(40px,11.5vw,64px)}
+  .volt h2{font-size:clamp(32px,9.4vw,52px)}
+  .eyebrow{margin-bottom:14px;font-size:12px}
+  .lead{margin-top:14px;font-size:15.5px;line-height:1.5}
+  .actions{margin-top:20px;gap:10px}
+  .actions .btn{flex:1;padding:0 12px;font-size:13px}
+  .fact{display:none}
+  .stats{margin-top:22px}
+  .stat{padding:14px 10px 0 0}
+  .stat + .stat{padding-left:12px}
+  .stat b{font-size:34px}
+  .volt .stat b{font-size:26px}
+  .stat span{font-size:12.5px}
+  .flavours{margin-top:20px;gap:8px}
+  .chip{padding:0 12px 0 8px;font-size:13px;gap:8px}
+  .chip i{width:22px;height:22px}
+  .fl-note{font-size:14.5px;margin-top:12px}
+  .switch .pin{padding:84px 0 30px}
+  .lines{margin-top:12px;height:120px}
+  .lines p{font-size:11.6vw}
+  .lines p.v{font-size:10vw}
+  .top{background:linear-gradient(180deg,rgba(4,8,20,.9),rgba(4,8,20,0))}
+  .pick{padding:88px 0 40px}
+  .duo{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .card{grid-template-columns:1fr;padding:18px 14px 16px;gap:10px;border-radius:22px;text-align:center}
+  .card .mini{height:190px}
+  .card h3{font-size:28px}
+  .c-volt h3{font-size:19px}
+  .card ul{font-size:13px;margin:8px 0 14px}
+  .card .btn{font-size:12px;padding:0 8px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-enter] .e{animation:none;opacity:1;transform:none}
+  .btn,.chip,.card{transition:none}
+}
+</style>
+</head>
+<body>
+<!-- Unofficial concept. RIPCLAW and VOLTWING are fictional brands; the can is drawn in SVG by script below.
+     Deal (by hand, Node is not installed): product page · hero: product (drawn can, the brief's own) · moment: pinned can switch (#switch) · palette: two worlds (black + acid green → navy + red/gold) -->
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="stage" aria-hidden="true">
+  <div class="bg bg-rip"></div>
+  <div class="bg bg-volt"></div>
+  <div class="bigword" id="bigword"><span class="bw-rip">RIPCLAW RIPCLAW</span><span class="bw-volt">VOLTWING VOLTWING</span></div>
+  <canvas id="fx"></canvas>
+  <div class="can-wrap" id="canWrap"></div>
+  <div class="grain"></div>
+  <div class="flash" id="flash"></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="RIPCLAW and VOLTWING, back to top"><span class="l-rip">RIP<i>CLAW</i></span><span class="l-volt">VOLT<i>WING</i></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#taste">Inside the can</a><a href="#flavours">Flavours</a><a href="#switch">The switch</a><a href="#pick">Pick a side</a>
+    </nav>
+    <a class="btn" href="#pick">Pick your can</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec rip" id="top" data-enter>
+    <div class="wrap"><div class="col">
+      <p class="eyebrow e">RIPCLAW Energy · 500 ml</p>
+      <h1 class="e">Energy drink <em>with teeth.</em></h1>
+      <p class="lead e">Black can, lime bite, 160 mg of caffeine. Made for night shifts, last laps and the idea that shows up at 3 a.m.</p>
+      <div class="actions e">
+        <a class="btn" href="#flavours">Choose a flavour</a>
+        <a class="btn ghost" href="#switch">Watch the can change</a>
+      </div>
+      <p class="fact e"><b>500 ml</b> · <b>160 mg</b> caffeine · scroll down</p>
+    </div></div>
+  </section>
+
+  <section class="sec rip" id="taste">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow">Inside the can</p>
+      <h2>Half a litre of <em>loud.</em></h2>
+      <p class="lead">Sharp lime up front, dark sugar-free finish, cold carbonation that bites back. One can is a whole night.</p>
+      <div class="stats">
+        <div class="stat"><b>500</b><span>millilitres in the tall black can</span></div>
+        <div class="stat"><b>160</b><span>mg caffeine, about two espressos</span></div>
+        <div class="stat"><b>0 g</b><span>sugar in every flavour</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec rip right" id="flavours">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow">Three flavours</p>
+      <h2>Pick the <em>claw</em> colour.</h2>
+      <div class="flavours" role="group" aria-label="RIPCLAW flavours">
+        <button class="chip" style="--c:#8cff2e" aria-pressed="true" data-c="#8cff2e" data-n="Lime Riot: sharp lime with a sour edge. The original.">  <i></i>Lime Riot</button>
+        <button class="chip" style="--c:#ff2e63" aria-pressed="false" data-c="#ff2e63" data-n="Black Cherry: dark cherry, a little bitter, very cold.">  <i></i>Black Cherry</button>
+        <button class="chip" style="--c:#7fe7ff" aria-pressed="false" data-c="#7fe7ff" data-n="Glacier: white grape and mint, the lightest of the three.">  <i></i>Glacier</button>
+      </div>
+      <p class="fl-note" id="flNote" aria-live="polite">Lime Riot: sharp lime with a sour edge. The original.</p>
+    </div></div>
+  </section>
+
+  <section class="switch" id="switch" aria-labelledby="switch-h">
+    <div class="pin">
+      <h2 id="switch-h" class="wrap" style="font-size:clamp(14px,1.2vw,16px);letter-spacing:.3em;color:var(--muted);font-family:var(--f-body);font-weight:700">The switch</h2>
+      <div class="lines" id="lines">
+        <p>Hold that sip.</p>
+        <p>The claw lets go.</p>
+        <p class="v">Now take off.</p>
+      </div>
+      <div style="flex:1"></div>
+      <div class="meter"><span>Ripclaw</span><span class="bar"><i></i></span><span>Voltwing</span></div>
+    </div>
+  </section>
+
+  <section class="sec volt" id="lift">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow" style="color:#ffc72c">VOLTWING Energy · 250 ml</p>
+      <h2>Lighter can. <em style="color:#ffc72c">Higher lift.</em></h2>
+      <p class="lead">A slim silver-and-blue can with a citrus-gold taste and 80 mg of caffeine. For the morning climb, the long drive and the exam at nine.</p>
+      <div class="actions">
+        <a class="btn" href="#pick">Pick your can</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec volt right" id="volt">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow" style="color:#ffc72c">Inside the slim can</p>
+      <h2>Small can, <em style="color:#ffc72c">clean climb.</em></h2>
+      <p class="lead">Bright citrus, a touch of honey, fine bubbles. It starts quick and lands soft, no crash at four.</p>
+      <div class="stats">
+        <div class="stat"><b>250</b><span>millilitres in the slim can</span></div>
+        <div class="stat"><b>80</b><span>mg caffeine, about one espresso</span></div>
+        <div class="stat"><b>110</b><span>kcal, sweetened with cane sugar</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="pick volt" id="pick" aria-labelledby="pick-h">
+    <div class="wrap">
+      <h2 id="pick-h">Two cans. <em style="color:#ffc72c">Pick a side.</em></h2>
+      <p class="sub">Same page, two energies. Tap the one you would grab first.</p>
+      <div class="duo">
+        <article class="card c-rip">
+          <div class="mini" data-can="rip"></div>
+          <div>
+            <h3>Ripclaw</h3>
+            <ul><li>500 ml · 160 mg</li><li>Lime, cherry, glacier</li></ul>
+            <button class="btn" data-side="Ripclaw" aria-pressed="false">Team Claw</button>
+          </div>
+        </article>
+        <article class="card c-volt">
+          <div class="mini" data-can="volt"></div>
+          <div>
+            <h3>Voltwing</h3>
+            <ul><li>250 ml · 80 mg</li><li>Citrus and honey</li></ul>
+            <button class="btn" data-side="Voltwing" aria-pressed="false">Team Wing</button>
+          </div>
+        </article>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Unofficial ad concept.</b> RIPCLAW and VOLTWING are fictional brands, not real products. Design and code: <b>Arsenii Bohun</b>, websites for small business.</p>
+    <div class="links">
+      <a class="btn ghost" href="../../en/index.html">See the portfolio</a>
+      <a class="btn" href="../../en/index.html#contact">Order a site like this</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const Q = new URLSearchParams(location.search);
+const CAPTURE = Q.has('capture');
+if (CAPTURE) document.documentElement.classList.add('capture');
+const RM = !CAPTURE && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const bump = (x, c, w) => Math.max(0, 1 - Math.abs(x - c) / w);
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ================= the can (SVG) ================= */
+const LW = 471, LH = 500;            // label texture box (wrap width = pi * 150)
+const TALL = { W: 156, H: 500 }, SLIM = { W: 118, H: 446 };
+let uid = 0;
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function claw(r, x0, y0, x1, y1, w) {
+  const N = 18, dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+  const L = [], R = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, px = x0 + dx * t, py = y0 + dy * t, ww = w * Math.pow(Math.sin(Math.PI * Math.min(.98, t * .92 + .04)), .55);
+    L.push([px + nx * (ww + (r() - .5) * 5), py + ny * (ww + (r() - .5) * 5)]);
+    R.push([px - nx * (ww * .55 + (r() - .5) * 4), py - ny * (ww * .55 + (r() - .5) * 4)]);
+  }
+  return 'M' + L.concat(R.reverse()).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+}
+
+function ripTexture(defs, id) {
+  const g = el('g', { id }, defs), r = rng(7);
+  el('rect', { width: LW, height: LH, fill: '#0b0d0a' }, g);
+  for (let i = 0; i < 160; i++) el('circle', { cx: r() * LW, cy: r() * LH, r: r() * 1.4 + .3, fill: '#1c2118' }, g);
+  // back panel: barcode-ish bars + small type
+  for (let i = 0; i < 9; i++) el('rect', { x: 40 + i * 6 + (i % 3) * 2, y: 300, width: i % 2 ? 2 : 4, height: 46, fill: '#d9dfd2', opacity: .8 }, g);
+  el('text', { x: 38, y: 372, fill: '#8a9184', 'font-size': 10, 'font-family': 'Archivo', 'font-weight': 700, 'letter-spacing': 2 }, g).textContent = 'NO SUGAR · 160 MG';
+  const vt = el('text', { x: 0, y: 0, fill: 'var(--claw)', 'font-size': 64, 'font-family': 'Anton', transform: 'translate(388 410) rotate(-90)', 'letter-spacing': 2, opacity: .95 }, g);
+  vt.textContent = 'RIPCLAW';
+  // front: claw slashes
+  const cg = el('g', { fill: 'var(--claw)' }, g);
+  const glow = el('g', { fill: 'var(--claw)', opacity: .35, filter: `url(#blur${id})` }, g);
+  const f = el('filter', { id: 'blur' + id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs); el('feGaussianBlur', { stdDeviation: 7 }, f);
+  [[150, 160, 262, 384, 11], [186, 128, 306, 368, 14], [228, 136, 330, 340, 10]].forEach(c => {
+    const d = claw(r, ...c); el('path', { d }, cg); el('path', { d }, glow);
+  });
+  g.insertBefore(glow, cg);
+  const t = el('text', { x: 235, y: 104, 'text-anchor': 'middle', fill: '#f3f6ee', 'font-size': 40, 'font-family': 'Anton', 'letter-spacing': 1.5 }, g); t.textContent = 'RIPCLAW';
+  const t2 = el('text', { x: 235, y: 446, 'text-anchor': 'middle', fill: '#f3f6ee', 'font-size': 15, 'font-family': 'Archivo', 'font-weight': 800, 'letter-spacing': 7 }, g); t2.textContent = 'ENERGY';
+  const t3 = el('text', { x: 235, y: 464, 'text-anchor': 'middle', fill: 'var(--claw)', 'font-size': 9, 'font-family': 'Archivo', 'font-weight': 700, 'letter-spacing': 3 }, g); t3.textContent = '500 ML';
+}
+
+function voltTexture(defs, id) {
+  const g = el('g', { id }, defs);
+  const pb = el('pattern', { id: id + 'pb', width: 16, height: 16, patternUnits: 'userSpaceOnUse' }, defs);
+  el('rect', { width: 16, height: 16, fill: '#1d43a8' }, pb); el('path', { d: 'M8 1 15 8 8 15 1 8Z', fill: '#2a56c4' }, pb);
+  const ps = el('pattern', { id: id + 'ps', width: 16, height: 16, patternUnits: 'userSpaceOnUse' }, defs);
+  el('rect', { width: 16, height: 16, fill: '#cfd6e2' }, ps); el('path', { d: 'M8 1 15 8 8 15 1 8Z', fill: '#2148b0' }, ps);
+  el('rect', { x: 0, y: 0, width: 235, height: LH, fill: `url(#${id}pb)` }, g);
+  el('rect', { x: 235, y: 0, width: 236, height: LH, fill: `url(#${id}ps)` }, g);
+  // sun + wings emblem
+  const sg = el('radialGradient', { id: id + 'sun' }, defs);
+  el('stop', { offset: 0, 'stop-color': '#ffe27a' }, sg); el('stop', { offset: .55, 'stop-color': '#ffc72c' }, sg); el('stop', { offset: 1, 'stop-color': '#e4002b' }, sg);
+  const em = el('g', {}, g);
+  el('circle', { cx: 235, cy: 238, r: 52, fill: '#0d1f5c', opacity: .25 }, em);
+  const wing = s => el('path', { d: `M${235 + s * 26} 246 C ${235 + s * 60} 232, ${235 + s * 80} 214, ${235 + s * 98} 186 C ${235 + s * 82} 222, ${235 + s * 64} 244, ${235 + s * 30} 258 Z
+    M${235 + s * 28} 258 C ${235 + s * 58} 254, ${235 + s * 76} 244, ${235 + s * 92} 226 C ${235 + s * 78} 254, ${235 + s * 58} 266, ${235 + s * 30} 270 Z`, fill: '#ffffff', stroke: '#0d1f5c', 'stroke-width': 1.5 }, em);
+  wing(1); wing(-1);
+  el('circle', { cx: 235, cy: 246, r: 30, fill: `url(#${id}sun)` }, em);
+  const tx = el('text', { x: 235, y: 330, 'text-anchor': 'middle', fill: '#e4002b', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'font-size': 20, 'font-family': 'Archivo', 'font-weight': 900, 'font-style': 'italic', style: 'font-stretch:112%', 'letter-spacing': -.5 }, g);
+  tx.textContent = 'VOLTWING';
+  const t2 = el('text', { x: 235, y: 352, 'text-anchor': 'middle', fill: '#0d1f5c', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 10, 'font-family': 'Archivo', 'font-weight': 800, 'letter-spacing': 3.5 }, g);
+  t2.textContent = 'ENERGY DRINK';
+  el('rect', { x: 0, y: 410, width: LW, height: 6, fill: '#e4002b' }, g);
+  const t3 = el('text', { x: 235, y: 446, 'text-anchor': 'middle', fill: '#fff', stroke: '#0d1f5c', 'stroke-width': 3, 'paint-order': 'stroke', 'font-size': 11, 'font-family': 'Archivo', 'font-weight': 800, 'letter-spacing': 3 }, g);
+  t3.textContent = '250 ML';
+  const vt = el('text', { fill: '#fff', 'font-size': 40, 'font-family': 'Archivo', 'font-weight': 900, 'font-style': 'italic', transform: 'translate(70 400) rotate(-90)', opacity: .9 }, g);
+  vt.textContent = 'VOLTWING';
+}
+
+function makeCan(host, brand) {
+  const id = 'c' + (++uid);
+  const svg = el('svg', { viewBox: '0 0 200 540', role: 'img', 'aria-label': brand === 'volt' ? 'VOLTWING can' : 'RIPCLAW can' }, host);
+  const defs = el('defs', {}, svg);
+  const alu = el('linearGradient', { id: id + 'alu', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  [[0, '#5d636b'], [.18, '#c9ced5'], [.32, '#f4f6f8'], [.5, '#9aa0a8'], [.78, '#d5d9de'], [1, '#4b5058']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, alu));
+  const sh = el('linearGradient', { id: id + 'sh', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  [[0, 'rgba(0,0,0,.72)'], [.1, 'rgba(0,0,0,.22)'], [.24, 'rgba(255,255,255,.30)'], [.31, 'rgba(255,255,255,.06)'], [.55, 'rgba(0,0,0,0)'], [.82, 'rgba(0,0,0,.28)'], [1, 'rgba(0,0,0,.78)']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, sh));
+  const flr = el('radialGradient', { id: id + 'flr' }, defs);
+  el('stop', { offset: 0, 'stop-color': 'rgba(0,0,0,.55)' }, flr); el('stop', { offset: 1, 'stop-color': 'rgba(0,0,0,0)' }, flr);
+  ripTexture(defs, id + 'rt'); voltTexture(defs, id + 'vt');
+  const cp = el('clipPath', { id: id + 'cp' }, defs); const cpp = el('path', {}, cp);
+  const wp = el('clipPath', { id: id + 'wp' }, defs); const wr = el('rect', { x: -50, width: 300 }, wp);
+
+  const floor = el('ellipse', { fill: `url(#${id}flr)` }, svg);
+  const body = el('g', { 'clip-path': `url(#${id}cp)` }, svg);
+  const gA = el('g', {}, body); el('use', { href: `#${id}rt` }, gA); el('use', { href: `#${id}rt`, x: LW }, gA);
+  const wipeG = el('g', { 'clip-path': `url(#${id}wp)` }, body);
+  const gB = el('g', {}, wipeG); el('use', { href: `#${id}vt` }, gB); el('use', { href: `#${id}vt`, x: LW }, gB);
+  const neck = el('rect', { fill: `url(#${id}alu)` }, body);
+  const base = el('rect', { fill: `url(#${id}alu)` }, body);
+  const dark = el('g', {}, body); const neckD = el('rect', { fill: '#000' }, dark); const baseD = el('rect', { fill: '#000' }, dark);
+  const shade = el('rect', { fill: `url(#${id}sh)` }, body);
+  const seam = el('rect', { fill: '#fff', x: -50, width: 300, height: 4 }, body);
+  const lid = el('ellipse', { fill: `url(#${id}alu)` }, svg);
+  const lidIn = el('ellipse', { fill: '#7d838b' }, svg);
+  const tab = el('path', { fill: '#c3c8cf', stroke: '#6b7179', 'stroke-width': .8 }, svg);
+
+  const B = 528;
+  return {
+    svg,
+    draw(m, turn, opt = {}) {
+      const geo = eio(clamp((m - .3) / .45));
+      const W = lerp(TALL.W, SLIM.W, geo), H = lerp(TALL.H, SLIM.H, geo), cx = 100, T = B - H;
+      const hw = W / 2, nk = .088 * H, bt = .04 * H, lip = .4 * W;
+      cpp.setAttribute('d', `M${cx - lip} ${T} L${cx + lip} ${T} C${cx + lip + 3} ${T + nk * .45} ${cx + hw} ${T + nk * .55} ${cx + hw} ${T + nk}
+        L${cx + hw} ${B - bt} C${cx + hw} ${B - bt * .3} ${cx + hw - 6} ${B} ${cx + hw - 12} ${B} L${cx - hw + 12} ${B}
+        C${cx - hw + 6} ${B} ${cx - hw} ${B - bt * .3} ${cx - hw} ${B - bt} L${cx - hw} ${T + nk} C${cx - hw} ${T + nk * .55} ${cx - lip - 3} ${T + nk * .45} ${cx - lip} ${T} Z`);
+      const sx = W / 150, sy = H / LH;
+      const off = ((turn % 1) + 1) % 1 * LW;
+      // label front (x=235) sits at cx when off = 0; the second copy at +LW covers the wrap
+      const t1 = `translate(${cx - 235 * sx - off * sx} ${T}) scale(${sx} ${sy})`;
+      gA.setAttribute('transform', t1); gB.setAttribute('transform', t1);
+      const wipe = clamp((m - .38) / .26);
+      const wy = B - (H + 20) * wipe;
+      wr.setAttribute('y', wy); wr.setAttribute('height', B + 20 - wy);
+      seam.setAttribute('y', wy - 2); seam.setAttribute('opacity', wipe > 0 && wipe < 1 ? .95 : 0);
+      [[neck, T, nk + 2], [base, B - bt - 2, bt + 2]].forEach(([r, y, h]) => { r.setAttribute('x', cx - hw); r.setAttribute('y', y); r.setAttribute('width', W); r.setAttribute('height', h); });
+      [[neckD, T, nk + 2], [baseD, B - bt - 2, bt + 2]].forEach(([r, y, h]) => { r.setAttribute('x', cx - hw); r.setAttribute('y', y); r.setAttribute('width', W); r.setAttribute('height', h); });
+      dark.setAttribute('opacity', .5 * (1 - wipe));
+      shade.setAttribute('x', cx - hw); shade.setAttribute('y', T); shade.setAttribute('width', W); shade.setAttribute('height', H);
+      lid.setAttribute('cx', cx); lid.setAttribute('cy', T); lid.setAttribute('rx', lip); lid.setAttribute('ry', lip * .16);
+      lidIn.setAttribute('cx', cx); lidIn.setAttribute('cy', T + .5); lidIn.setAttribute('rx', lip * .86); lidIn.setAttribute('ry', lip * .12);
+      const tw = lip * .55;
+      tab.setAttribute('d', `M${cx - tw * .5} ${T - 1} q${tw * .5} ${-lip * .1} ${tw} 0 q${-tw * .5} ${lip * .13} ${-tw} 0Z`);
+      floor.setAttribute('cx', cx); floor.setAttribute('cy', B + 4); floor.setAttribute('rx', hw * 1.5 + (opt.floor || 0)); floor.setAttribute('ry', 10);
+      return { W, H };
+    }
+  };
+}
+
+/* ================= stage ================= */
+const wrapEl = document.getElementById('canWrap');
+const can = makeCan(wrapEl, 'rip');
+const root = document.documentElement.style;
+const fx = document.getElementById('fx'), ctx = fx.getContext('2d');
+const flash = document.getElementById('flash');
+const bigword = document.getElementById('bigword');
+const lines = [...document.querySelectorAll('#lines p')];
+let vw = 0, vh = 0, dpr = 1, keys = [], sw = { top: 0, span: 1 }, mobile = false, pickTop = 0;
+
+function layout() {
+  vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+  mobile = vw <= 820;
+  fx.width = vw * dpr; fx.height = vh * dpr;
+  const top = id => document.getElementById(id).getBoundingClientRect().top + scrollY;
+  const s = document.getElementById('switch');
+  sw = { top: top('switch'), span: s.offsetHeight - vh };
+  pickTop = top('pick');
+  // can targets per section: x (vw from centre), y (vh from centre), s (height in vh), tilt (deg)
+  const D = mobile ? {
+    hero: { x: .04, y: .25, s: .44, r: 8, k: 0 }, taste: { x: .18, y: .3, s: .38, r: 12, k: 1 }, fl: { x: -.18, y: .28, s: .4, r: -10, k: 2 },
+    sw: { x: 0, y: .1, s: .56, r: 0, k: 2 }, lift: { x: .1, y: .26, s: .44, r: 10, k: 3 }, volt: { x: -.14, y: .28, s: .42, r: -10, k: 4 }
+  } : {
+    hero: { x: .2, y: .02, s: .86, r: 9, k: 0 }, taste: { x: .24, y: .02, s: .8, r: 13, k: 1 }, fl: { x: -.22, y: .02, s: .82, r: -11, k: 2 },
+    sw: { x: 0, y: .16, s: .58, r: 0, k: 2 }, lift: { x: .22, y: .02, s: .8, r: 10, k: 3 }, volt: { x: -.22, y: .02, s: .8, r: -9, k: 4 }
+  };
+  keys = [
+    [0, D.hero], [top('taste'), D.taste], [top('flavours'), D.fl],
+    [sw.top, D.sw], [sw.top + sw.span, D.sw],
+    [top('lift'), D.lift], [top('volt'), D.volt], [pickTop, { ...D.volt, x: mobile ? 0 : -.05, y: -.9, s: mobile ? .3 : .5, r: -30 }]
+  ];
+}
+
+function target(y) {
+  let i = 0; while (i < keys.length - 2 && y >= keys[i + 1][0]) i++;
+  const [y0, a] = keys[i], [y1, b] = keys[i + 1];
+  const t = eio((y - y0) / Math.max(1, y1 - y0));
+  const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], t); return o;
+}
+
+/* particles: pure functions of time and morph, so frame capture is deterministic */
+const P = Array.from({ length: 70 }, (_, i) => { const r = rng(i * 31 + 5); return { x: r(), y: r(), s: .3 + r() * .9, z: .4 + r() * 1.4, ph: r() * 6.28 }; });
+const BURST = Array.from({ length: 90 }, (_, i) => { const r = rng(i * 17 + 99); return { a: r() * 6.283, v: .25 + r() * .9, z: 1 + r() * 3, g: r() }; });
+function drawFx(t, m, cxp, cyp, canH) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh);
+  if (RM) return;
+  for (const p of P) {
+    const y = ((p.y * vh - t * 40 * p.s) % (vh + 40) + vh + 40) % (vh + 40) - 20;
+    const x = p.x * vw + Math.sin(t * .6 + p.ph) * 18;
+    const a = .55 * (.4 + .6 * Math.sin(t * 1.3 + p.ph) ** 2);
+    if (m < 1) { ctx.fillStyle = `rgba(140,255,46,${a * (1 - m)})`; ctx.beginPath(); ctx.arc(x, y, p.z, 0, 6.283); ctx.fill(); }
+    if (m > 0) { ctx.fillStyle = p.ph > 3 ? `rgba(255,214,90,${a * m})` : `rgba(255,255,255,${a * m * .8})`; ctx.fillRect(x, vh - y, p.z * .8, p.z * 4); }
+  }
+  const b = clamp((m - .44) / .5);
+  if (b > 0 && b < 1) {
+    const k = eo(b), fade = 1 - b;
+    for (const q of BURST) {
+      const d = k * q.v * Math.max(vw, vh) * .55;
+      const x = cxp + Math.cos(q.a) * d, y = cyp + Math.sin(q.a) * d * .8 + k * k * 60;
+      ctx.fillStyle = q.g < .45 ? `rgba(140,255,46,${fade})` : q.g < .8 ? `rgba(255,199,44,${fade})` : `rgba(228,0,43,${fade})`;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(q.a); ctx.fillRect(-q.z * 3, -q.z / 2, q.z * 6, q.z); ctx.restore();
+    }
+  }
+}
+
+const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
+let clock = 0, smoothY = scrollY, t0 = null;
+
+function render(y, t) {
+  const st = target(y);
+  const ml = (y - sw.top) / Math.max(1, sw.span);           // 0..1 inside the switch
+  const m = ss(clamp((ml - .12) / .62));
+  // can entrance on load
+  const enter = eo(t / 1.3);
+  // spin: idle + scroll + three fast turns during the switch
+  // the front faces the viewer at rest; one full turn between sections, three during the switch
+  const turn = st.k + (RM ? 0 : Math.sin(t * .7) * .06 + eio(clamp((ml - .05) / .7)) * 3);
+  const canPx = st.s * vh;
+  const w = canPx * 200 / 540;
+  const cxp = vw / 2 + st.x * vw, cyp = vh / 2 + st.y * vh + (1 - enter) * 120;
+  const shake = RM ? 0 : bump(ml, .4, .16) * Math.sin(t * 60) * 5;
+  const pulse = 1 + bump(ml, .5, .14) * .08;
+  const bob = RM ? 0 : Math.sin(t * 1.4) * 6;
+  wrapEl.style.width = w + 'px'; wrapEl.style.height = canPx + 'px';
+  wrapEl.style.transform = `translate3d(${cxp - w / 2 + shake}px,${cyp - canPx / 2 + bob}px,0) rotate(${st.r * (1 - bump(ml, .45, .4))}deg) scale(${pulse * (.85 + .15 * enter)})`;
+  wrapEl.style.opacity = enter * clamp(1 - (y - (pickTop - vh * .55)) / (vh * .4));
+  const glowA = .35 + bump(ml, .38, .2) * .8;
+  wrapEl.style.filter = m < .5
+    ? `drop-shadow(0 0 ${30 + 60 * bump(ml, .38, .2)}px rgba(140,255,46,${glowA * (1 - m * 2)}))`
+    : `drop-shadow(0 0 50px rgba(255,199,44,${.35 * m}))`;
+  can.draw(m, turn);
+  root.setProperty('--m', m.toFixed(4));
+  root.setProperty('--gx', (cxp / vw * 100).toFixed(2) + '%');
+  root.setProperty('--gy', (cyp / vh * 100).toFixed(2) + '%');
+  root.setProperty('--acc', mix([140, 255, 46], [228, 0, 43], m));
+  root.setProperty('--acc-ink', m > .5 ? '#fff' : '#071000');
+  flash.style.opacity = RM ? 0 : (bump(ml, .45, .05) * .7).toFixed(3);
+  bigword.style.transform = `translate3d(${-((y * .35) % (vw * 1.2))}px,-50%,0)`;
+  // switch lines
+  const L = [[0, .2], [.2, .48], [.62, 1.01]];
+  lines.forEach((p, i) => {
+    const [a, b] = L[i], k = clamp((ml - a) / .07), out = i < 2 ? clamp((ml - b + .07) / .07) : 0;
+    const o = ml < -.1 ? 0 : k * (1 - out);
+    p.style.opacity = o; p.style.transform = `translate3d(0,${(1 - k) * 40 - out * 40}px,0) scale(${1 + out * .06})`;
+  });
+  drawFx(t, m, cxp, cyp, canPx);
+}
+
+let mini = [];
+function loop(now) {
+  if (t0 === null) t0 = now;
+  clock = (now - t0) / 1000;
+  smoothY = RM ? scrollY : lerp(smoothY, scrollY, .14);
+  if (Math.abs(smoothY - scrollY) < .3) smoothY = scrollY;
+  render(smoothY, clock);
+  mini.forEach((c, i) => { if (!RM) c.turn += c.hover ? .012 : (Math.round(c.turn) - c.turn) * .06; c.can.draw(c.m, c.turn + (RM ? 0 : Math.sin(clock * .8 + i) * .05)); });
+  requestAnimationFrame(loop);
+}
+
+// mini cans in "pick a side"
+document.querySelectorAll('[data-can]').forEach(h => {
+  const c = makeCan(h, h.dataset.can); c.svg.setAttribute('viewBox', '0 -20 200 570');
+  const o = { can: c, m: h.dataset.can === 'volt' ? 1 : 0, hover: false, turn: 0 };
+  const card = h.closest('.card'); card.addEventListener('pointerenter', () => o.hover = true); card.addEventListener('pointerleave', () => o.hover = false);
+  mini.push(o);
+});
+
+// flavours
+const note = document.getElementById('flNote');
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  root.setProperty('--claw', b.dataset.c); note.textContent = b.dataset.n;
+}));
+// pick a side
+const verdict = document.getElementById('verdict');
+const sideBtns = document.querySelectorAll('[data-side]');
+function setSide(s) {
+  sideBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.side === s));
+  verdict.textContent = s ? `Your side: ${s}. Good choice.` : '';
+}
+sideBtns.forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('rv-side', b.dataset.side); } catch (e) {} setSide(b.dataset.side); }));
+try { setSide(localStorage.getItem('rv-side')); } catch (e) {}
+
+addEventListener('resize', () => { layout(); });
+layout();
+
+// frame capture hook for the video: window.__cap(scrollY, seconds)
+window.__cap = (y, t) => { scrollTo(0, y); smoothY = y; render(y, t); mini.forEach((c, i) => c.can.draw(c.m, Math.sin(t * .8 + i) * .05)); return document.documentElement.scrollHeight; };
+window.__layout = () => { layout(); return { switchTop: sw.top, switchSpan: sw.span, pickTop, h: document.documentElement.scrollHeight }; };
+if (CAPTURE) { mini.forEach(c => c.can.draw(c.m, 0)); render(0, 2); }
+else document.fonts.ready.then(() => { layout(); requestAnimationFrame(loop); });
+})();
+</script>
+</body>
+</html>
