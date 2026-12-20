@@ -28,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File .claude/serve.ps1
 
 ## Ціни
 
-Ціни стоять у секції `#services`. Ціни з атрибутом `data-assumed` (200 $, 10 $) — орієнтовні: перевірте й приберіть атрибут.
+Ціни стоять у секції `#services`. Змінили ціну — оновіть також `en/index.html` і прайс для Instagram у `brand/`.
 
 ## Публікація
 

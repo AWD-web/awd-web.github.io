@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Рань. Кав'ярня на Подолі в Києві</title>
+<meta name="description" content="Кав'ярня «Рань» на Подолі: еспресо, холодна кава, матча й свіжа випічка щодня з ранку.">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:title" content="Рань. Кав'ярня на Подолі">
+<meta property="og:description" content="Кава, поки місто спить. Щодня з 7:00.">
+<meta property="og:image" content="img/cup-sm.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b3346'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%23c58b4b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- Демо-концепт. Назва, ціни, години й адреса вигадані (data-assumed), фото: Unsplash. -->
+<a class="skip" href="#main">До вмісту</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="logo" href="#top">Рань</a>
+    <nav aria-label="Головне меню">
+      <a href="#coffee">Кава</a>
+      <a href="#sweets">Тістечка</a>
+      <a href="#place" class="wide">Місце</a>
+      <a href="#visit">Години</a>
+    </nav>
+    <a class="btn btn--s wide" href="https://www.google.com/maps/search/?api=1&amp;query=Контрактова+площа+Київ" target="_blank" rel="noopener">Як дійти</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="stage" id="top" aria-labelledby="h1">
+    <div class="stage__pin">
+      <div class="hero">
+        <h1 id="h1">Кава, поки місто спить.</h1>
+        <p>Кав'ярня «Рань» на Подолі. Еспресо й&nbsp;свіжа випічка з&nbsp;<span data-assumed>7:00</span>.</p>
+        <div class="hero__do">
+          <a class="btn" href="#coffee">Обрати каву</a>
+          <a class="more" href="#sweets">Подивитися тістечка</a>
+        </div>
+      </div>
+      <div class="cup" data-cup>
+        <img src="img/cup.webp" srcset="img/cup-sm.webp 1400w, img/cup.webp 2600w" sizes="(max-width: 700px) 460px, 2600px" width="2600" height="2600" fetchpriority="high" alt="Еспресо в білій чашці на темно-синьому блюдці, вигляд згори">
+      </div>
+      <p class="say" data-say>Перша чашка о&nbsp;7:00.<br>Далі прокидаються всі інші.</p>
+    </div>
+  </section>
+
+  <section class="coffee" id="coffee" aria-labelledby="coffee-h">
+    <div class="wrap">
+      <h2 id="coffee-h">Складіть свою каву.</h2>
+      <form class="pick" data-pick>
+        <div class="pick__pic" data-pics>
+          <img class="on" data-for="espresso" src="img/espresso.webp" width="1200" height="1400" loading="lazy" alt="Еспресо в маленькій керамічній чашці">
+          <img data-for="americano" src="img/americano.webp" width="1200" height="1400" loading="lazy" alt="Американо в білій чашці">
+          <img data-for="cappuccino" src="img/cappuccino.webp" width="1200" height="1400" loading="lazy" alt="Капучино з малюнком на пінці, вигляд згори">
+          <img data-for="icelatte" src="img/icelatte.webp" width="1200" height="1400" loading="lazy" alt="Лате з льодом у високій склянці">
+          <img data-for="matcha" src="img/matcha.webp" width="1200" height="1400" loading="lazy" alt="Матча з льодом у склянці на дерев'яній підставці">
+          <img data-for="coldbrew" src="img/coldbrew.webp" width="1144" height="1335" loading="lazy" alt="Колд брю з льодом у низькій склянці">
+        </div>
+        <div class="pick__set">
+          <fieldset>
+            <legend>Напій</legend>
+            <div class="opts opts--2">
+              <label><input type="radio" name="drink" value="espresso" data-price="55" checked><span><b>Еспресо</b><i data-assumed>55 ₴</i></span></label>
+              <label><input type="radio" name="drink" value="americano" data-price="65"><span><b>Американо</b><i data-assumed>65 ₴</i></span></label>
+              <label><input type="radio" name="drink" value="cappuccino" data-price="80" data-milk><span><b>Капучино</b><i data-assumed>80 ₴</i></span></label>
+              <label><input type="radio" name="drink" value="icelatte" data-price="95" data-milk><span><b>Айс-лате</b><i data-assumed>95 ₴</i></span></label>
+              <label><input type="radio" name="drink" value="matcha" data-price="115" data-milk><span><b>Айс-матча</b><i data-assumed>115 ₴</i></span></label>
+              <label><input type="radio" name="drink" value="coldbrew" data-price="90"><span><b>Колд брю</b><i data-assumed>90 ₴</i></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Розмір</legend>
+            <div class="opts opts--2">
+              <label><input type="radio" name="size" value="s" data-add="0" checked><span><b data-size="s">30 мл</b><i>у ціні</i></span></label>
+              <label><input type="radio" name="size" value="l" data-add="15"><span><b data-size="l">60 мл</b><i data-assumed>+15 ₴</i></span></label>
+            </div>
+          </fieldset>
+          <fieldset data-milkset disabled>
+            <legend>Молоко</legend>
+            <div class="opts opts--3">
+              <label><input type="radio" name="milk" value="звичайне молоко" data-add="0" checked><span><b>Звичайне</b><i>у ціні</i></span></label>
+              <label><input type="radio" name="milk" value="безлактозне молоко" data-add="15"><span><b>Без лактози</b><i data-assumed>+15 ₴</i></span></label>
+              <label><input type="radio" name="milk" value="вівсяне молоко" data-add="20"><span><b>Вівсяне</b><i data-assumed>+20 ₴</i></span></label>
+            </div>
+          </fieldset>
+          <div class="sum">
+            <p aria-live="polite"><strong data-total>55 ₴</strong><span data-text>Еспресо, 30 мл</span></p>
+            <button class="btn" type="submit">Показати бариста</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sweets" id="sweets" aria-labelledby="sweets-h">
+    <div class="wrap">
+      <h2 id="sweets-h">Печемо зранку. До&nbsp;обіду розбирають.</h2>
+    </div>
+    <ul class="rail" data-rail tabindex="0" aria-label="Тістечка, гортайте вбік">
+      <li class="card"><div><h3>Масляний круасан</h3><p>Хрумтить на всю кав'ярню.</p><b data-assumed>75 ₴</b></div><img src="img/croissant.webp" width="1000" height="1000" loading="lazy" alt="Золотистий масляний круасан"></li>
+      <li class="card"><div><h3>Полуничний пиріг</h3><p>Цілі ягоди в желе на тонкому бісквіті.</p><b data-assumed>110 ₴</b></div><img src="img/strawberry.webp" width="1000" height="1000" loading="lazy" alt="Прямокутний шматок пирога з полуницею в желе"></li>
+      <li class="card"><div><h3>Карамельний еклер</h3><p>Заварне тісто, карамель і три вафельки.</p><b data-assumed>95 ₴</b></div><img src="img/eclair.webp" width="1000" height="1000" loading="lazy" alt="Еклер у карамельній глазурі з вафельками"></li>
+      <li class="card"><div><h3>Тарталетка з ягодами</h3><p>Лохина й полуниця в пісочному кошику.</p><b data-assumed>105 ₴</b></div><img src="img/tartlet.webp" width="1000" height="1000" loading="lazy" alt="Тарталетка з лохиною та полуницею"></li>
+      <li class="card"><div><h3>Фісташкове тістечко</h3><p>Ніжний крем під шаром фісташок.</p><b data-assumed>120 ₴</b></div><img src="img/pistachio.webp" width="1000" height="1000" loading="lazy" alt="Тістечко у фісташковій крихті на білій тарілці"></li>
+      <li class="card"><div><h3>Тарт із лохиною</h3><p>Ягода до ягоди. Ціна за шматок.</p><b data-assumed>130 ₴</b></div><img src="img/blueberry.webp" width="1000" height="1000" loading="lazy" alt="Круглий тарт, укритий лохиною, вигляд згори"></li>
+    </ul>
+    <div class="wrap rail__nav">
+      <button type="button" data-prev aria-label="Попередні тістечка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+      <button type="button" data-next aria-label="Наступні тістечка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="place" id="place" aria-labelledby="place-h">
+    <div class="wrap">
+      <h2 id="place-h">До дев'ятої тут тихо.</h2>
+      <div class="bento">
+        <div class="tile tile--tall"><img src="img/place.webp" width="1500" height="2134" loading="lazy" alt="Світлий зал кав'ярні: круглий столик, два табурети й велика рослина біля вікна"></div>
+        <div class="tile tile--say"><p><b>Без музики з&nbsp;<span data-assumed>7:00</span> до&nbsp;<span data-assumed>9:00</span>.</b> Чути тільки кавомолку й&nbsp;трамвай за&nbsp;вікном.</p></div>
+        <div class="tile"><img src="img/pour.webp" width="1500" height="2250" loading="lazy" alt="Бариста вливає молоко в чашку капучино"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap visit__in">
+      <div class="tile"><img src="img/pour2.webp" width="1500" height="2172" loading="lazy" alt="Фільтр-каву наливають зі скляного чайника в керамічну чашку"></div>
+      <div class="visit__txt">
+        <h2 id="visit-h">Поділ, Київ.</h2>
+        <p class="lead" data-assumed>П'ять хвилин від Контрактової площі.</p>
+        <dl class="hours" data-hours data-assumed>
+          <div data-d="1 2 3 4 5"><dt>Понеділок – п'ятниця</dt><dd>7:00 – 20:00</dd></div>
+          <div data-d="6"><dt>Субота</dt><dd>7:00 – 21:00</dd></div>
+          <div data-d="0"><dt>Неділя</dt><dd>7:00 – 19:00</dd></div>
+        </dl>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Контрактова+площа+Київ" target="_blank" rel="noopener">Відкрити карту</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Рань, Київ</span>
+    <span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+    <span>Демо-концепт сайту: <a href="https://t.me/AWDBerd" target="_blank" rel="noopener">Арсеній Богун</a></span>
+  </div>
+</footer>
+
+<dialog class="order" data-order aria-labelledby="order-h">
+  <p class="order__hint">Покажіть цей екран на касі</p>
+  <h2 id="order-h" data-order-name>Еспресо</h2>
+  <p class="order__list" data-order-list></p>
+  <p class="order__sum" data-order-sum></p>
+  <form method="dialog"><button class="btn btn--inv">Готово</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
