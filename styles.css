@@ -117,10 +117,9 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 .nav__in { height: 100%; display: flex; align-items: center; gap: 32px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-height: 44px; }
 .logo__mark {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; height: 40px; padding-inline: 12px; border-radius: 12px;
   background: var(--ink); color: #fff; font: 600 14px/1 var(--f-head); letter-spacing: -.02em;
 }
-.logo__name { font: 600 16px/1 var(--f-head); letter-spacing: -.02em; }
 .nav__links { display: flex; align-items: center; gap: 28px; }
 .nav__links a:not(.btn) { position: relative; text-decoration: none; font-size: 15px; font-weight: 500; padding-block: 12px; }
 .nav__links a:not(.btn)::before { bottom: 6px; }
@@ -416,7 +415,6 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 @media (max-width: 400px) {
   .hero__facts { grid-template-columns: 1fr 1fr; }
   .hero__facts li:last-child { grid-column: 1 / -1; }
-  .logo__name { font-size: 14px; }
 }
 
 /* ===== Reduced motion ===== */
