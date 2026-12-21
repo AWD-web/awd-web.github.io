@@ -27,7 +27,7 @@ for (const lamp of document.querySelectorAll('.lamp')) {
   lamp.addEventListener('click', () => sw.setAttribute('aria-checked', lamp.classList.toggle('on')));
 }
 
-// купол зблизька розгоряється, поки до нього гортають
+// абажур зблизька розгоряється, поки до нього гортають
 const light = document.querySelector('.light');
 let queued = false;
 function glow() {

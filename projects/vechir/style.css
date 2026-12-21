@@ -6,11 +6,10 @@
 :root{
   --v:0;
   --eve:calc(var(--v)*100%);
-  --day-ink:#10222c; --eve-ink:#fbe9d0;
+  --day-ink:#241c19; --eve-ink:#fbe9d0;
   --ink:color-mix(in oklab,var(--eve-ink) clamp(0%,(var(--v) - .38)*800%,100%),var(--day-ink));
-  --ground:color-mix(in oklab,#161d26 var(--eve),#dfe8ec);
-  --card:color-mix(in oklab,#222b36 var(--eve),#f3f7f8);
-  --lit:#ffd9a0; --red:#e2512c;
+  --ground:color-mix(in oklab,#17120f var(--eve),#e9e4e1);
+  --red:#b3150f;
   --pad:clamp(20px,4vw,56px);
   --out:cubic-bezier(.22,1,.36,1);
 }
@@ -24,7 +23,7 @@ h2{font-size:clamp(42px,6vw,92px)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.skip{position:fixed;left:16px;top:-80px;z-index:9;background:#10222c;color:#fff;padding:12px 18px;border-radius:12px}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:#241c19;color:#fff;padding:12px 18px;border-radius:12px}
 .skip:focus{top:16px}
 
 /* день і вечір лежать один на одному, вечір проявляється */
@@ -32,7 +31,7 @@ button,input{font:inherit;color:inherit}
 .shot{overflow:hidden}
 .shot__eve{opacity:var(--on,var(--v))}
 
-@media (max-aspect-ratio:1/1){.hero .shot img{object-position:50% 70%}}
+.hero .shot img{object-position:50% 100%}
 
 .bar{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad)}
 .logo{font-weight:600;font-size:24px;letter-spacing:-.04em;text-decoration:none}
@@ -41,13 +40,13 @@ button,input{font:inherit;color:inherit}
 
 .hero{position:relative;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:space-between;padding:88px var(--pad) max(28px,env(safe-area-inset-bottom));overflow:hidden}
 .hero>*:not(.shot){position:relative}
-.hero h1{font-size:clamp(60px,9.4vw,168px);max-width:6.2em}
+.hero h1{font-size:clamp(50px,min(15.4vw,8.4svh),120px);max-width:6.2em}
 .hero__text p{margin-top:clamp(16px,2vw,28px);max-width:25em;font-size:clamp(17px,1.35vw,21px)}
 
-.dim{width:min(100%,520px)}
+.dim{--track:rgb(255 255 255/.3);width:min(100%,520px);color:var(--eve-ink)}
 .dim label{display:block;margin-bottom:14px}
 .dim input{--k:64px;display:block;width:100%;height:76px;margin:0;appearance:none;-webkit-appearance:none;border-radius:40px;cursor:grab;touch-action:pan-y;
-  background:linear-gradient(rgb(255 217 160/calc(.9*min(1,var(--v)*5))),rgb(255 217 160/calc(.9*min(1,var(--v)*5)))) 0 0/calc(38px + 38px*var(--v) + (100% - 76px)*var(--v)) 100% no-repeat,color-mix(in oklab,#fff 34%,transparent)}
+  background:linear-gradient(rgb(255 217 160/calc(.9*min(1,var(--v)*5))),rgb(255 217 160/calc(.9*min(1,var(--v)*5)))) 0 0/calc(38px + 38px*var(--v) + (100% - 76px)*var(--v)) 100% no-repeat,var(--track)}
 .dim input:active{cursor:grabbing}
 .dim input::-webkit-slider-thumb{-webkit-appearance:none;width:76px;height:76px;border:6px solid transparent;border-radius:50%;background:color-mix(in oklab,#fff1d9 var(--eve),#fff) padding-box;box-shadow:0 0 calc(70px*var(--v)) calc(14px*var(--v)) rgb(255 196 120/.85);transition:scale .25s var(--out)}
 .dim input:active::-webkit-slider-thumb{scale:.94}
@@ -62,15 +61,15 @@ button,input{font:inherit;color:inherit}
 .lamp.on{--on:1;color:var(--eve-ink)}
 .lamp h3{font-size:clamp(46px,5.6vw,92px)}
 .lamp__what{margin-top:12px}
-.lamp__foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:-.02em}
-.sw{width:84px;height:48px;padding:5px;border:0;border-radius:24px;background:rgb(255 255 255/.34);cursor:pointer;transition:background .4s}
+.lamp__foot{color:var(--foot,inherit);margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:-.02em}
+.sw{width:84px;height:48px;padding:5px;border:0;border-radius:24px;background:rgb(30 20 14/.28);cursor:pointer;transition:background .4s}
 .sw i{display:block;width:38px;height:38px;border-radius:50%;background:#fff;transition:translate .45s var(--out),box-shadow .5s,background .4s}
 .on .sw{background:rgb(255 217 160/.85)}
 .on .sw i{translate:36px 0;background:#fff4e2;box-shadow:0 0 44px 8px rgb(255 196 120/.9)}
 
 .light{--on:0;position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .light .shot{position:relative;flex:1 0 48svh}
-.light .shot img{object-position:97% 60%}
+.light .shot img{object-position:62% 50%}
 .light__text{padding:32px var(--pad) 20px}
 .light h2{max-width:7em}
 .light dl{display:grid;gap:0;margin-top:28px}
@@ -86,7 +85,7 @@ button,input{font:inherit;color:inherit}
 .order fieldset span{display:block;padding:12px 0 6px;font-weight:500}
 .order fieldset input:checked+img{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
 .order fieldset input:focus-visible+img{outline:2px dashed var(--ink);outline-offset:10px}
-.btn{width:100%;min-height:76px;border:0;border-radius:40px;background:var(--red);color:#fff;font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;cursor:pointer;background:#c93f1b;transition:scale .2s var(--out),background .3s}
+.btn{width:100%;min-height:76px;border:0;border-radius:40px;color:#fff;font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;cursor:pointer;background:var(--red);transition:scale .2s var(--out),background .3s}
 .btn:active{scale:.98}
 .order__note{min-height:3em;margin-top:18px;text-align:center}
 
@@ -94,7 +93,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;pa
 
 @media (hover:hover){
   .bar nav a:hover{background-size:100% 1px}
-  .btn:hover{background:#b23514}
+  .btn:hover{background:#94100b}
   .order fieldset label:hover img{scale:1.02}
 }
 @media (max-width:599px){.wide{display:none}}
@@ -103,10 +102,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;pa
   .lamp{height:clamp(560px,62.5vw,max(100svh,560px));padding:32px clamp(20px,2.6vw,40px)}
 }
 @media (min-width:900px) and (min-aspect-ratio:1/1){
+  /* фото праворуч на всю висоту, текст на стіні того самого кольору */
+  .hero{padding-top:128px}
+  .hero .shot{left:44%;width:56%}
+  .dim{--track:color-mix(in oklab,currentColor 13%,transparent);color:inherit}
+  .hero .shot img{object-position:50% 62%}
+  .hero h1{font-size:clamp(56px,6.5vw,128px);max-width:4.6em}
+  .hero__text p{max-width:20em}
+  .dim{width:min(100%,33vw)}
   .light{flex-direction:row;align-items:center;padding:var(--pad);color:color-mix(in oklab,var(--eve-ink) clamp(0%,(var(--on) - .38)*800%,100%),var(--day-ink))}
   .light .shot{position:absolute}
   .light .shot img{object-position:100% 50%}
-  .light__text{position:relative;padding:0;width:min(34vw,480px)}
+  .light__text{position:relative;padding:0;width:min(29vw,430px)}
 }
 /* вхід: слова підіймаються з-під світла один раз */
 @media (prefers-reduced-motion:no-preference){
