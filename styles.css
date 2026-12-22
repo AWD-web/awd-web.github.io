@@ -179,6 +179,7 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 .row__price { font: 600 clamp(20px, 1.8vw, 26px)/1 var(--f-head); letter-spacing: -.02em; white-space: nowrap; color: var(--accent); }
 
 /* ===== Work ===== */
+.rig3d { margin: 0; }
 .rig3d__stage {
   position: relative; aspect-ratio: 16 / 9; min-height: 340px; overflow: hidden;
   background: radial-gradient(120% 90% at 50% 38%, #FBF9F5 0%, #EFEAE1 58%, #E4DDD0 100%);
@@ -199,6 +200,13 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 }
 .rig3d__hint::before { content: "↔"; color: var(--accent); font-weight: 600; }
 .rig3d__hint.is-hidden { opacity: 0; }
+.rig3d__stage .rgb{position:absolute;top:12px;right:12px}
+.rgb{display:flex;gap:4px;pointer-events:auto}
+.rgb__b{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.rgb__b i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px rgba(21,23,28,.25);transition:transform .2s,box-shadow .2s}
+.rgb__b:hover i{transform:scale(1.12)}
+.rgb__b:active i{transform:scale(.94)}
+.rgb__b[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--paper, #F3EFE7),0 0 0 5px var(--ink)}
 .rig3d__fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: var(--muted); }
 .rig3d__fallback[hidden] { display: none; }
 .rig3d__fallback a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -208,6 +216,9 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 }
 .rig3d__cap b { color: var(--ink); font-weight: 600; }
 .work-next { margin-top: clamp(40px, 6vw, 72px); }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px); margin-top: clamp(40px, 6vw, 72px); }
+.work-grid .rig3d { margin: 0; width: auto; max-width: none; }
+.work-grid .rig3d__cap { align-items: flex-start; flex-direction: column; }
 .work-shot { display: block; overflow: hidden; }
 .work-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; object-fit: cover; transition: transform .5s var(--ease); }
 .work-shot:hover img { transform: scale(1.025); }
@@ -422,3 +433,4 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+@media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }

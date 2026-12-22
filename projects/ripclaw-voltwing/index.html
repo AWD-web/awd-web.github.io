@@ -11,6 +11,9 @@
 <meta property="og:title" content="RIPCLAW → VOLTWING · one can, two energies">
 <meta property="og:description" content="Scroll and watch the can change brand. Unofficial concept with fictional brands.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://awd-web.github.io/projects/ripclaw-voltwing/share.jpg">
+<meta property="og:url" content="https://awd-web.github.io/projects/ripclaw-voltwing/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060705'/%3E%3Cpath d='M9 6l6 20M15 5l6 21M21 6l4 14' stroke='%238cff2e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,14 +21,14 @@
 <style>
 :root{
   --bg:#060705; --ink:#f3f6ee; --muted:rgba(243,246,238,.66);
-  --acc:#8cff2e; --acc-ink:#071000; --claw:#8cff2e;
+  --acc:#8cff2e; --acc-ink:#071000; --claw:#8cff2e; --rip:140,255,46;
   --m:0; --gx:70%; --gy:50%;
   --wrap:1240px; --pad:clamp(20px,4vw,48px);
   --f-rip:"Anton",Impact,sans-serif; --f-body:"Archivo",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
-body{overflow-x:hidden;font-size:17px;line-height:1.55}
+html{overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{overflow-x:clip;font-size:17px;line-height:1.55}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--acc);color:var(--acc-ink);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
@@ -36,8 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg{position:absolute;inset:0}
 .bg-rip{background:
-  radial-gradient(circle at var(--gx) var(--gy), rgba(140,255,46,.20), transparent 38%),
-  radial-gradient(ellipse at 50% 120%, rgba(140,255,46,.10), transparent 60%), #060705}
+  radial-gradient(circle at var(--gx) var(--gy), rgba(var(--rip),.24), transparent 38%),
+  radial-gradient(ellipse at 50% 120%, rgba(var(--rip),.12), transparent 60%), #060705}
 .bg-volt{opacity:var(--m);background:
   radial-gradient(circle at var(--gx) var(--gy), rgba(255,199,44,.38), rgba(228,0,43,.16) 16%, transparent 40%),
   linear-gradient(180deg,#071234 0%,#0f2c7a 48%,#2d63d6 100%)}
@@ -45,9 +48,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bigword{position:absolute;left:0;top:50%;white-space:nowrap;line-height:.8;transform:translate3d(0,-50%,0);will-change:transform}
 .bigword span{display:block;font-size:clamp(160px,27vw,420px);letter-spacing:-.01em;color:transparent}
-.bw-rip{font-family:var(--f-rip);-webkit-text-stroke:2px rgba(140,255,46,.16)}
+.bw-rip{font-family:var(--f-rip);-webkit-text-stroke:2px rgba(var(--rip),.16);opacity:calc(1 - var(--m))}
 .bw-volt{position:absolute;top:0;left:0;font-family:var(--f-body);font-weight:900;font-style:italic;font-stretch:125%;-webkit-text-stroke:2px rgba(255,255,255,.14);opacity:var(--m)}
 #fx{position:absolute;inset:0;width:100%;height:100%}
+#can3d{position:absolute;inset:0;width:100%;height:100%}
+.is3d .can-wrap{display:none}
 .can-wrap{position:absolute;left:0;top:0;will-change:transform}
 .can-wrap svg{display:block;width:100%;height:100%;overflow:visible}
 .flash{position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),#fff 0,rgba(255,255,255,.85) 30%,rgba(255,240,200,.4) 70%);opacity:0}
@@ -132,6 +137,7 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 .card.c-rip{background:linear-gradient(160deg,#10150c,#050604);box-shadow:inset 0 0 0 1px rgba(140,255,46,.25)}
 .card.c-volt{background:linear-gradient(160deg,#173b98,#0a1a4c);box-shadow:inset 0 0 0 1px rgba(255,199,44,.3)}
 .card .mini{height:280px}
+.card .mini canvas{display:block;width:100%;height:100%}
 .card .mini svg{height:100%;width:auto;display:block;margin:0 auto;overflow:visible}
 .card h3{font-size:34px;line-height:1;font-weight:400;text-transform:uppercase}
 .c-rip h3{font-family:var(--f-rip);color:#8cff2e}
@@ -176,7 +182,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
   .eyebrow{margin-bottom:14px;font-size:12px}
   .lead{margin-top:14px;font-size:15.5px;line-height:1.5}
   .actions{margin-top:20px;gap:10px}
-  .actions .btn{flex:1;padding:0 12px;font-size:13px}
+  .actions .btn{flex:1 1 auto;padding:0 12px;font-size:12px;letter-spacing:0;white-space:nowrap}
   .fact{display:none}
   .stats{margin-top:22px}
   .stat{padding:14px 10px 0 0}
@@ -191,8 +197,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
   .switch .pin{padding:84px 0 30px}
   .lines{margin-top:12px;height:120px}
   .lines p{font-size:11.6vw}
-  .lines p.v{font-size:10vw}
-  .top{background:linear-gradient(180deg,rgba(4,8,20,.9),rgba(4,8,20,0))}
+  .lines p.v{font-size:8.6vw}
+  .top{background:rgba(4,7,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .pick{padding:88px 0 40px}
   .duo{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
   .card{grid-template-columns:1fr;padding:18px 14px 16px;gap:10px;border-radius:22px;text-align:center}
@@ -210,8 +216,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<!-- Unofficial concept. RIPCLAW and VOLTWING are fictional brands; the can is drawn in SVG by script below.
-     Deal (by hand, Node is not installed): product page · hero: product (drawn can, the brief's own) · moment: pinned can switch (#switch) · palette: two worlds (black + acid green → navy + red/gold) -->
+<!-- Unofficial concept. RIPCLAW and VOLTWING are fictional brands; the can is a 3D model from can3d.js (three.js), with the SVG can below as the fallback without WebGL.
+     Deal (by hand, Node is not installed): product page · hero: product (3D can, the brief's own) · moment: pinned can switch (#switch) · palette: two worlds (black + acid green → navy + red/gold) -->
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="stage" aria-hidden="true">
@@ -219,6 +225,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
   <div class="bg bg-volt"></div>
   <div class="bigword" id="bigword"><span class="bw-rip">RIPCLAW RIPCLAW</span><span class="bw-volt">VOLTWING VOLTWING</span></div>
   <canvas id="fx"></canvas>
+  <canvas id="can3d"></canvas>
   <div class="can-wrap" id="canWrap"></div>
   <div class="grain"></div>
   <div class="flash" id="flash"></div>
@@ -340,7 +347,7 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <p><b>Unofficial ad concept.</b> RIPCLAW and VOLTWING are fictional brands, not real products. Design and code: <b>Arsenii Bohun</b>, websites for small business.</p>
+    <p><b>Unofficial ad concept.</b> RIPCLAW and VOLTWING are fictional brands, not real products. Design and code: <b>AWD</b>, websites for small business.</p>
     <div class="links">
       <a class="btn ghost" href="../../en/index.html">See the portfolio</a>
       <a class="btn" href="../../en/index.html#contact">Order a site like this</a>
@@ -348,6 +355,8 @@ footer .links{display:flex;gap:12px;flex-wrap:wrap}
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="can3d.js"></script>
 <script>
 (() => {
 const Q = new URLSearchParams(location.search);
@@ -499,11 +508,13 @@ const fx = document.getElementById('fx'), ctx = fx.getContext('2d');
 const flash = document.getElementById('flash');
 const bigword = document.getElementById('bigword');
 const lines = [...document.querySelectorAll('#lines p')];
+let c3 = null, flav = [140, 255, 46], mx = 0, my = 0, px3 = 0, py3 = 0, kick = 0;
 let vw = 0, vh = 0, dpr = 1, keys = [], sw = { top: 0, span: 1 }, mobile = false, pickTop = 0;
 
 function layout() {
   vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
   mobile = vw <= 820;
+  if (c3) c3.size(document.documentElement.clientWidth, vh);
   fx.width = vw * dpr; fx.height = vh * dpr;
   const top = id => document.getElementById(id).getBoundingClientRect().top + scrollY;
   const s = document.getElementById('switch');
@@ -541,7 +552,7 @@ function drawFx(t, m, cxp, cyp, canH) {
     const y = ((p.y * vh - t * 40 * p.s) % (vh + 40) + vh + 40) % (vh + 40) - 20;
     const x = p.x * vw + Math.sin(t * .6 + p.ph) * 18;
     const a = .55 * (.4 + .6 * Math.sin(t * 1.3 + p.ph) ** 2);
-    if (m < 1) { ctx.fillStyle = `rgba(140,255,46,${a * (1 - m)})`; ctx.beginPath(); ctx.arc(x, y, p.z, 0, 6.283); ctx.fill(); }
+    if (m < 1) { ctx.fillStyle = `rgba(${flav},${a * (1 - m)})`; ctx.beginPath(); ctx.arc(x, y, p.z, 0, 6.283); ctx.fill(); }
     if (m > 0) { ctx.fillStyle = p.ph > 3 ? `rgba(255,214,90,${a * m})` : `rgba(255,255,255,${a * m * .8})`; ctx.fillRect(x, vh - y, p.z * .8, p.z * 4); }
   }
   const b = clamp((m - .44) / .5);
@@ -550,7 +561,7 @@ function drawFx(t, m, cxp, cyp, canH) {
     for (const q of BURST) {
       const d = k * q.v * Math.max(vw, vh) * .55;
       const x = cxp + Math.cos(q.a) * d, y = cyp + Math.sin(q.a) * d * .8 + k * k * 60;
-      ctx.fillStyle = q.g < .45 ? `rgba(140,255,46,${fade})` : q.g < .8 ? `rgba(255,199,44,${fade})` : `rgba(228,0,43,${fade})`;
+      ctx.fillStyle = q.g < .45 ? `rgba(${flav},${fade})` : q.g < .8 ? `rgba(255,199,44,${fade})` : `rgba(228,0,43,${fade})`;
       ctx.save(); ctx.translate(x, y); ctx.rotate(q.a); ctx.fillRect(-q.z * 3, -q.z / 2, q.z * 6, q.z); ctx.restore();
     }
   }
@@ -567,7 +578,7 @@ function render(y, t) {
   const enter = eo(t / 1.3);
   // spin: idle + scroll + three fast turns during the switch
   // the front faces the viewer at rest; one full turn between sections, three during the switch
-  const turn = st.k + (RM ? 0 : Math.sin(t * .7) * .06 + eio(clamp((ml - .05) / .7)) * 3);
+  const turn = st.k + (RM ? 0 : Math.sin(t * .7) * .03 + eio(clamp((ml - .05) / .7)) * 3);
   const canPx = st.s * vh;
   const w = canPx * 200 / 540;
   const cxp = vw / 2 + st.x * vw, cyp = vh / 2 + st.y * vh + (1 - enter) * 120;
@@ -579,13 +590,19 @@ function render(y, t) {
   wrapEl.style.opacity = enter * clamp(1 - (y - (pickTop - vh * .55)) / (vh * .4));
   const glowA = .35 + bump(ml, .38, .2) * .8;
   wrapEl.style.filter = m < .5
-    ? `drop-shadow(0 0 ${30 + 60 * bump(ml, .38, .2)}px rgba(140,255,46,${glowA * (1 - m * 2)}))`
+    ? `drop-shadow(0 0 ${30 + 60 * bump(ml, .38, .2)}px rgba(${flav},${glowA * (1 - m * 2)}))`
     : `drop-shadow(0 0 50px rgba(255,199,44,${.35 * m}))`;
-  can.draw(m, turn);
+  if (c3) {
+    kick *= .93; px3 += (mx - px3) * .06; py3 += (my - py3) * .06;
+    const alpha = +wrapEl.style.opacity;
+    fx3.style.opacity = alpha;
+    c3.draw({ x: cxp + shake, y: cyp + bob, height: canPx * .926 * pulse * (.85 + .15 * enter), roll: st.r * (1 - bump(ml, .45, .4)), m, geo: eio(clamp((m - .3) / .45)),
+      turn: turn + (1 - enter) * .6 - kick, pitch: .33 + py3 * .1, yaw: px3 * .3 - Math.atan((cxp - vw / 2) / (vh * 3.56)), glow: .1 + glowA * .35, alpha });
+  } else can.draw(m, turn);
   root.setProperty('--m', m.toFixed(4));
   root.setProperty('--gx', (cxp / vw * 100).toFixed(2) + '%');
   root.setProperty('--gy', (cyp / vh * 100).toFixed(2) + '%');
-  root.setProperty('--acc', mix([140, 255, 46], [228, 0, 43], m));
+  root.setProperty('--acc', mix(flav, [228, 0, 43], m));
   root.setProperty('--acc-ink', m > .5 ? '#fff' : '#071000');
   flash.style.opacity = RM ? 0 : (bump(ml, .45, .05) * .7).toFixed(3);
   bigword.style.transform = `translate3d(${-((y * .35) % (vw * 1.2))}px,-50%,0)`;
@@ -605,8 +622,8 @@ function loop(now) {
   clock = (now - t0) / 1000;
   smoothY = RM ? scrollY : lerp(smoothY, scrollY, .14);
   if (Math.abs(smoothY - scrollY) < .3) smoothY = scrollY;
+  mini.forEach((c, i) => { if (!RM) c.turn += c.hover ? .012 : (Math.round(c.turn) - c.turn) * .06; const tn = c.turn + (RM ? 0 : Math.sin(clock * .8 + i) * .05); if (!c.cv) c.can.draw(c.m, tn); else if (smoothY > pickTop - vh) c3.mini(c.cv, c.m, tn); });
   render(smoothY, clock);
-  mini.forEach((c, i) => { if (!RM) c.turn += c.hover ? .012 : (Math.round(c.turn) - c.turn) * .06; c.can.draw(c.m, c.turn + (RM ? 0 : Math.sin(clock * .8 + i) * .05)); });
   requestAnimationFrame(loop);
 }
 
@@ -618,11 +635,25 @@ document.querySelectorAll('[data-can]').forEach(h => {
   mini.push(o);
 });
 
+// 3D can: starts once the label fonts are in, else the SVG can stays
+const fx3 = document.getElementById('can3d');
+function start3d() {
+  if (!window.THREE || !window.Can3D) return;
+  try {
+    c3 = Can3D.create(fx3, { colour: '#8cff2e', name: 'Lime Riot' });
+    document.documentElement.classList.add('is3d');
+    mini.forEach(o => { o.cv = document.createElement('canvas'); o.cv.setAttribute('role', 'img'); o.cv.setAttribute('aria-label', o.m ? 'VOLTWING can' : 'RIPCLAW can'); o.can.svg.replaceWith(o.cv); });
+  } catch (e) { console.warn('3D can is off:', e); c3 = null; }
+}
+if (!RM) addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / vw * 2 - 1; my = e.clientY / vh * 2 - 1; } }, { passive: true });
+
 // flavours
 const note = document.getElementById('flNote');
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
   root.setProperty('--claw', b.dataset.c); note.textContent = b.dataset.n;
+  flav = [1, 3, 5].map(i => parseInt(b.dataset.c.slice(i, i + 2), 16)); root.setProperty('--rip', flav.join(','));
+  if (c3) { c3.flavour(b.dataset.c, b.textContent.trim()); if (!RM) kick = 1; }
 }));
 // pick a side
 const verdict = document.getElementById('verdict');
@@ -638,10 +669,13 @@ addEventListener('resize', () => { layout(); });
 layout();
 
 // frame capture hook for the video: window.__cap(scrollY, seconds)
-window.__cap = (y, t) => { scrollTo(0, y); smoothY = y; render(y, t); mini.forEach((c, i) => c.can.draw(c.m, Math.sin(t * .8 + i) * .05)); return document.documentElement.scrollHeight; };
+window.__cap = (y, t) => { scrollTo(0, y); smoothY = y; render(y, t); return document.documentElement.scrollHeight; };
 window.__layout = () => { layout(); return { switchTop: sw.top, switchSpan: sw.span, pickTop, h: document.documentElement.scrollHeight }; };
-if (CAPTURE) { mini.forEach(c => c.can.draw(c.m, 0)); render(0, 2); }
-else document.fonts.ready.then(() => { layout(); requestAnimationFrame(loop); });
+const fonts = ['44px Anton', '800 15px Archivo', 'italic 900 29px Archivo'].map(f => document.fonts.load(f).catch(() => {}));
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).then(() => {
+  start3d(); layout();
+  if (CAPTURE) { mini.forEach(c => c.cv ? c3.mini(c.cv, c.m, 0) : c.can.draw(c.m, 0)); render(0, 2); } else requestAnimationFrame(loop);
+});
 })();
 </script>
 </body>

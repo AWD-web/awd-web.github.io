@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOCTA — схема залу</title>
+<title>NOCTA. Комп'ютерний клуб у Києві</title>
+<meta name="description" content="Комп'ютерний клуб NOCTA: 40 ігрових ПК з RTX 5070 Ti, VIP-кімната й буткемп. Оберіть місце на схемі залу й забронюйте.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="NOCTA. Комп'ютерний клуб">
+<meta property="og:description" content="Гортайте сторінку, і ігровий ПК розбереться на деталі. Місце обираєте просто на схемі залу.">
+<meta property="og:image" content="https://awd-web.github.io/projects/nocta/share.jpg">
+<meta property="og:url" content="https://awd-web.github.io/projects/nocta/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Cpath d='M16 5a11 11 0 1 0 9.5 16A9.500 9.500 0 0 1 16 5z' fill='%23f2f2f2'/%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('nocta-mode')||'dark'}catch(e){document.documentElement.dataset.mode='dark'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +92,12 @@ header .btn{min-height:40px;padding:0 18px}
 .lead{font-size:17px;color:var(--mute);max-width:40ch}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .xp-hud{position:absolute;left:var(--pad);right:var(--pad);bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);pointer-events:none;z-index:2}
+.rgb{display:flex;gap:4px;pointer-events:auto}
+.rgb__b{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.rgb__b i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.rgb__b:hover i{transform:scale(1.12)}
+.rgb__b:active i{transform:scale(.94)}
+.rgb__b[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
 .xp-prog{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .xp-prog span{display:block;width:140px;height:2px;background:var(--line);overflow:hidden}
 .xp-prog i{display:block;height:100%;width:0;background:var(--ink)}
@@ -205,6 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .lead{display:none}
   .cta{grid-row:2}
   .xp-stage{position:relative;grid-row:3;inset:auto}
+  .xp-hud{gap:0 12px} #xpHint{width:100%;font-size:13px} .xp-prog{margin-left:auto} .xp-prog span{width:90px}
   .xp-list{grid-row:4;margin:0}
   .xp-list li{display:none}
   .xp-list li.peek{display:block}
@@ -239,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="xp-stage" id="xpStage">
         <canvas id="xp" aria-label="3D-модель ігрового ПК, яка розбирається на комплектуючі під час гортання"></canvas>
         <div class="xp-fallback" id="xpFb" hidden>3D-модель не завантажилась у цьому браузері. Склад ПК наведено у списку.</div>
-        <div class="xp-hud"><span id="xpHint">Гортай вниз, щоб розібрати · потягни, щоб покрутити</span><span class="xp-prog"><span><i id="xpBar"></i></span><b id="xpCount">0 / 8</b></span></div>
+        <div class="xp-hud"><span id="xpHint">Гортай, щоб розібрати. Потягни, щоб покрутити</span><span class="xp-prog"><span><i id="xpBar"></i></span><b id="xpCount">0 / 8</b></span></div>
       </div>
       <div class="xp-copy">
         <h1>Комп'ютерний клуб NOCTA</h1>
@@ -343,7 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>NOCTA, комп'ютерний клуб</span><a href="#top">Нагору ↑</a></div></footer>
+<footer><div class="wrap"><span>NOCTA, комп'ютерний клуб. Концепт сайту, зробив <a href="../../">AWD</a></span><a href="#top">Нагору ↑</a></div></footer>
 
 <script>
 {
@@ -501,6 +516,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="rig-plus.js"></script>
 <script>
 {
   const steps = [
@@ -546,7 +562,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.15;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     const aniso = renderer.capabilities.getMaxAnisotropy();
@@ -562,7 +578,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const panel = (c,k,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
     panel(0xffffff,1.5,5,2,1,7,5); panel(0xffffff,.6,3,6,6,2,6); panel(0xffffff,.5,2,6,-8,2,1); panel(0xffffff,.4,2,6,8,1,-2);
     const pmg = new T.PMREMGenerator(renderer); const envLight = pmg.fromScene(env,.04).texture;
-    envBg.color.set(0x0e0e10); const envDark = pmg.fromScene(env,.04).texture;
+    envBg.color.set(0x202126); const envDark = pmg.fromScene(env,.04).texture;
     scene.environment = envLight;
 
     /* lights */
@@ -738,7 +754,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     for (let i=0;i<6;i++) Cz(cs,.016,.04,mNickel,-.62+i*.09,1.9,-.48);
     for (let i=0;i<4;i++) Cz(cs,.014,.03,mGold,-.82+i*.035,.72,-.485);
     Cz(cs,.045,.008,mNickel,.32,1.12,-.496);
-    tube(cs,[[.5,1.5,-.44],[.66,1.48,-.36],[.74,1.1,-.32],[.72,.7,-.3],[.65,.5,-.3]],.032,mBraid);
     tube(cs,[[-.55,2.03,-.47],[-.72,2.1,-.42],[-.95,2.1,-.5]],.018,mBraid);
 
     /* shelf (static) */
@@ -811,6 +826,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     root.traverse(o=>{ if (o.isMesh && o!==floor && o.material!==gm){ o.castShadow = true; o.receiveShadow = true; } });
     const order = steps.map(s=>parts[s.id]);
+    const plus = window.NoctaPlus && NoctaPlus.upgrade({T, root, cs, cooler:parts.cooler.g, gpu:parts.gpu.g, mLight, mBlade, lights:[inner,innerTop], glowMaps:[tGpu2,tRam2,tLogo2,tPsu2], reduce,
+      light: document.documentElement.dataset.mode==='light', ui: el=>document.querySelector('.xp-prog').before(el)});
+    if (plus) addEventListener('nocta-theme', e=>plus.setLight(e.detail==='light'));
 
     /* input */
     let dragX = 0, dragY = 0, dragging = false, lastDrag = 0, px = 0, py = 0;
@@ -842,6 +860,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       });
       if (!reduce) spinners.forEach((r,i)=>{ r.rotation.z += dt*(6 + i%3); });
       if (!dragging && now - lastDrag > 2500){ dragX *= .96; dragY *= .96; }
+      if (plus) plus.tick(dt, now);
       const asp = W/H, k = ease(clamp(sCur,0,1));
       let R;
       if (W > 820){

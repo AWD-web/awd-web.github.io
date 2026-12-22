@@ -226,7 +226,6 @@
     for (let i = 0; i < 6; i++) Cz(cs, 0.016, 0.04, mNickel, -0.62 + i * 0.09, 1.9, -0.48);
     for (let i = 0; i < 4; i++) Cz(cs, 0.014, 0.03, mGold, -0.82 + i * 0.035, 0.72, -0.485);
     Cz(cs, 0.045, 0.008, mNickel, 0.32, 1.12, -0.496);
-    tube(cs, [[0.5, 1.5, -0.44], [0.66, 1.48, -0.36], [0.74, 1.1, -0.32], [0.72, 0.7, -0.3], [0.65, 0.5, -0.3]], 0.032, mBraid);
     tube(cs, [[-0.55, 2.03, -0.47], [-0.72, 2.1, -0.42], [-0.95, 2.1, -0.5]], 0.018, mBraid);
 
     /* parts, assembled */
@@ -239,6 +238,7 @@
     Pl(g, 0.5, 0.09, decal(tEtch), 0.68, -1.0, 0.008);
 
     g = part(-0.18, 0.86, -0.2); // GPU
+    const gGpu = g;
     B(g, 1.3, 0.1, 0.5, mFins, 0, -0.03, 0);
     { const s = rr(1.4, 0.56, 0.06); [-0.45, 0, 0.45].forEach((x) => s.holes.push(hole(x, 0, 0.2))); const geo = new T.ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 3, curveSegments: 40 }); geo.translate(0, 0, -0.0175); const m = add(g, geo, M(0x18181c, 0.75, 0.35), 0, -0.095, 0); m.rotation.x = Math.PI / 2; }
     [-0.45, 0, 0.45].forEach((x) => { fan(g, 0.42, x, -0.12, 0, Math.PI / 2, 0, false); const t = add(g, new T.TorusGeometry(0.205, 0.008, 10, 72), mBrush, x, -0.118, 0); t.rotation.x = Math.PI / 2; });
@@ -253,6 +253,7 @@
     B(g, 0.08, 0.05, 0.03, mSlot, 0.35, 0.0, 0.29);
 
     g = part(-0.2, 1.55, -0.15); // tower cooler
+    const gCooler = g;
     R(g, 0.28, 0.28, 0.04, 0.01, mNickel, 0, 0, -0.3); B(g, 0.2, 0.2, 0.04, M(0xc77b4a, 1, 0.3), 0, 0, -0.27);
     for (let i = 0; i < 18; i++) B(g, i % 2 ? 0.25 : 0.23, 0.6, 0.006, mAlu, i % 2 ? 0 : -0.01, 0, -0.2 + i * 0.029);
     [[0, 0.07], [-0.06, 0.14], [0.06, 0.21]].forEach((p) => { const x = p[0], a = p[1]; tube(g, [[x, a, 0.33], [x, a, -0.12], [x, a * 0.6, -0.25], [x, 0, -0.285], [x, -a * 0.6, -0.25], [x, -a, -0.12], [x, -a, 0.33]], 0.013, mNickel); });
@@ -289,6 +290,9 @@
     [-0.52, 0, 0.52].forEach((y) => fan(g, 0.5, 0, y, 0, 0, Math.PI / 2));
 
     root.traverse((o) => { if (o.isMesh && o.material !== gm) { o.castShadow = true; o.receiveShadow = true; } });
+
+    /* ARGB, cooler screen and cables: shared with the club site */
+    const plus = window.NoctaPlus && window.NoctaPlus.upgrade({ T, root, cs, cooler: gCooler, gpu: gGpu, mLight, mBlade, lights: [inner, innerTop], glowMaps: [tGpu2, tRam2, tLogo2, tPsu2], reduce, light: true, ui: (el) => stage.append(el) });
 
     /* input: drag (mouse, pen, finger) and arrow keys */
     let yaw = 0.55, pitch = 0.2, vel = reduce ? 0 : 0.25, dragging = false, lastTouch = -1e9, px = 0, py = 0, lastMoveX = 0, lastMoveT = 0;
@@ -349,6 +353,7 @@
         if (idle) pitch += (0.2 - pitch) * Math.min(1, dt * 0.6);
       }
       if (!reduce) spinners.forEach((r, i) => { r.rotation.z += dt * (6 + i % 3); });
+      if (plus) plus.tick(dt, now);
       const Rr = radius();
       cam.position.set(Rr * Math.sin(yaw) * Math.cos(pitch), Rr * Math.sin(pitch) - 0.08, Rr * Math.cos(yaw) * Math.cos(pitch));
       cam.lookAt(0, -0.08, 0);

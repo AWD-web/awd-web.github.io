@@ -30,6 +30,7 @@
   <link rel="preload" as="image" href="assets/img/demos/nocta-desktop.jpg" fetchpriority="high">
   <script src="script.js" defer></script>
   <script src="crew.js" defer></script>
+  <script src="projects/nocta/rig-plus.js" defer></script>
   <script src="pc3d.js" defer></script>
 </head>
 <body>
@@ -89,7 +90,7 @@
         <div class="devices">
           <div class="browser" data-wire="frame">
             <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">nocta / головна</span></div>
-            <img class="browser__shot" src="assets/img/demos/nocta-desktop.jpg" width="1200" height="750" alt="Остання робота: сайт комп'ютерного клубу NOCTA з 3D-моделлю ігрового ПК і списком комплектуючих" fetchpriority="high">
+            <img class="browser__shot" src="assets/img/demos/nocta-desktop.jpg" width="1200" height="750" alt="Сайт комп'ютерного клубу NOCTA з 3D-моделлю ігрового ПК і списком комплектуючих" fetchpriority="high">
           </div>
           <div class="phone" data-wire="phone">
             <img src="assets/img/demos/nocta-mobile.jpg" width="540" height="1169" alt="Той самий сайт клубу NOCTA на екрані телефона">
@@ -141,8 +142,8 @@
   <section class="work screen" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="work-h">Мої роботи. <span class="muted">Остання — комп'ютерний клуб NOCTA.</span></h2>
-        <p class="head__lead">Покрутіть модель мишкою або пальцем. Сам сайт клубу можна відкрити й погортати.</p>
+        <h2 id="work-h">Мої роботи. <span class="muted">Кожну можна відкрити.</span></h2>
+        <p class="head__lead">Покрутіть ПК мишкою або пальцем і змініть колір підсвітки. Ця модель працює на сайті комп'ютерного клубу.</p>
       </div>
 
       <figure class="rig3d">
@@ -155,11 +156,22 @@
           </div>
         </div>
         <figcaption class="rig3d__cap">
-          <span><b>Комп'ютерний клуб NOCTA.</b> 3D-модель ігрового ПК з мого останнього сайту.</span>
+          <span><b>Комп'ютерний клуб NOCTA.</b> Гортаєте сайт, і цей ПК розбирається на деталі. Місце в залі клієнт обирає на схемі.</span>
           <a class="link-arrow" href="projects/nocta/" target="_blank" rel="noopener">Відкрити сайт клубу</a>
         </figcaption>
       </figure>
       <figure class="rig3d work-next">
+        <div class="browser rig3d__frame">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">ripclaw → voltwing</span></div>
+          <a class="work-shot" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener"><img src="assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt="Дві 3D-банки енергетиків у краплях води: чорна RIPCLAW із зеленими подряпинами і синьо-срібна VOLTWING"></a>
+        </div>
+        <figcaption class="rig3d__cap">
+          <span><b>Реклама енергетиків.</b> 3D-банка RIPCLAW крутиться під час гортання й перетворюється на VOLTWING. Смак змінює її колір. Концепт, бренди вигадані.</span>
+          <a class="link-arrow" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener">Відкрити сайт</a>
+        </figcaption>
+      </figure>
+      <div class="work-grid">
+      <figure class="rig3d">
         <div class="browser rig3d__frame">
           <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">вечір / головна</span></div>
           <a class="work-shot" href="projects/vechir/" target="_blank" rel="noopener"><img src="assets/img/demos/vechir-desktop.webp" width="1200" height="750" loading="lazy" alt="Сайт майстерні ламп «Вечір»: заголовок «Лампи для вечора», увімкнена настільна лампа й повзунок світла"></a>
@@ -169,7 +181,7 @@
           <a class="link-arrow" href="projects/vechir/" target="_blank" rel="noopener">Відкрити сайт</a>
         </figcaption>
       </figure>
-      <figure class="rig3d work-next">
+      <figure class="rig3d">
         <div class="browser rig3d__frame">
           <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">гладь / головна</span></div>
           <a class="work-shot" href="projects/hlad/" target="_blank" rel="noopener"><img src="assets/img/demos/hlad-desktop.webp" width="1200" height="750" loading="lazy" alt="Сайт косметології «Гладь»: велике біле слово «Гладь» позаду голови моделі на золотистому тлі"></a>
@@ -179,7 +191,7 @@
           <a class="link-arrow" href="projects/hlad/" target="_blank" rel="noopener">Відкрити сайт</a>
         </figcaption>
       </figure>
-      <figure class="rig3d work-next">
+      <figure class="rig3d">
         <div class="browser rig3d__frame">
           <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">рань / головна</span></div>
           <a class="work-shot" href="projects/ran/" target="_blank" rel="noopener"><img src="assets/img/demos/ran-desktop.webp" width="1200" height="750" loading="lazy" alt="Сайт кав'ярні «Рань»: заголовок «Кава, поки місто спить» і чашка еспресо на синьому блюдці, вигляд згори"></a>
@@ -189,16 +201,17 @@
           <a class="link-arrow" href="projects/ran/" target="_blank" rel="noopener">Відкрити сайт</a>
         </figcaption>
       </figure>
-      <figure class="rig3d work-next">
+      <figure class="rig3d">
         <div class="browser rig3d__frame">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">ripclaw → voltwing</span></div>
-          <a class="work-shot" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener"><img src="assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt="Рекламний сайт енергетика: ліворуч чорна банка RIPCLAW, праворуч та сама банка вже синьо-срібна VOLTWING"></a>
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">vellare / головна</span></div>
+          <a class="work-shot" href="projects/vellare/" target="_blank" rel="noopener"><img src="assets/img/demos/vellare-desktop.webp" width="1200" height="750" loading="lazy" alt="Сайт автосалону Vellare Motors: темне фото Bentley і заголовок «Преміальні автомобілі з перевіреною історією»"></a>
         </div>
         <figcaption class="rig3d__cap">
-          <span><b>Рекламний сайт енергетика.</b> Гортаєте сторінку, і банка RIPCLAW перетворюється на VOLTWING. Концепт, бренди вигадані.</span>
-          <a class="link-arrow" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener">Відкрити сайт</a>
+          <span><b>Автосалон Vellare Motors.</b> Каталог із фільтром, лізинговий калькулятор і запис на тест-драйв. Концепт, назва вигадана.</span>
+          <a class="link-arrow" href="projects/vellare/" target="_blank" rel="noopener">Відкрити сайт</a>
         </figcaption>
       </figure>
+      </div>
     </div>
   </section>
 
