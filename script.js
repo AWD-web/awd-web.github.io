@@ -15,6 +15,7 @@ const CONFIG = {
   /* UI texts: Ukrainian page (lang="uk") or English page en/ (lang="en") */
   const EN = document.documentElement.lang === 'en';
   const T = EN ? {
+    like: 'I want a website like',
     menuClose: 'Close menu', menuOpen: 'Open menu',
     errName: 'Tell me what to call you',
     errContact: 'Leave your Telegram, phone or email so I can reply',
@@ -24,6 +25,7 @@ const CONFIG = {
     sent: 'Thank you! Request received, I will reply the same day.',
     failed: 'Could not send. Message me on Telegram @AWDBerd or try again.'
   } : {
+    like: 'Хочу сайт, схожий на',
     menuClose: 'Закрити меню', menuOpen: 'Відкрити меню',
     errName: 'Напишіть, як до вас звертатися',
     errContact: 'Залиште Telegram, телефон або email, щоб я міг відповісти',
@@ -87,8 +89,11 @@ const CONFIG = {
   /* "Хочу схожий" for custom 3D sites: the form opens with the work already named */
   $$('[data-like]').forEach((a) => a.addEventListener('click', () => {
     const msg = $('#f-msg');
-    if (!msg.value.trim()) msg.value = `Хочу сайт, схожий на ${a.dataset.like}. `;
+    if (!msg.value.trim()) msg.value = `${T.like} ${a.dataset.like}. `;
   }));
+  /* Те саме для кнопки «Хочу такий сайт» усередині концептів: ?like=Ваша назва 1#contact */
+  const like = new URLSearchParams(location.search).get('like');
+  if (like && $('#f-msg') && !$('#f-msg').value.trim()) $('#f-msg').value = `${T.like} ${like.slice(0, 40)}. `;
 
   /* Form: validate, then send through Web3Forms (lead arrives by email).
      Without a key, or if sending fails, fall back to the visitor's mail app. */

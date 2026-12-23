@@ -14,6 +14,26 @@
   const $$ = (s, r = root) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* ===== Мова: на en/ тексти перекладає словник із en.js ===== */
+  const EN = document.documentElement.lang === 'en';
+  const DICT = window.KONSTR_EN || {};
+  const tr = (s) => {
+    if (!EN) return s;
+    if (DICT[s]) return DICT[s];
+    return s
+      .replace(/від (\d+) \$/g, 'from $$$1')
+      .replace(/\+(\d+) \$/g, '+$$$1')
+      .replace(/(\d+) (?:день|днів|дні)/g, (m, n) => `${n} ${n === '1' ? 'day' : 'days'}`)
+      .replace(/від (?=\d)/g, 'from ')
+      .replace(/ грн/g, ' UAH')
+      .replace('/ ніч', '/ night')
+      .replace(/^(Світлий|Темний)(?= ·)/, (m) => DICT[m]);
+  };
+  // Перекладає тексти між тегами та підписи полів у готовій розмітці
+  const trHTML = (html) => (!EN ? html : html
+    .replace(/>([^<>]+)</g, (m, s) => { const t = s.trim(); return t ? `>${s.replace(t, () => tr(t))}<` : m; })
+    .replace(/(aria-label|placeholder)="([^"]*)"/g, (m, a, s) => `${a}="${tr(s)}"`));
+
   const HEAD = `
     <div class="k-panel__head">
       <h1>Зберіть свій сайт</h1>
@@ -265,7 +285,7 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
   /* ===== Option cards ===== */
   const mini = (st) => st.sections.map((k) => `<i class="mini__${k}"></i>`).join('');
   const renderOptions = () => {
-    $('[data-group="structure"]').innerHTML = STRUCTURES.map((o, i) => `
+    $('[data-group="structure"]').innerHTML = trHTML(STRUCTURES.map((o, i) => `
       <button type="button" class="opt" role="radio" data-i="${i}">
         <span class="mini" aria-hidden="true"><i class="mini__hero"></i>${mini(o)}</span>
         <span class="opt__body">
@@ -273,9 +293,9 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
           <span class="opt__desc">${o.desc}</span>
           <span class="opt__meta">від ${o.price} $ · ${o.days} днів</span>
         </span>
-      </button>`).join('');
+      </button>`).join(''));
 
-    $('[data-group="style"]').innerHTML = STYLES.map((o, i) => `
+    $('[data-group="style"]').innerHTML = trHTML(STYLES.map((o, i) => `
       <button type="button" class="opt opt--style" role="radio" data-i="${i}">
         <span class="sw sw--${o.id}${o.dark ? ' is-dark' : ''}" aria-hidden="true" data-font="${o.head}">
           <b>Аа</b><em></em><em></em>
@@ -285,22 +305,22 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
           <span class="opt__desc">${o.desc}</span>
           <span class="opt__meta">${o.dark ? 'Темний' : 'Світлий'}${o.extra ? ` · +${o.extra} $` : ''}</span>
         </span>
-      </button>`).join('');
+      </button>`).join(''));
 
-    $('[data-group="palette"]').innerHTML = PALETTES.map((o, i) => `
+    $('[data-group="palette"]').innerHTML = trHTML(PALETTES.map((o, i) => `
       <button type="button" class="opt opt--pal" role="radio" data-i="${i}">
         <span class="dots" aria-hidden="true">
           ${[o.a, o.b, o.l, o.d].map((c) => `<i data-bg="${c}"></i>`).join('')}
         </span>
         <span class="opt__name">${o.name}</span>
-      </button>`).join('');
+      </button>`).join(''));
 
-    $('[data-group="extras"]').innerHTML = EXTRAS.map((o) => `
+    $('[data-group="extras"]').innerHTML = trHTML(EXTRAS.map((o) => `
       <label class="extra">
         <input type="checkbox" value="${o.id}">
         <span class="extra__name">${o.name}</span>
         <span class="extra__price">+${o.price} $</span>
-      </label>`).join('');
+      </label>`).join(''));
 
     // CSP не пускає inline style="", тож кольори й шрифти ставимо через CSSOM
     $$('[data-bg]').forEach((el) => { el.style.background = el.dataset.bg; });
@@ -423,21 +443,21 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
   const renderSite = () => {
     const st = STRUCTURES[state.s];
     const style = STYLES[state.d];
-    const brand = state.biz || st.brand;
+    const brand = state.biz || tr(st.brand);
     const { dark, vars } = themeVars();
     const site = $('[data-site]');
     site.className = `site st-${style.id}${dark ? ' is-dark' : ''}`;
     Object.entries(vars).forEach(([k, v]) => site.style.setProperty(k, v));
 
-    const short = brand.replace(/^.*«(.+)»$/, '$1').split(',')[0];
+    const short = brand.replace(/^.*[«“](.+)[»”]$/, '$1').split(',')[0];
     const topbar = style.id === 'corp' ? '<div class="s-topbar"><span>+380 67 000 00 00</span><span>Пн–Пт 9:00–18:00</span><span>info@company.ua</span></div>' : '';
     const nav = `${topbar}<header class="s-nav"><span class="s-logo"><i></i>${esc(short)}</span><nav>${st.nav.map((n) => `<span>${n}</span>`).join('')}</nav>${cta(st.hero[2])}<span class="s-burger"><i></i><i></i></span></header>`;
     const body = st.sections.map((k) => SEC[k](st)).join('');
     const foot = `<footer class="s-foot"><span class="s-logo"><i></i>${esc(short)}</span><span>© 2027 ${esc(brand)}</span><span>Instagram · Telegram · Facebook</span></footer>`;
-    site.innerHTML = nav + heroHTML(st, style, brand) + body + foot;
+    site.innerHTML = trHTML(nav + heroHTML(st, style, brand) + body + foot);
 
     const slug = short.toLowerCase().replace(/[«»"'.,]/g, '').trim();
-    $('[data-url]').textContent = `${translit(slug) || 'vash-sait'}.com.ua`;
+    $('[data-url]').textContent = `${translit(slug) || 'your-site'}${EN ? '.com' : '.com.ua'}`;
   };
 
   const TR = { а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ь: '', ю: 'iu', я: 'ia', 'ʼ': '', ы: 'y', э: 'e', ё: 'io', ъ: '' };
@@ -454,27 +474,28 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
   };
   const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дні' : 'днів');
 
-  const summaryRows = () => {
+  // t — перекладач: на сторінці tr, у листі із заявкою тексти лишаються українською
+  const summaryRows = (t = tr) => {
     const st = STRUCTURES[state.s];
     const style = STYLES[state.d];
     const pal = PALETTES[state.c];
     const { dark } = themeVars();
     const { price, days } = calc();
-    const extras = EXTRAS.filter((e) => state.x.has(e.id)).map((e) => `${e.name} (+${e.price} $)`);
+    const extras = EXTRAS.filter((e) => state.x.has(e.id)).map((e) => `${t(e.name)} ${t(`(+${e.price} $)`)}`);
     return [
       ['Бізнес', state.biz || '—'],
-      ['Структура', `${st.name} (від ${st.price} $)`],
-      ['Дизайн', `${style.name}${style.extra ? ` (+${style.extra} $)` : ''}`],
-      ['Кольори', `${state.custom ? `Свій колір ${state.custom.toUpperCase()}` : pal.name}, ${dark ? 'темна' : 'світла'} тема`],
+      ['Структура', `${t(st.name)} ${t(`(від ${st.price} $)`)}`],
+      ['Дизайн', `${t(style.name)}${style.extra ? ` ${t(`(+${style.extra} $)`)}` : ''}`],
+      ['Кольори', `${state.custom ? `${t('Свій колір')} ${state.custom.toUpperCase()}` : t(pal.name)}, ${t(dark ? 'темна тема' : 'світла тема')}`],
       ['Додатково', extras.length ? extras.join(', ') : '—'],
-      ['Разом', `від ${price} $ · ${days} ${plural(days)}`]
-    ];
+      ['Разом', t(`від ${price} $ · ${days} ${plural(days)}`)]
+    ].map(([k, v]) => [t(k), v]);
   };
 
   const update = () => {
     const { price, days } = calc();
-    $('[data-total]').textContent = `від ${price} $`;
-    $('[data-days]').textContent = `· ${days} ${plural(days)}`;
+    $('[data-total]').textContent = tr(`від ${price} $`);
+    $('[data-days]').textContent = tr(`· ${days} ${plural(days)}`);
     $('[data-summary]').innerHTML = summaryRows().map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     syncOptions();
     renderSite();
@@ -554,7 +575,7 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
 
   const init = () => {
     loadFonts();
-    root.innerHTML = TEMPLATE;
+    root.innerHTML = trHTML(TEMPLATE);
     readParams(HOME ? root.dataset.start || '' : location.hash.slice(1));
     if (HOME) bindPresets();
     $('#biz').value = state.biz;
@@ -587,10 +608,10 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
       $('[data-frame]').classList.toggle('is-mobile', state.device === 'mobile');
     }));
 
-    const textSummary = () => ['Привіт! Хочу сайт з конструктора:', ...summaryRows().map(([k, v]) => `${k}: ${v}`), '', shareUrl()].join('\n');
+    const textSummary = () => [tr('Привіт! Хочу сайт з конструктора:'), ...summaryRows().map(([k, v]) => `${k}: ${v}`), '', shareUrl()].join('\n');
     const copy = async (text, btn, done) => {
       const old = btn.textContent;
-      try { await navigator.clipboard.writeText(text); btn.textContent = done; } catch { btn.textContent = 'Не вдалося скопіювати'; }
+      try { await navigator.clipboard.writeText(text); btn.textContent = tr(done); } catch { btn.textContent = tr('Не вдалося скопіювати'); }
       setTimeout(() => { btn.textContent = old; }, 2200);
     };
     $('#copyLink').addEventListener('click', (e) => copy(shareUrl(), e.currentTarget, 'Посилання скопійовано'));
@@ -609,7 +630,7 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
     const form = $('[data-kform]');
     const status = $('.k-form__status', form);
     const btn = $('button[type="submit"]', form);
-    const say = (msg, bad) => { status.textContent = msg; status.classList.toggle('is-bad', !!bad); };
+    const say = (msg, bad) => { status.textContent = tr(msg); status.classList.toggle('is-bad', !!bad); };
     const rules = {
       name: { el: $('#k-f-name'), err: $('#k-e-name'), test: (v) => v.trim().length >= 2, msg: 'Напишіть, як до вас звертатися' },
       contact: { el: $('#k-f-contact'), err: $('#k-e-contact'), test: (v) => v.trim().length >= 4, msg: 'Залиште Telegram, телефон або email' }
@@ -617,7 +638,7 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
     const check = (r) => {
       const ok = r.test(r.el.value);
       r.el.setAttribute('aria-invalid', String(!ok));
-      r.err.textContent = ok ? '' : r.msg;
+      r.err.textContent = ok ? '' : tr(r.msg);
       return ok;
     };
     Object.values(rules).forEach((r) => r.el.addEventListener('blur', () => { if (r.el.value) check(r); }));
@@ -635,13 +656,13 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
       const message = String(data.get('message') || '').trim();
       const payload = {
         access_key: CONFIG.web3formsKey,
-        subject: `Конструктор: ${STRUCTURES[state.s].name}, ${STYLES[state.d].name} — ${name}`,
+        subject: `Конструктор${EN ? ' (EN)' : ''}: ${STRUCTURES[state.s].name}, ${STYLES[state.d].name} — ${name}`,
         from_name: 'Портфоліо — конструктор сайту',
         "Ім'я": name,
         'Контакт': contact,
         'Коментар': message || '—'
       };
-      summaryRows().forEach(([k, v]) => { payload[k] = v; });
+      summaryRows((s) => s).forEach(([k, v]) => { payload[k] = v; });
       payload['Посилання на варіант'] = shareUrl();
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto = contact;
 

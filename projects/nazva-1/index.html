@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ваша назва 1. Кава для пізніх розмов</title>
+<meta name="description" content="Концепт сайту кав'ярні: темний шоколад, пара над чашкою й меню, у якому фото змінюється під курсором.">
+<meta name="theme-color" content="#140c07">
+<meta property="og:title" content="Ваша назва 1. Кава для пізніх розмов">
+<meta property="og:description" content="Концепт сайту кав'ярні: темний шоколад, пара над чашкою й меню, у якому фото змінюється під курсором.">
+<meta property="og:image" content="https://awd-web.github.io/assets/img/demos/nazva-1-desktop.webp">
+<meta property="og:url" content="https://awd-web.github.io/projects/nazva-1/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a2a17'/%3E%3Cpath d='M10 6v20M10 17h12v9' fill='none' stroke='%23efcfa4' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/tenor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Концепт сайту кав'ярні. Назва, меню, ціни, адреса й години вигадані (data-assumed). Фото: Unsplash. -->
+<a class="skip" href="#main">До вмісту</a>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#main" data-name>Ваша назва 1</a>
+  <nav aria-label="Головне меню"><a href="#menu">Меню</a><a href="#beans">Зерно</a><a href="#visit">Де ми</a></nav>
+  <a class="btn btn--s" href="../../?like=%D0%92%D0%B0%D1%88%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%201#contact">Хочу такий сайт</a>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__shot"><img src="img/hero.webp" width="1500" height="2250" fetchpriority="high" alt="Біла чашка гарячої кави, над якою в темряві здіймається пара"></div>
+    <div class="wrap hero__text">
+      <h1 id="h1">Кава для&nbsp;розмов, що&nbsp;затягуються</h1>
+      <p>Вечірня кав'ярня у&nbsp;Львові. Варимо еспресо й&nbsp;фільтр <span data-assumed>до&nbsp;опівночі</span>.</p>
+      <a class="btn" href="#menu">Дивитися меню</a>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap menu__grid">
+      <div class="menu__list"><h2 id="menu-h">Коротке меню на&nbsp;довгий вечір</h2><ul><li><button type="button" class="pick" aria-pressed="true" data-pick="0"><span class="pick__name">Еспресо</span><span class="pick__mat" data-assumed>Гіркий шоколад, вишня</span><span class="pick__price" data-assumed>55&nbsp;грн</span></button></li><li><button type="button" class="pick" aria-pressed="false" data-pick="1"><span class="pick__name">Фільтр</span><span class="pick__mat" data-assumed>Заварюємо чотири хвилини</span><span class="pick__price" data-assumed>75&nbsp;грн</span></button></li><li><button type="button" class="pick" aria-pressed="false" data-pick="2"><span class="pick__name">Нічний айс</span><span class="pick__mat" data-assumed>Холодна кава з вершками</span><span class="pick__price" data-assumed>105&nbsp;грн</span></button></li><li><button type="button" class="pick" aria-pressed="false" data-pick="3"><span class="pick__name">Круасан</span><span class="pick__mat" data-assumed>Печемо о сьомій ранку</span><span class="pick__price" data-assumed>85&nbsp;грн</span></button></li></ul></div>
+      <div class="menu__shot"><img src="img/espresso.webp" loading="lazy" alt="Еспресо ллється в скляну чашку під кавомашиною" class="is-on"><img src="img/filter.webp" loading="lazy" alt="Чорна кава в білій чашці, вид згори"><img src="img/cold.webp" loading="lazy" alt="Вершки ллються в склянку холодної кави"><img src="img/croissant.webp" loading="lazy" alt="Два круасани на темній тарілці"></div>
+    </div>
+  </section>
+
+  <section class="beans" id="beans" aria-labelledby="beans-h">
+    <img src="img/beans.webp" width="2000" height="3000" loading="lazy" alt="Темні смажені кавові зерна зблизька">
+    <div class="wrap">
+      <h2 id="beans-h">Смажимо темніше, ніж модно</h2>
+      <p data-assumed>Бразилія та&nbsp;Ефіопія, обсмажування щовівторка. У&nbsp;чашці буде шоколад і&nbsp;вишня, а&nbsp;кислинка лишиться тим, хто&nbsp;її любить.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap visit__grid">
+      <div class="visit__shot zoom"><img src="img/barista.webp" width="1800" height="1200" loading="lazy" alt="Бариста у світлій футболці наливає молоко в чашку"></div>
+      <div><h2 id="visit-h">Вірменська, вхід із&nbsp;двору</h2>
+      <dl>
+        <div><dt>Понеділок&nbsp;– четвер</dt><dd data-assumed>12:00–23:00</dd></div>
+        <div><dt>П'ятниця й&nbsp;субота</dt><dd data-assumed>12:00–00:00</dd></div>
+        <div><dt>Неділя</dt><dd data-assumed>12:00–22:00</dd></div>
+        <div><dt>Столик на&nbsp;компанію</dt><dd data-assumed>до 8 людей</dd></div>
+      </dl></div>
+    </div>
+  </section>
+
+  <section class="sell" id="site" aria-labelledby="sell-h">
+    <div class="wrap sell__in">
+      <h2 id="sell-h">Тут може стояти назва вашої кав'ярні</h2>
+      <div class="sell__form">
+        <p>Готовий дизайн для вечірньої кав'ярні або бару. Замінимо фото, меню й&nbsp;ціни на&nbsp;ваші.</p>
+        <label for="try">Впишіть назву своєї кав'ярні</label>
+        <input id="try" type="text" maxlength="24" autocomplete="off" placeholder="Ваша назва 1" data-try>
+        <p class="sell__hint">Вона одразу з'явиться в логотипі вгорі сторінки.</p>
+        <a class="btn" href="../../?like=%D0%92%D0%B0%D1%88%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%201#contact">Хочу такий сайт</a>
+        <p class="sell__price">Сайт кав'ярні від 90&nbsp;$. Ціну називаю до старту.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap"><p><span data-name>Ваша назва 1</span>, кав'ярня</p><p>Концепт сайту. Фото: <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Зробив <a href="../../">AWD</a></p></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
