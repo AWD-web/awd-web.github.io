@@ -41,7 +41,7 @@
     linear-gradient(var(--sk), var(--sk)) 260px 58px / 84px 12px no-repeat;
   border-radius: 0;
 }
-.intro .browser[data-wire]:not(.is-built) { background: transparent; border-color: transparent; box-shadow: none; }
+.intro .browser[data-wire]:not(.is-built), .intro .konstr[data-wire]:not(.is-built) { background: transparent; border-color: transparent; box-shadow: none; }
 .intro .phone[data-wire]:not(.is-built) { background: transparent; box-shadow: none; }
 .intro [data-wire="frame"]::after, .intro [data-wire="phone"]::after {
   border: 2px dashed var(--sk-line);
@@ -56,7 +56,7 @@
 .intro h1[data-wire]::after { animation-delay: 0ms; }
 .intro .eyebrow[data-wire]::after { animation-delay: 60ms; }
 .intro .lead[data-wire]::after { animation-delay: 110ms; }
-.intro .browser[data-wire]::after { animation-delay: 140ms; }
+.intro .browser[data-wire]::after, .intro .konstr[data-wire]::after { animation-delay: 140ms; }
 .intro .hero__actions[data-wire]::after { animation-delay: 180ms; }
 .intro .phone[data-wire]::after { animation-delay: 220ms; }
 .intro .hero__facts[data-wire]::after { animation-delay: 240ms; }

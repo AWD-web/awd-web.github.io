@@ -194,8 +194,12 @@
   const hero = {
     eyebrow: q('.hero .eyebrow'), h1: q('.hero h1'), lead: q('.hero .lead'),
     actions: q('.hero__actions'), facts: q('.hero__facts'),
-    browser: q('.hero .browser'), phone: q('.hero .phone')
+    browser: q('.hero .browser') || q('[data-wire="frame"]'), phone: q('.hero .phone')
   };
+  // The Ukrainian home has the constructor in place of the laptop + phone and no facts row
+  if (!hero.h1) Object.assign(hero, { h1: q('.hero2 h1'), lead: q('.hero2 .lead'), actions: q('.hero2 .hero__actions') });
+  const ground = hero.facts || hero.browser;
+  const thirdSeat = hero.phone || (hero.actions && hero.actions.querySelector('.btn'));
   const wires = Array.from(document.querySelectorAll('[data-wire]'));
   const builders = [new Bot(), new Bot(), new Bot()];
   let aborted = false, settled = false;
@@ -205,11 +209,11 @@
     settled = true;
     const [b1, b2, b3] = builders;
     const spots = [
-      () => b1.sit(hero.browser, 0.8, 'peer mag', false),
-      () => b2.patrol(hero.facts),
-      () => b3.sit(hero.phone, 0.5, 'idle', false)
+      () => b1.sit(hero.browser, hero.phone ? 0.8 : 0.95, 'peer mag', false),
+      () => b2.patrol(ground),
+      () => b3.sit(thirdSeat, 0.5, 'idle', false)
     ];
-    const targets = [standOn(hero.browser, 0.8), null, standOn(hero.phone, 0.5)];
+    const targets = [standOn(hero.browser, hero.phone ? 0.8 : 0.95), null, standOn(thirdSeat, 0.5)];
     builders.forEach((b) => { if (b.cancel) b.cancel(); b.carry(false); b.el.classList.remove('is-hammer'); });
     if (instant) {
       builders.forEach((b, i) => { if (targets[i]) b.set(targets[i].x, targets[i].y); spots[i](); });
@@ -246,7 +250,7 @@
   const runIntro = async () => {
     html.classList.add('intro-run');
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => window.addEventListener(t, abort, { once: true, passive: true }));
-    const e = edge(hero.facts);
+    const e = edge(ground);
     builders.forEach((b, i) => b.set(-60 - i * 50, e.t - H + 1));
     await wait(380);
     await Promise.all([

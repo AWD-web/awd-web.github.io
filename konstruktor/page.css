@@ -1,0 +1,49 @@
+/* Тільки для окремої сторінки konstruktor/. Сам конструктор — у konstruktor.css */
+/* ===== Tokens (як на головній портфоліо) ===== */
+:root {
+  --bg: #F3EFE7;
+  --surface: #FBF9F5;
+  --card: #FFFFFF;
+  --ink: #15171C;
+  --muted: #5A5E67;
+  --line: #DDD6C9;
+  --accent: #C2410C;
+  --f-head: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --f-text: "Onest", "Segoe UI", system-ui, sans-serif;
+  --r-s: 8px;
+  --r: 14px;
+  --top-h: 64px;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --shadow: 0 1px 2px rgba(21,23,28,.06), 0 12px 32px -12px rgba(21,23,28,.18);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: var(--f-head); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button, input, textarea { font: inherit; color: inherit; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.skip { position: fixed; left: 16px; top: -100px; z-index: 100; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: var(--r-s); text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ===== Top bar ===== */
+.top { position: sticky; top: 0; z-index: 20; height: var(--top-h); background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top__in { height: 100%; display: flex; align-items: center; gap: 24px; padding-inline: clamp(16px, 3vw, 32px); }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.logo__mark { display: grid; place-items: center; height: 36px; padding-inline: 11px; border-radius: 10px; background: var(--ink); color: var(--bg); font: 600 13px var(--f-head); }
+.top__title { font: 600 14px var(--f-head); color: var(--muted); padding-left: 24px; border-left: 1px solid var(--line); }
+.top__back { margin-left: auto; color: var(--ink); font-weight: 500; text-underline-offset: 4px; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid transparent; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform .16s var(--ease), background-color .2s, border-color .2s; }
+.btn:active { transform: scale(.97); }
+.btn--solid { background: var(--accent); color: #fff; }
+.btn--solid:hover { background: #A8380A; }
+.btn--full { width: 100%; }
+.btn:disabled { opacity: .6; cursor: progress; }
+
+
+@media (max-width: 860px) { .top__title { display: none; } }
+.k-panel__head h1 { font-size: clamp(26px, 2.4vw, 34px); }

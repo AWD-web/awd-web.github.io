@@ -1,15 +1,129 @@
 /* Конструктор сайту: структура × стиль × палітра → живе превʼю і ціна.
    Ціни в доларах, «від». Заявки йдуть тим самим ключем Web3Forms, що й на головній. */
-const CONFIG = {
-  telegram: 'https://t.me/AWDBerd',
-  web3formsKey: 'fdb98f6a-51c5-4fa8-8881-1e7145322c63'
-};
-
 (() => {
   'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.querySelector('[data-konstr]');
+  if (!root) return;
+  // На головній (data-konstr="home") конструктор — вікно під заголовком і не чіпає адресу сторінки
+  const HOME = root.dataset.konstr === 'home';
+  const CONFIG = {
+    telegram: 'https://t.me/AWDBerd',
+    web3formsKey: 'fdb98f6a-51c5-4fa8-8881-1e7145322c63'
+  };
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const HEAD = `
+    <div class="k-panel__head">
+      <h1>Зберіть свій сайт</h1>
+      <p class="muted">Оберіть структуру, дизайн і кольори. Превʼю одразу показує, як виглядатиме сайт, а внизу — скільки він коштує.</p>
+    </div>`;
+  const TEMPLATE = `
+  <section class="k-panel" aria-label="Налаштування сайту">
+${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
+      <button type="button" class="k-steps__btn" data-step="0" aria-current="step"><b>1</b>Структура</button>
+      <button type="button" class="k-steps__btn" data-step="1"><b>2</b>Дизайн</button>
+      <button type="button" class="k-steps__btn" data-step="2"><b>3</b>Кольори</button>
+      <button type="button" class="k-steps__btn" data-step="3"><b>4</b>Додатково</button>
+      <button type="button" class="k-steps__btn" data-step="4"><b>5</b>Замовити</button>
+    </nav>
+
+    <div class="pane" data-pane="0">
+      <h2 class="pane__h">Яка структура вам потрібна?</h2>
+      <div class="k-field k-field--inline">
+        <label for="biz">Назва вашого бізнесу <span class="muted">(зʼявиться в превʼю)</span></label>
+        <input id="biz" type="text" maxlength="40" placeholder="Наприклад, Кавʼярня «Ранок»" autocomplete="organization">
+      </div>
+      <div class="opts" role="radiogroup" aria-label="Структура сайту" data-group="structure"></div>
+    </div>
+
+    <div class="pane" data-pane="1" hidden>
+      <h2 class="pane__h">Оберіть стиль дизайну</h2>
+      <div class="opts opts--2" role="radiogroup" aria-label="Стиль дизайну" data-group="style"></div>
+    </div>
+
+    <div class="pane" data-pane="2" hidden>
+      <h2 class="pane__h">Оберіть кольори</h2>
+      <div class="opts opts--2" role="radiogroup" aria-label="Палітра" data-group="palette"></div>
+      <div class="custom">
+        <label class="custom__pick">
+          <input type="color" id="customColor" value="#c2410c">
+          <span>Свій фірмовий колір</span>
+        </label>
+        <button type="button" class="link" id="customReset" hidden>Скинути</button>
+      </div>
+      <fieldset class="mode">
+        <legend>Тема</legend>
+        <label><input type="radio" name="mode" value="auto" checked> Як у стилі</label>
+        <label><input type="radio" name="mode" value="light"> Світла</label>
+        <label><input type="radio" name="mode" value="dark"> Темна</label>
+      </fieldset>
+    </div>
+
+    <div class="pane" data-pane="3" hidden>
+      <h2 class="pane__h">Що додати до сайту?</h2>
+      <div class="extras" data-group="extras"></div>
+    </div>
+
+    <div class="pane" data-pane="4" hidden>
+      <h2 class="pane__h">Ваше замовлення</h2>
+      <dl class="summary" data-summary></dl>
+      <form class="k-form" novalidate data-kform>
+        <div class="k-field">
+          <label for="k-f-name">Ваше імʼя</label>
+          <input id="k-f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="k-e-name">
+          <p class="k-field__error" id="k-e-name"></p>
+        </div>
+        <div class="k-field">
+          <label for="k-f-contact">Telegram, телефон або email</label>
+          <input id="k-f-contact" name="contact" type="text" required maxlength="120" aria-describedby="k-e-contact">
+          <p class="k-field__error" id="k-e-contact"></p>
+        </div>
+        <div class="k-field">
+          <label for="k-f-msg">Коментар <span class="muted">(необовʼязково)</span></label>
+          <textarea id="k-f-msg" name="message" rows="3" maxlength="1500" placeholder="Що ще важливо: терміни, приклади сайтів, які подобаються"></textarea>
+        </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <button class="btn btn--solid btn--full" type="submit">Надіслати замовлення</button>
+        <p class="k-form__status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="share">
+        <button type="button" class="btn btn--ghost" id="copyTg">Скопіювати й написати в Telegram</button>
+        <button type="button" class="btn btn--ghost" id="copyLink">Скопіювати посилання на цей варіант</button>
+      </div>
+      <p class="note muted">Ціна орієнтовна. Точну суму і термін я назву після короткої розмови про ваш бізнес. Оплата частинами: 50 % на старті, 50 % після запуску.</p>
+    </div>
+
+    <div class="total">
+      <div>
+        <p class="total__label">Орієнтовно</p>
+        <p class="total__sum"><span data-total>від 50 $</span> <span class="muted total__days" data-days>· 5 днів</span></p>
+      </div>
+      <div class="total__nav">
+        <button type="button" class="btn btn--ghost" data-prev hidden>Назад</button>
+        <button type="button" class="btn btn--solid" data-next>Далі</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Превʼю сайту">
+    <div class="stage__bar">
+      <div class="stage__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="stage__url" data-url>vash-sait.com.ua</p>
+      ${HOME ? '<a class="stage__full" href="konstruktor/" data-full>На весь екран</a>' : ''}
+      <div class="device" role="group" aria-label="Розмір превʼю">
+        <button type="button" data-device="desktop" aria-pressed="true">Компʼютер</button>
+        <button type="button" data-device="mobile" aria-pressed="false">Телефон</button>
+      </div>
+    </div>
+    <div class="stage__view">
+      <div class="frame" data-frame>
+        <div class="site" data-site aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="stage__hint muted">Це макет для вибору напряму. Реальний сайт буде з вашими фото, текстами й контактами.</p>
+  </section>`;
 
   /* ===== 10 структур ===== */
   const STRUCTURES = [
@@ -118,8 +232,8 @@ const CONFIG = {
   const state = { s: 0, d: 0, c: 0, x: new Set(), custom: '', mode: 'auto', biz: '', step: 0, device: 'desktop' };
 
   /* ===== URL hash: #s=2&d=4&c=1&x=en,tg&m=dark&k=ff0000 ===== */
-  const readHash = () => {
-    const p = new URLSearchParams(location.hash.slice(1));
+  const readParams = (str) => {
+    const p = new URLSearchParams(str);
     const int = (k, max) => { const v = parseInt(p.get(k), 10); return v >= 0 && v < max ? v : null; };
     const s = int('s', STRUCTURES.length); if (s !== null) state.s = s;
     const d = int('d', STYLES.length); if (d !== null) state.d = d;
@@ -137,7 +251,16 @@ const CONFIG = {
     if (state.biz) p.set('n', state.biz);
     return p.toString();
   };
-  const writeHash = () => history.replaceState(null, '', '#' + hashOf());
+  const writeHash = () => {
+    if (HOME) $('[data-full]').href = shareUrl();
+    else history.replaceState(null, '', '#' + hashOf());
+  };
+
+  const applyParams = (str) => {
+    Object.assign(state, { s: 0, d: 0, c: 0, x: new Set(), custom: '', mode: 'auto' });
+    readParams(str);
+  };
+  const shareUrl = () => (HOME ? new URL(`konstruktor/#${hashOf()}`, document.baseURI).href : location.href);
 
   /* ===== Option cards ===== */
   const mini = (st) => st.sections.map((k) => `<i class="mini__${k}"></i>`).join('');
@@ -363,18 +486,19 @@ const CONFIG = {
   const goStep = (n, focus) => {
     state.step = Math.max(0, Math.min(LAST, n));
     $$('.pane').forEach((p) => { p.hidden = Number(p.dataset.pane) !== state.step; });
-    $$('.steps__btn').forEach((b) => {
+    $$('.k-steps__btn').forEach((b) => {
       const i = Number(b.dataset.step);
       if (i === state.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.classList.toggle('is-done', i < state.step);
     });
-    document.body.classList.toggle('is-order', state.step === LAST);
+    root.classList.toggle('is-order', state.step === LAST);
     $('[data-prev]').hidden = state.step === 0;
     $('[data-next]').hidden = state.step === LAST;
     if (focus) {
       const h = $(`.pane[data-pane="${state.step}"] .pane__h`);
       h.tabIndex = -1; h.focus({ preventScroll: true });
-      $('.panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (HOME && matchMedia('(min-width: 861px)').matches) $('.k-panel').scrollTop = 0;
+      else $('.k-panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
 
@@ -401,8 +525,38 @@ const CONFIG = {
     });
   };
 
+  /* ===== Шрифти стилів: вантажимо після сторінки, щоб не тримати перший екран ===== */
+  const loadFonts = () => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&family=Russo+One&family=Nunito:wght@400;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lora:wght@400;600&family=Exo+2:wght@400;600;800&family=Montserrat:wght@400;600;800&family=IBM+Plex+Sans:wght@400;600&family=Rubik+Mono+One&family=Rubik:wght@400;600&display=swap';
+    document.head.appendChild(l);
+  };
+
+  /* Кнопки на головній: data-preset="s=4&d=7&c=1" одразу ставить варіант у конструкторі */
+  const bindPresets = () => {
+    const live = () => root.classList.add('is-live');
+    root.addEventListener('pointerdown', live);
+    root.addEventListener('focusin', live);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-preset]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      applyParams(a.dataset.preset);
+      update();
+      goStep(0, false);
+      $('.stage__view').scrollTop = 0;
+      root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const cur = $('[data-group="structure"] [aria-checked="true"]');
+      if (cur) cur.focus({ preventScroll: true });
+    });
+  };
+
   const init = () => {
-    readHash();
+    loadFonts();
+    root.innerHTML = TEMPLATE;
+    readParams(HOME ? root.dataset.start || '' : location.hash.slice(1));
+    if (HOME) bindPresets();
     $('#biz').value = state.biz;
     renderOptions();
     bindRadios('structure', 's');
@@ -423,7 +577,7 @@ const CONFIG = {
       t = setTimeout(() => { state.biz = e.target.value.trim().slice(0, 40); update(); }, 120);
     });
 
-    $$('.steps__btn').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step), true)));
+    $$('.k-steps__btn').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step), true)));
     $('[data-next]').addEventListener('click', () => goStep(state.step + 1, true));
     $('[data-prev]').addEventListener('click', () => goStep(state.step - 1, true));
 
@@ -433,13 +587,13 @@ const CONFIG = {
       $('[data-frame]').classList.toggle('is-mobile', state.device === 'mobile');
     }));
 
-    const textSummary = () => ['Привіт! Хочу сайт з конструктора:', ...summaryRows().map(([k, v]) => `${k}: ${v}`), '', location.href].join('\n');
+    const textSummary = () => ['Привіт! Хочу сайт з конструктора:', ...summaryRows().map(([k, v]) => `${k}: ${v}`), '', shareUrl()].join('\n');
     const copy = async (text, btn, done) => {
       const old = btn.textContent;
       try { await navigator.clipboard.writeText(text); btn.textContent = done; } catch { btn.textContent = 'Не вдалося скопіювати'; }
       setTimeout(() => { btn.textContent = old; }, 2200);
     };
-    $('#copyLink').addEventListener('click', (e) => copy(location.href, e.currentTarget, 'Посилання скопійовано'));
+    $('#copyLink').addEventListener('click', (e) => copy(shareUrl(), e.currentTarget, 'Посилання скопійовано'));
     $('#copyTg').addEventListener('click', (e) => {
       copy(textSummary(), e.currentTarget, 'Скопійовано — вставте в чат');
       window.open(CONFIG.telegram, '_blank', 'noopener');
@@ -452,13 +606,13 @@ const CONFIG = {
 
   /* ===== Order form ===== */
   const initForm = () => {
-    const form = $('[data-form]');
-    const status = $('.form__status', form);
+    const form = $('[data-kform]');
+    const status = $('.k-form__status', form);
     const btn = $('button[type="submit"]', form);
     const say = (msg, bad) => { status.textContent = msg; status.classList.toggle('is-bad', !!bad); };
     const rules = {
-      name: { el: $('#f-name'), err: $('#e-name'), test: (v) => v.trim().length >= 2, msg: 'Напишіть, як до вас звертатися' },
-      contact: { el: $('#f-contact'), err: $('#e-contact'), test: (v) => v.trim().length >= 4, msg: 'Залиште Telegram, телефон або email' }
+      name: { el: $('#k-f-name'), err: $('#k-e-name'), test: (v) => v.trim().length >= 2, msg: 'Напишіть, як до вас звертатися' },
+      contact: { el: $('#k-f-contact'), err: $('#k-e-contact'), test: (v) => v.trim().length >= 4, msg: 'Залиште Telegram, телефон або email' }
     };
     const check = (r) => {
       const ok = r.test(r.el.value);
@@ -488,7 +642,7 @@ const CONFIG = {
         'Коментар': message || '—'
       };
       summaryRows().forEach(([k, v]) => { payload[k] = v; });
-      payload['Посилання на варіант'] = location.href;
+      payload['Посилання на варіант'] = shareUrl();
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto = contact;
 
       sending = true; btn.disabled = true; say('Надсилаю…');

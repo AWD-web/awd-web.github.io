@@ -60,16 +60,35 @@ const CONFIG = {
   window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
   /* Phone bar: hidden while the hero or the form is on screen */
-  const bar = $('[data-phonebar]');
+  const bars = $$('[data-phonebar]');
   const seen = new Map();
-  if (bar && 'IntersectionObserver' in window) {
+  if (bars.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target, e.isIntersecting));
       const hide = Array.from(seen.values()).some(Boolean);
-      bar.classList.toggle('is-visible', !hide && window.scrollY > 200);
-    }, { threshold: 0.15 });
+      bars.forEach((b) => b.classList.toggle('is-visible', !hide && window.scrollY > 200));
+    });
     [$('#top'), $('#contact'), $('.footer')].forEach((el) => el && io.observe(el));
   }
+
+  /* Works catalogue: filter chips */
+  const filters = $('[data-filters]');
+  if (filters) {
+    filters.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-f]');
+      if (!chip) return;
+      $$('[data-f]', filters).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      $$('[data-tags]').forEach((card) => {
+        card.hidden = !!chip.dataset.f && !card.dataset.tags.split(' ').includes(chip.dataset.f);
+      });
+    });
+  }
+
+  /* "Хочу схожий" for custom 3D sites: the form opens with the work already named */
+  $$('[data-like]').forEach((a) => a.addEventListener('click', () => {
+    const msg = $('#f-msg');
+    if (!msg.value.trim()) msg.value = `Хочу сайт, схожий на ${a.dataset.like}. `;
+  }));
 
   /* Form: validate, then send through Web3Forms (lead arrives by email).
      Without a key, or if sending fails, fall back to the visitor's mail app. */
