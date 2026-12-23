@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOCTA. Комп'ютерний клуб у Києві</title>
-<meta name="description" content="Комп'ютерний клуб NOCTA: 40 ігрових ПК з RTX 5070 Ti, VIP-кімната й буткемп. Оберіть місце на схемі залу й забронюйте.">
+<title>Ваша назва 4. Комп'ютерний клуб у Києві</title>
+<meta name="description" content="Комп'ютерний клуб «Ваша назва 4»: 40 ігрових ПК з RTX 5070 Ti, VIP-кімната й буткемп. Оберіть місце на схемі залу й забронюйте.">
 <meta name="theme-color" content="#0a0a0b">
-<meta property="og:title" content="NOCTA. Комп'ютерний клуб">
+<meta property="og:title" content="Ваша назва 4. Комп'ютерний клуб">
 <meta property="og:description" content="Гортайте сторінку, і ігровий ПК розбереться на деталі. Місце обираєте просто на схемі залу.">
 <meta property="og:image" content="https://awd-web.github.io/projects/nocta/share.jpg">
 <meta property="og:url" content="https://awd-web.github.io/projects/nocta/">
@@ -75,6 +75,8 @@ header{position:sticky;top:0;z-index:20;background:var(--head-bg);backdrop-filte
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:900 21px var(--f-head);letter-spacing:.02em;text-decoration:none}
 .logo svg{width:24px;height:24px}
+.logo{white-space:nowrap}
+@media (max-width:480px){.logo{font-size:16px;gap:7px}}
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--mute);padding:10px 12px;font-weight:500;font-size:15px;transition:color .2s}
 nav a:hover{color:var(--ink)}
@@ -240,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 11 19A11 11 0 0 1 16 3z" fill="currentColor"/></svg>NOCTA</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 11 19A11 11 0 0 1 16 3z" fill="currentColor"/></svg>Ваша назва 4</a>
     <nav aria-label="Розділи"><a href="#rig">Залізо</a><a href="#hall">Зал</a><a href="#zones">Зали</a><a href="#prices">Ціни</a><a href="#book">Бронь</a></nav>
     <button class="theme" id="themeBtn" type="button" aria-label="Увімкнути світлу тему"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn" href="#book">Забронювати</a>
@@ -257,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="xp-hud"><span id="xpHint">Гортай, щоб розібрати. Потягни, щоб покрутити</span><span class="xp-prog"><span><i id="xpBar"></i></span><b id="xpCount">0 / 8</b></span></div>
       </div>
       <div class="xp-copy">
-        <h1>Комп'ютерний клуб NOCTA</h1>
+        <h1>Комп'ютерний клуб</h1>
         <p class="lead">40 однакових ігрових ПК, VIP-кімната і буткемп для команди. Цілодобово. Гортай вниз, і деталі ляжуть на полиці.</p>
         <div class="cta"><a class="btn" href="#book">Забронювати місце</a><a class="btn ghost" href="#hall">Вільні місця</a></div>
         <ol class="xp-list" id="xpList"></ol>
@@ -358,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>NOCTA, комп'ютерний клуб. Концепт сайту, зробив <a href="../../">AWD</a></span><a href="#top">Нагору ↑</a></div></footer>
+<footer><div class="wrap"><span>Ваша назва 4, комп'ютерний клуб. Концепт сайту, зробив <a href="../../">AWD</a></span><a href="#top">Нагору ↑</a></div></footer>
 
 <script>
 {
@@ -603,7 +605,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       for (let i=0;i<160;i++){ let px=rnd()*w, py=rnd()*h; x.beginPath(); x.moveTo(px,py); for (let k=0;k<3;k++){ if (rnd()<.5) px+=(rnd()-.5)*170; else py+=(rnd()-.5)*170; x.lineTo(px,py);} x.stroke(); }
       x.strokeStyle='#3a3854'; x.lineWidth=3; x.strokeRect(198,134,102,102); x.strokeRect(372,66,14,238); x.strokeRect(386,66,14,238); x.strokeRect(400,66,14,238); x.strokeRect(414,66,14,238);
       for (let i=0;i<50;i++){ x.fillStyle=i%3?'#24233a':'#2f2d46'; x.fillRect(rnd()*w,rnd()*h,9,5); }
-      x.fillStyle='#4a4766'; x.font=F('bold',24); x.fillText('NOCTA B650',36,478);
+      x.fillStyle='#4a4766'; x.font=F('bold',24); x.fillText('B650',36,478);
     });
     const tPerf = tex(64,64,(x)=>{x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#000';[[16,16],[48,48],[48,16],[16,48]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],10,0,7);x.fill();});},18,36);
     const tTop = tex(64,64,(x)=>{x.fillStyle='#1c1c25';x.fillRect(0,0,64,64);x.fillStyle='#06060a';[[16,16],[48,48],[48,16],[16,48]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],10,0,7);x.fill();});},30,16);
@@ -613,13 +615,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       for (let i=0;i<90;i++){ x.strokeStyle=`rgba(${rnd()<.5?'30,18,10':'120,86,56'},${.15+rnd()*.3})`; x.lineWidth=1+rnd()*2; x.beginPath(); const y0=rnd()*h, a=2+rnd()*6, f=.004+rnd()*.01; for (let px=0;px<=w;px+=16){ const py=y0+Math.sin(px*f+i)*a; px?x.lineTo(px,py):x.moveTo(px,py);} x.stroke(); }
     });
     const tFade = tex(256,256,(x)=>{const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'#fff');g.addColorStop(.55,'#999');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,256,256);});
-    const tPsu = tex(512,256,(x,w,h)=>{x.fillStyle='#121218';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';x.fillRect(0,0,w,12);x.fillStyle='#ececf3';x.font=F('bold',104);x.fillText('850W',28,136);x.fillStyle='#d6ae4a';x.font=F('bold',34);x.fillText('80 PLUS GOLD',32,192);x.fillStyle='#8f8ca6';x.font=F('',24);x.fillText('ATX 3.1 · 12V-2x6 · FULLY MODULAR',32,232);x.fillStyle='#e6e6e6';x.font=F('bold',42);x.textAlign='right';x.fillText('NOCTA',w-28,74);});
+    const tPsu = tex(512,256,(x,w,h)=>{x.fillStyle='#121218';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';x.fillRect(0,0,w,12);x.fillStyle='#ececf3';x.font=F('bold',104);x.fillText('850W',28,136);x.fillStyle='#d6ae4a';x.font=F('bold',34);x.fillText('80 PLUS GOLD',32,192);x.fillStyle='#8f8ca6';x.font=F('',24);x.fillText('ATX 3.1 · 12V-2x6 · FULLY MODULAR',32,232);x.fillStyle='#e6e6e6';x.font=F('bold',24);x.textAlign='right';x.fillText('ВАША НАЗВА',w-28,74);});
     const tGpu = tex(1024,128,(x,w,h)=>{x.fillStyle='#17161f';x.fillRect(0,0,w,h);x.fillStyle='#dedde9';x.font=F('bold',62);x.fillText('RTX 5070 Ti',40,86);x.strokeStyle='#2c2a3c';x.lineWidth=6;for(let i=0;i<14;i++){x.beginPath();x.moveTo(600+i*30,h);x.lineTo(660+i*30,0);x.stroke();}});
-    const tBack = tex(1024,410,(x,w,h)=>{x.fillStyle='#262530';x.fillRect(0,0,w,h);for(let i=0;i<400;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.05})`;x.fillRect(0,rnd()*h,w,1);}x.fillStyle='rgba(255,255,255,.13)';x.font=F('bold',120);x.textAlign='center';x.fillText('NOCTA',w/2,h/2+42);});
+    const tBack = tex(1024,410,(x,w,h)=>{x.fillStyle='#262530';x.fillRect(0,0,w,h);for(let i=0;i<400;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.05})`;x.fillRect(0,rnd()*h,w,1);}x.fillStyle='rgba(255,255,255,.13)';x.font=F('bold',120);x.textAlign='center';x.fillText('ВАША НАЗВА',w/2,h/2+42);});
     const tCpu = tex(256,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#dcdce4');g.addColorStop(1,'#a9a9b5');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#5f5f6c';x.textAlign='center';x.font=F('bold',40);x.fillText('9800X3D',w/2,122);x.font=F('',22);x.fillText('8C/16T · 5.2 GHz',w/2,160);x.beginPath();x.moveTo(14,w-14);x.lineTo(40,w-14);x.lineTo(14,w-40);x.fillStyle='#c9a64a';x.fill();});
     const tRam = tex(512,96,(x,w,h)=>{x.fillStyle='#24222f';x.fillRect(0,0,w,h);x.fillStyle='#e6e6e6';x.fillRect(0,0,w,5);x.fillStyle='#ebebf2';x.font=F('bold',44);x.fillText('DDR5-6000',22,64);x.fillStyle='#a3a0b8';x.font=F('',26);x.textAlign='right';x.fillText('16GB CL30',w-20,62);});
     const tSsd = tex(512,128,(x,w,h)=>{x.fillStyle='#0f0f14';x.fillRect(0,0,w,h);x.fillStyle='#e6e6ee';x.font=F('bold',40);x.fillText('NVMe Gen4',22,78);x.fillStyle='#ffffff';x.font=F('bold',58);x.textAlign='right';x.fillText('2TB',w-22,84);});
-    const tLogo = tex(512,256,(x,w,h)=>{x.fillStyle='#111117';x.fillRect(0,0,w,h);x.fillStyle='#e6e6e6';x.font=F('bold',72);x.textAlign='center';x.fillText('NOCTA',w/2,h/2+26);});
+    const tLogo = tex(512,256,(x,w,h)=>{x.fillStyle='#111117';x.fillRect(0,0,w,h);x.fillStyle='#e6e6e6';x.font=F('bold',56);x.textAlign='center';x.fillText('ВАША НАЗВА',w/2,h/2+26);});
 
     /* NOCTA crescent logo */
     const moonImg = (()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(128,128,110,0,7);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(176,94,96,0,7);x.fill();return c;})();
@@ -627,14 +629,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const brushed = (x,w,h,base)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<h*1.5;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.045})`;x.fillRect(0,rnd()*h,w,1);x.fillStyle=`rgba(0,0,0,${rnd()*.06})`;x.fillRect(0,rnd()*h,w,1);}};
     const tBrush = tex(512,128,(x,w,h)=>brushed(x,w,h,'#3a3a40'),2,1);
     const tHub = tex(128,128,(x,w,h)=>{x.fillStyle='#141418';x.fillRect(0,0,w,h);moon(x,64,64,74,'#e9e9ee');});
-    const tLogo2 = tex(512,256,(x,w,h)=>{brushed(x,w,h,'#101013');moon(x,150,128,90,'#f0f0f0');x.fillStyle='#f0f0f0';x.font=F('bold',62);x.fillText('NOCTA',214,150);});
-    const tWord = tex(512,96,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.85)';x.font=F('bold',60);x.textAlign='center';x.fillText('N O C T A',w/2,68);});
-    const tEtch = tex(512,96,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.35)';x.font=F('bold',44);x.textAlign='right';x.fillText('NOCTA  ECLIPSE',w-10,62);});
-    const tCap = tex(256,512,(x,w,h)=>{brushed(x,w,h,'#2b2b31');moon(x,w/2,h/2-30,120,'#0c0c0f');x.fillStyle='#d9d9df';x.font=F('bold',30);x.textAlign='center';x.fillText('NOCTA',w/2,h/2+80);});
+    const tLogo2 = tex(512,256,(x,w,h)=>{brushed(x,w,h,'#101013');moon(x,150,128,90,'#f0f0f0');x.fillStyle='#f0f0f0';x.font=F('bold',38);x.fillText('ВАША НАЗВА',214,150);});
+    const tWord = tex(512,96,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.85)';x.font=F('bold',60);x.textAlign='center';x.fillText('ВАША НАЗВА',w/2,68);});
+    const tEtch = tex(512,96,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.35)';x.font=F('bold',44);x.textAlign='right';x.fillText('ECLIPSE',w-10,62);});
+    const tCap = tex(256,512,(x,w,h)=>{brushed(x,w,h,'#2b2b31');moon(x,w/2,h/2-30,120,'#0c0c0f');x.fillStyle='#d9d9df';x.font=F('bold',30);x.textAlign='center';x.fillText('ВАША НАЗВА',w/2,h/2+80);});
     const tChip = tex(256,192,(x,w,h)=>{brushed(x,w,h,'#26262c');moon(x,w/2,h/2,96,'#d9d9df');});
     const tHoney = tex(128,128,(x,w,h)=>{x.fillStyle='#2a2a30';x.fillRect(0,0,w,h);x.fillStyle='#050507';const r=7;for(let j=0;j<12;j++)for(let i=0;i<12;i++){const cx=i*16+(j%2?8:0),cy=j*13.5;x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}x.fill();}},2,2);
     const tBraid = tex(64,16,(x,w,h)=>{x.fillStyle='#16161a';x.fillRect(0,0,w,h);x.strokeStyle='#2e2e35';x.lineWidth=3;for(let i=-2;i<10;i++){x.beginPath();x.moveTo(i*8,0);x.lineTo(i*8+8,h);x.stroke();}},30,1);
-    const tGpu2 = tex(1024,128,(x,w,h)=>{brushed(x,w,h,'#141418');moon(x,64,64,70,'#f0f0f0');x.fillStyle='#e9e9ee';x.font=F('bold',58);x.fillText('RTX 5070 Ti',112,84);x.fillStyle='#8a8a92';x.font=F('',26);x.textAlign='right';x.fillText('NOCTA ECLIPSE EDITION',w-30,80);});
+    const tGpu2 = tex(1024,128,(x,w,h)=>{brushed(x,w,h,'#141418');moon(x,64,64,70,'#f0f0f0');x.fillStyle='#e9e9ee';x.font=F('bold',58);x.fillText('RTX 5070 Ti',112,84);x.fillStyle='#8a8a92';x.font=F('',26);x.textAlign='right';x.fillText('ECLIPSE EDITION',w-30,80);});
     const tRam2 = tex(512,96,(x,w,h)=>{brushed(x,w,h,'#1f1f24');moon(x,40,48,52,'#f0f0f0');x.fillStyle='#ebebf2';x.font=F('bold',40);x.fillText('DDR5-6000',78,62);x.fillStyle='#9a9aa2';x.font=F('',24);x.textAlign='right';x.fillText('16GB · CL30',w-20,60);});
     const tSsd2 = tex(512,128,(x,w,h)=>{x.fillStyle='#0f0f13';x.fillRect(0,0,w,h);moon(x,56,64,70,'#f0f0f0');x.fillStyle='#e6e6ee';x.font=F('bold',38);x.fillText('NVMe Gen4',104,78);x.font=F('bold',54);x.textAlign='right';x.fillText('2TB',w-22,84);});
     const tPsu2 = tex(512,256,(x,w,h)=>{brushed(x,w,h,'#111115');moon(x,w-70,64,70,'#f0f0f0');x.fillStyle='#ececf3';x.font=F('bold',104);x.fillText('850W',28,136);x.fillStyle='#d6ae4a';x.font=F('bold',32);x.fillText('80 PLUS GOLD',32,190);x.fillStyle='#8f8f99';x.font=F('',24);x.fillText('ATX 3.1 · 12V-2x6 · FULLY MODULAR',32,230);});

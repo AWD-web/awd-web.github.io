@@ -197,7 +197,6 @@
     browser: q('.hero .browser') || q('[data-wire="frame"]'), phone: q('.hero .phone')
   };
   // The Ukrainian home has the constructor in place of the laptop + phone and no facts row
-  if (!hero.h1) Object.assign(hero, { h1: q('.hero2 h1'), lead: q('.hero2 .lead'), actions: q('.hero2 .hero__actions') });
   const ground = hero.facts || hero.browser;
   const thirdSeat = hero.phone || (hero.actions && hero.actions.querySelector('.btn'));
   const wires = Array.from(document.querySelectorAll('[data-wire]'));

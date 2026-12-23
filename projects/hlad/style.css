@@ -51,13 +51,13 @@ h2 { font-size: clamp(38px, 5.4vw, 72px); }
 
 /* перший екран: слово стоїть між тлом і маківкою */
 /* --fs розмір слова, --h висота фото; маківка (21 % фото) заходить на нижню третину літер */
-.hero { --fs: min(30vw, 46vh); --h: 104vh; --top: calc(var(--bar) + 1vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--gold); }
+.hero { --fs: min(20vw, 31vh); --h: 104vh; --top: calc(var(--bar) + 1vh); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--gold); }
 .hero__pic { position: absolute; left: 50%; top: calc(var(--top) + var(--fs) * .67 - var(--h) * .212); width: calc(var(--h) / 1.5); height: var(--h); margin-left: calc(var(--h) / 1.5 * -.464); -webkit-mask: linear-gradient(90deg, transparent, #000 9% 92%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 92%, transparent); }
 .hero__pic img { width: 100%; max-width: none; }
 .hero__pic--top { z-index: 2; pointer-events: none; }
 .hero__pic--top img { margin-top: 28.5%; }
 .hero h1 { position: absolute; z-index: 1; inset: var(--top) 0 auto; text-align: center; }
-.hero__word { position: relative; left: -.035em; display: block; font-size: var(--fs); font-weight: 700; line-height: 1; letter-spacing: -.055em; color: #fff; }
+.hero__word { position: relative; left: -.035em; display: block; padding-top: calc(var(--fs) * .67 - .67em); white-space: nowrap; font-size: min(14.6vw, var(--fs)); font-weight: 700; line-height: 1; letter-spacing: -.055em; color: #fff; }
 .hero__foot { position: absolute; z-index: 3; inset: auto 0 clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; width: min(1240px, 100% - 44px); margin-inline: auto; }
 .hero__foot p { max-width: 14.5em; font-size: clamp(19px, 1.65vw, 24px); font-weight: 600; line-height: 1.28; letter-spacing: -.02em; text-wrap: balance; }
 .hero__do { display: flex; align-items: center; gap: 8px 26px; flex-direction: row-reverse; }
@@ -256,3 +256,8 @@ fieldset { min-width: 0; margin-top: 20px; padding: 0; border: 0; }
 @media (prefers-reduced-transparency: reduce) { :root { --glass: #fff; } }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) { .hero::after { height: 32%; } }
 @media (max-width: 350px) { .hero__do { gap: 14px; } .hero__do .btn { padding: 0 20px; } }
+
+/* довша назва в шапці на телефоні */
+.logo { white-space: nowrap; }
+@media (max-width: 480px) { .bar .logo { font-size: 16px; } .bar nav { gap: 12px; } }
+@media (max-width: 350px) { .bar nav { display: none; } }

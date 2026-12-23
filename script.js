@@ -61,7 +61,7 @@ const CONFIG = {
   });
   window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* Phone bar: hidden while the hero or the form is on screen */
+  /* Phone bar: hidden while the hero, the constructor or the form is on screen */
   const bars = $$('[data-phonebar]');
   const seen = new Map();
   if (bars.length && 'IntersectionObserver' in window) {
@@ -70,7 +70,7 @@ const CONFIG = {
       const hide = Array.from(seen.values()).some(Boolean);
       bars.forEach((b) => b.classList.toggle('is-visible', !hide && window.scrollY > 200));
     });
-    [$('#top'), $('#contact'), $('.footer')].forEach((el) => el && io.observe(el));
+    [$('#top'), $('#konstruktor'), $('#contact'), $('.footer')].forEach((el) => el && io.observe(el));
   }
 
   /* Works catalogue: filter chips */

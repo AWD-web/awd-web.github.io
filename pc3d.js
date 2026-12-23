@@ -96,13 +96,13 @@
       x.strokeStyle = '#3a3854'; x.lineWidth = 3; x.strokeRect(198, 134, 102, 102);
       [372, 386, 400, 414].forEach((sx) => x.strokeRect(sx, 66, 14, 238));
       for (let i = 0; i < 50; i++) { x.fillStyle = i % 3 ? '#24233a' : '#2f2d46'; x.fillRect(rnd() * w, rnd() * h, 9, 5); }
-      x.fillStyle = '#4a4766'; x.font = F('bold', 24); x.fillText('NOCTA B650', 36, 478);
+      x.fillStyle = '#4a4766'; x.font = F('bold', 24); x.fillText('B650', 36, 478);
     });
     const dots = (x, bg, fg) => { x.fillStyle = bg; x.fillRect(0, 0, 64, 64); x.fillStyle = fg; [[16, 16], [48, 48], [48, 16], [16, 48]].forEach((p) => { x.beginPath(); x.arc(p[0], p[1], 10, 0, 7); x.fill(); }); };
     const tPerf = tex(64, 64, (x) => dots(x, '#fff', '#000'), 18, 36);
     const tTop = tex(64, 64, (x) => dots(x, '#1c1c25', '#06060a'), 30, 16);
     const tFins = tex(64, 16, (x) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#a9a7b8' : '#3e3c4c'; x.fillRect(i * 4, 0, 4, 16); } }, 14, 1);
-    const tBack = tex(1024, 410, (x, w, h) => { x.fillStyle = '#262530'; x.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(255,255,255,${rnd() * 0.05})`; x.fillRect(0, rnd() * h, w, 1); } x.fillStyle = 'rgba(255,255,255,.13)'; x.font = F('bold', 120); x.textAlign = 'center'; x.fillText('NOCTA', w / 2, h / 2 + 42); });
+    const tBack = tex(1024, 410, (x, w, h) => { x.fillStyle = '#262530'; x.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(255,255,255,${rnd() * 0.05})`; x.fillRect(0, rnd() * h, w, 1); } x.fillStyle = 'rgba(255,255,255,.13)'; x.font = F('bold', 120); x.textAlign = 'center'; x.fillText('ВАША НАЗВА', w / 2, h / 2 + 42); });
     const tCpu = tex(256, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#dcdce4'); g.addColorStop(1, '#a9a9b5'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#5f5f6c'; x.textAlign = 'center'; x.font = F('bold', 40); x.fillText('9800X3D', w / 2, 122); x.font = F('', 22); x.fillText('8C/16T · 5.2 GHz', w / 2, 160); });
 
     const moonImg = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.beginPath(); x.arc(128, 128, 110, 0, 7); x.fill(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(176, 94, 96, 0, 7); x.fill(); return c; })();
@@ -110,14 +110,14 @@
     const brushed = (x, w, h, base) => { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < h * 1.5; i++) { x.fillStyle = `rgba(255,255,255,${rnd() * 0.045})`; x.fillRect(0, rnd() * h, w, 1); x.fillStyle = `rgba(0,0,0,${rnd() * 0.06})`; x.fillRect(0, rnd() * h, w, 1); } };
     const tBrush = tex(512, 128, (x, w, h) => brushed(x, w, h, '#3a3a40'), 2, 1);
     const tHub = tex(128, 128, (x, w, h) => { x.fillStyle = '#141418'; x.fillRect(0, 0, w, h); moon(x, 64, 64, 74, '#e9e9ee'); });
-    const tLogo2 = tex(512, 256, (x, w, h) => { brushed(x, w, h, '#101013'); moon(x, 150, 128, 90, '#f0f0f0'); x.fillStyle = '#f0f0f0'; x.font = F('bold', 62); x.fillText('NOCTA', 214, 150); });
-    const tWord = tex(512, 96, (x, w) => { x.fillStyle = 'rgba(255,255,255,.85)'; x.font = F('bold', 60); x.textAlign = 'center'; x.fillText('N O C T A', w / 2, 68); });
-    const tEtch = tex(512, 96, (x, w) => { x.fillStyle = 'rgba(255,255,255,.35)'; x.font = F('bold', 44); x.textAlign = 'right'; x.fillText('NOCTA  ECLIPSE', w - 10, 62); });
-    const tCap = tex(256, 512, (x, w, h) => { brushed(x, w, h, '#2b2b31'); moon(x, w / 2, h / 2 - 30, 120, '#0c0c0f'); x.fillStyle = '#d9d9df'; x.font = F('bold', 30); x.textAlign = 'center'; x.fillText('NOCTA', w / 2, h / 2 + 80); });
+    const tLogo2 = tex(512, 256, (x, w, h) => { brushed(x, w, h, '#101013'); moon(x, 150, 128, 90, '#f0f0f0'); x.fillStyle = '#f0f0f0'; x.font = F('bold', 38); x.fillText('ВАША НАЗВА', 214, 150); });
+    const tWord = tex(512, 96, (x, w) => { x.fillStyle = 'rgba(255,255,255,.85)'; x.font = F('bold', 60); x.textAlign = 'center'; x.fillText('ВАША НАЗВА', w / 2, 68); });
+    const tEtch = tex(512, 96, (x, w) => { x.fillStyle = 'rgba(255,255,255,.35)'; x.font = F('bold', 44); x.textAlign = 'right'; x.fillText('ECLIPSE', w - 10, 62); });
+    const tCap = tex(256, 512, (x, w, h) => { brushed(x, w, h, '#2b2b31'); moon(x, w / 2, h / 2 - 30, 120, '#0c0c0f'); x.fillStyle = '#d9d9df'; x.font = F('bold', 30); x.textAlign = 'center'; x.fillText('ВАША НАЗВА', w / 2, h / 2 + 80); });
     const tChip = tex(256, 192, (x, w, h) => { brushed(x, w, h, '#26262c'); moon(x, w / 2, h / 2, 96, '#d9d9df'); });
     const tHoney = tex(128, 128, (x, w, h) => { x.fillStyle = '#2a2a30'; x.fillRect(0, 0, w, h); x.fillStyle = '#050507'; const r = 7; for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) { const cx = i * 16 + (j % 2 ? 8 : 0), cy = j * 13.5; x.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.fill(); } }, 2, 2);
     const tBraid = tex(64, 16, (x, w, h) => { x.fillStyle = '#16161a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#2e2e35'; x.lineWidth = 3; for (let i = -2; i < 10; i++) { x.beginPath(); x.moveTo(i * 8, 0); x.lineTo(i * 8 + 8, h); x.stroke(); } }, 30, 1);
-    const tGpu2 = tex(1024, 128, (x, w, h) => { brushed(x, w, h, '#141418'); moon(x, 64, 64, 70, '#f0f0f0'); x.fillStyle = '#e9e9ee'; x.font = F('bold', 58); x.fillText('RTX 5070 Ti', 112, 84); x.fillStyle = '#8a8a92'; x.font = F('', 26); x.textAlign = 'right'; x.fillText('NOCTA ECLIPSE EDITION', w - 30, 80); });
+    const tGpu2 = tex(1024, 128, (x, w, h) => { brushed(x, w, h, '#141418'); moon(x, 64, 64, 70, '#f0f0f0'); x.fillStyle = '#e9e9ee'; x.font = F('bold', 58); x.fillText('RTX 5070 Ti', 112, 84); x.fillStyle = '#8a8a92'; x.font = F('', 26); x.textAlign = 'right'; x.fillText('ECLIPSE EDITION', w - 30, 80); });
     const tRam2 = tex(512, 96, (x, w, h) => { brushed(x, w, h, '#1f1f24'); moon(x, 40, 48, 52, '#f0f0f0'); x.fillStyle = '#ebebf2'; x.font = F('bold', 40); x.fillText('DDR5-6000', 78, 62); x.fillStyle = '#9a9aa2'; x.font = F('', 24); x.textAlign = 'right'; x.fillText('16GB · CL30', w - 20, 60); });
     const tSsd2 = tex(512, 128, (x, w, h) => { x.fillStyle = '#0f0f13'; x.fillRect(0, 0, w, h); moon(x, 56, 64, 70, '#f0f0f0'); x.fillStyle = '#e6e6ee'; x.font = F('bold', 38); x.fillText('NVMe Gen4', 104, 78); x.font = F('bold', 54); x.textAlign = 'right'; x.fillText('2TB', w - 22, 84); });
     const tPsu2 = tex(512, 256, (x, w, h) => { brushed(x, w, h, '#111115'); moon(x, w - 70, 64, 70, '#f0f0f0'); x.fillStyle = '#ececf3'; x.font = F('bold', 104); x.fillText('850W', 28, 136); x.fillStyle = '#d6ae4a'; x.font = F('bold', 32); x.fillText('80 PLUS GOLD', 32, 190); x.fillStyle = '#8f8f99'; x.font = F('', 24); x.fillText('ATX 3.1 · 12V-2x6 · FULLY MODULAR', 32, 230); });
