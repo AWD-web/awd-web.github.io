@@ -61,16 +61,19 @@ const CONFIG = {
   });
   window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* Phone bar: hidden while the hero, the constructor or the form is on screen */
+  /* Phone bar: hidden while the hero, the constructor or the form is on screen.
+     The order bar also hides next to an in-page order button, so there are never two at once */
   const bars = $$('[data-phonebar]');
   const seen = new Map();
   if (bars.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-      const hide = Array.from(seen.values()).some(Boolean);
-      bars.forEach((b) => b.classList.toggle('is-visible', !hide && window.scrollY > 200));
+      const shown = Array.from(seen.keys()).filter((el) => seen.get(el));
+      const hide = shown.some((el) => !el.matches('.order'));
+      bars.forEach((b) => b.classList.toggle('is-visible',
+        !hide && !(shown.length && b.matches('.phonebar')) && window.scrollY > 200));
     });
-    [$('#top'), $('#konstruktor'), $('#contact'), $('.footer')].forEach((el) => el && io.observe(el));
+    [$('#top'), $('#konstruktor'), $('#contact'), $('.footer'), ...$$('.order')].forEach((el) => el && io.observe(el));
   }
 
   /* Works catalogue: filter chips */

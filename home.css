@@ -7,6 +7,10 @@
 }
 .works, .build, .prices, .spin, .included, .process { padding-block: clamp(72px, 8vw, 112px); }
 
+/* ===== Кнопка «Замовити сайт» після кожного блоку ===== */
+.order { margin-top: clamp(36px, 4vw, 56px); }
+@media (max-width: 720px) { .order .btn { width: 100%; } }
+
 /* ===== Конструктор ===== */
 .konstr__off { padding: 32px; }
 

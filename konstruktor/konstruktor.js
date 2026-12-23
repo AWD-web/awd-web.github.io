@@ -556,6 +556,14 @@ ${HOME ? '' : HEAD}    <nav class="k-steps" aria-label="Кроки">
 
   /* Кнопки на головній: data-preset="s=4&d=7&c=1" одразу ставить варіант у конструкторі */
   const bindPresets = () => {
+    /* «Замовити сайт» під конструктором: відкриває замовлення з уже вибраним варіантом */
+    const order = document.querySelector('[data-konstr-order]');
+    if (order) order.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      goStep(LAST, true);
+      root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     const live = () => root.classList.add('is-live');
     root.addEventListener('pointerdown', live);
     root.addEventListener('focusin', live);

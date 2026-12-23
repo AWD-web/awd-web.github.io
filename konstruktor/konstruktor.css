@@ -103,6 +103,7 @@
 .summary dt { color: var(--muted); font-size: 14px; }
 .summary dd { margin: 0; }
 .share { display: grid; gap: 8px; margin-top: 16px; }
+.share .btn { white-space: normal; line-height: 1.25; }
 .note { margin: 14px 0 8px; font-size: 13.5px; }
 
 /* sticky total */
