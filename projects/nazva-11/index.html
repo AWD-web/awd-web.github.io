@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ваша назва 11. Планетарій, у якому планети обертаються</title>
+<meta name="description" content="Концепт сайту планетарію: 3D Сонячна система обертається, а гортання переносить від Сонця до Нептуна.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:title" content="Ваша назва 11. Політ Сонячною системою">
+<meta property="og:description" content="Гортайте й летіть від Сонця до Нептуна. Кожну планету можна покрутити.">
+<meta property="og:image" content="https://awd-web.github.io/assets/img/demos/nazva-11-desktop.webp">
+<meta property="og:url" content="https://awd-web.github.io/projects/nazva-11/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b16'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3b45f'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='4.5' fill='none' stroke='%23dfe6f5' stroke-width='1.6' transform='rotate(-22 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#seansy">До сеансів і квитків</a>
+<canvas class="stage" data-stage aria-hidden="true"></canvas>
+
+<header class="top" data-top>
+  <a class="brand" href="#start" data-name>Ваша назва 11</a>
+  <nav class="nav" aria-label="Основне меню">
+    <a href="#sun">Політ</a>
+    <a href="#vaga">Ваша вага</a>
+    <a href="#seansy">Сеанси</a>
+  </nav>
+  <a class="btn btn--sm" href="#seansy">Квитки</a>
+</header>
+
+<nav class="rail" aria-label="Планети" data-rail></nav>
+
+<main>
+  <section class="hero" id="start" data-stop>
+    <div class="hero__in">
+      <h1>Політ Сонячною системою</h1>
+      <p>Планетарій, де зорі видно й&nbsp;у&nbsp;хмарну погоду. Гортайте, щоб долетіти від&nbsp;Сонця до&nbsp;Нептуна.</p>
+      <div class="hero__acts">
+        <a class="btn" href="#seansy">Обрати сеанс</a>
+        <a class="more" href="#sun">Почати політ</a>
+      </div>
+      <div class="time">
+        <label for="speed">Швидкість часу</label>
+        <input id="speed" type="range" min="0" max="10" step="1" value="3" data-speed>
+        <output for="speed" data-speed-out></output>
+      </div>
+    </div>
+  </section>
+
+  <div data-stops></div>
+  <noscript><p class="off">Планети показує JavaScript. Увімкніть його, щоб полетіти.</p></noscript>
+
+  <section class="block" id="vaga" aria-labelledby="vaga-h">
+    <div class="in vaga">
+      <div>
+        <h2 id="vaga-h">Скільки ви важили&nbsp;б на&nbsp;Марсі?</h2>
+        <p class="lead">Маса та&nbsp;сама, а&nbsp;ваги показали&nbsp;б інше число. Рахуємо за&nbsp;силою тяжіння кожної планети.</p>
+        <label class="lab" for="kg">Ваша вага на&nbsp;Землі: <output for="kg" data-kg-out>70 кг</output></label>
+        <input id="kg" type="range" min="10" max="150" value="70" data-kg>
+      </div>
+      <ul class="kgs" data-kgs></ul>
+    </div>
+  </section>
+
+  <section class="block" id="seansy" aria-labelledby="seansy-h">
+    <div class="in">
+      <h2 id="seansy-h">Сеанси на&nbsp;суботу</h2>
+      <form class="book" data-book>
+        <fieldset class="shows" data-shows><legend class="vh">Оберіть сеанс</legend></fieldset>
+        <div class="sum">
+          <p class="sum__name" data-sum-name></p>
+          <div class="qty">
+            <span id="q-l">Квитків</span>
+            <button type="button" data-q="-1" aria-label="Менше квитків">−</button>
+            <output data-qty aria-labelledby="q-l">2</output>
+            <button type="button" data-q="1" aria-label="Більше квитків">+</button>
+          </div>
+          <p class="sum__total" data-total></p>
+          <button class="btn btn--full" type="submit">Забронювати</button>
+          <p class="sum__ok" role="status" data-ok></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block sell" id="site" aria-labelledby="sell-h">
+    <div class="in sell__in">
+      <h2 id="sell-h">Такий політ може бути й&nbsp;на&nbsp;вашому сайті</h2>
+      <div>
+        <p class="lead">Замість планет можуть обертатися ваші товари, страви чи&nbsp;деталі.</p>
+        <label class="lab" for="try">Впишіть свою назву, і&nbsp;вона з'явиться вгорі</label>
+        <input id="try" type="text" maxlength="24" autocomplete="off" placeholder="Ваша назва 11" data-try>
+        <a class="btn" href="../../?like=%D0%92%D0%B0%D1%88%D0%B0%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%2011#contact">Хочу такий сайт</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-name>Ваша назва 11</span>. Концепт сайту планетарію: сеанси й&nbsp;ціни вигадані, дані про планети справжні. Розміри й&nbsp;відстані в&nbsp;3D стиснуто.</p>
+  <p>Зробив <a href="../../">AWD</a></p>
+  <details>
+    <summary>Звідки карти планет</summary>
+    <ul>
+      <li>Юпітер і&nbsp;Сатурн: Askaniy Anpilogov, NASA/JPL-Caltech, SSI, SwRI, MSSS, ASI, INAF, JIRAM, Björn Jónsson, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+      <li>Нептун: ItzImcool, NASA/JPL. Дрібні хмари Венери: cubicApocalypse. Хмари, рельєф і&nbsp;нічні вогні Землі, а&nbsp;також спрощені карти Меркурія, Сатурна й&nbsp;Нептуна для вигляду здалеку: Solar System Scope. Усе за ліцензією <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      <li>Меркурій, Венера, Марс, рельєф Місяця й&nbsp;кільця Сатурна: <a href="https://github.com/CelestiaProject/CelestiaContent">Celestia</a> за даними NASA, USGS і&nbsp;Björn Jónsson, GPL</li>
+      <li>Поверхня Землі, Місяць і&nbsp;Чумацький Шлях: NASA. Зорі: каталог d3-celestial</li>
+    </ul>
+    <p>Кольори й&nbsp;контраст карт змінено. Уран, його кільця й&nbsp;поверхню Сонця намальовано формулою.</p>
+  </details>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="shaders.js"></script>
+<script src="space.js"></script>
+</body>
+</html>

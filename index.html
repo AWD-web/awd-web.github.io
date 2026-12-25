@@ -25,12 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="konstruktor/konstruktor.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="crew.css">
   <script src="intro-flag.js"></script>
   <script src="script.js" defer></script>
-  <script src="konstruktor/konstruktor.js" defer></script>
   <script src="crew.js" defer></script>
   <script src="projects/nocta/rig-plus.js" defer></script>
   <script src="pc3d.js" defer></script>
@@ -39,8 +37,8 @@
 <!--
   kind: service (people hire a web developer) · site-kind: other
   palette: warm paper #F3EFE7, ink #15171C, burnt orange #C2410C · type: Unbounded + Onest
-  order: hero → catalogue of works → constructor → 3D model → prices → included → steps → about → FAQ → request
-  Constructor: one block for this page and konstruktor/, built by konstruktor/konstruktor.js into [data-konstr]
+  order: hero → numbers → included → prices → constructor link → steps → statement → 3D model → about → FAQ → works → request
+  Constructor: own page konstruktor/, linked from the header and section 5
   Styles: base in styles.css, blocks of this page in home.css; both shared with en/. Change en/index.html too
 -->
 <a class="skip" href="#main">Перейти до змісту</a>
@@ -51,12 +49,12 @@
       <span class="logo__mark" aria-hidden="true">AWD</span>
     </a>
     <nav class="nav__links" id="menu" aria-label="Основне меню">
-      <a href="#work">Роботи</a>
-      <a href="#konstruktor">Конструктор</a>
       <a href="#services">Ціни</a>
+      <a href="konstruktor/">Конструктор</a>
       <a href="#process">Як я працюю</a>
       <a href="#about">Про мене</a>
       <a href="#faq">Питання</a>
+      <a href="#work">Роботи</a>
       <a class="btn btn--solid nav__menu-cta" href="#contact">Замовити сайт</a>
     </nav>
     <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version of the site">EN</a>
@@ -80,10 +78,8 @@
           <a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a>
           <a class="link-arrow" href="#work">Переглянути роботи</a>
         </div>
-        <ul class="hero__facts m-in" aria-label="Коротко" data-wire="facts">
-          <li><b>від 50 $</b><span>лендінг під ключ</span></li>
-          <li><b>2 роки</b><span>роблю сайти</span></li>
-          <li><b>320 px+</b><span>адаптив під будь-який телефон</span></li>
+        <ul class="hero__checks m-in" aria-label="Що ви отримуєте" data-wire="facts">
+          <li>Фіксована ціна</li><li>Сайт належить вам</li><li>SEO в ціні</li><li>Місяць дрібних правок безкоштовно</li>
         </ul>
       </div>
 
@@ -101,224 +97,17 @@
     </div>
   </section>
 
-  <!-- 2. Works catalogue -->
-  <section class="works surface" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="work-h">Мої роботи</h2>
-        <p class="head__lead">Відкрийте будь-яку й погортайте. Сподобалась — натисніть «Хочу схожий». Усі сайти — концепти: замість «Ваша назва» стане назва вашого бізнесу.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Фільтр робіт" data-filters>
-        <button type="button" class="chip" data-f="" aria-pressed="true">Усі</button>
-        <button type="button" class="chip" data-f="place" aria-pressed="false">Заклади</button>
-        <button type="button" class="chip" data-f="shop" aria-pressed="false">Товари й каталоги</button>
-        <button type="button" class="chip" data-f="book" aria-pressed="false">Запис і бронювання</button>
-        <button type="button" class="chip" data-f="3d" aria-pressed="false">3D</button>
-      </div>
-      <ul class="cards" data-cards aria-live="polite">
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="projects/nazva-1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-1-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
-            <h3>Ваша назва 1</h3>
-            <p class="card__desc">Темний преміум. Наводите на напій у меню, і поруч змінюється фото. Впишіть свою назву в логотип.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/nazva-1/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 1">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=1&amp;c=4" data-preset="s=4&amp;d=1&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 1">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="projects/nazva-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-2-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
-            <h3>Ваша назва 2</h3>
-            <p class="card__desc">Чорно-білий журнал. Назва кав'ярні стоїть на всю обкладинку, далі великі фото й багато повітря.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/nazva-2/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 2">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=4&amp;c=8" data-preset="s=4&amp;d=4&amp;c=8" aria-label="Зібрати сайт, схожий на Ваша назва 2">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="projects/nazva-3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-3-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
-            <h3>Ваша назва 3</h3>
-            <p class="card__desc">М'який, із темною та світлою темою. Повзунок доливає молоко в чашку, і напій змінюється від еспресо до лате.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/nazva-3/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 3">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=0" data-preset="s=4&amp;d=3&amp;c=0" aria-label="Зібрати сайт, схожий на Ваша назва 3">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place book 3d">
-          <a class="work-shot" href="projects/nocta/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nocta-desktop.jpg" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Комп'ютерний клуб</span><span class="card__price">ціна після брифу</span></p>
-            <h3>Ваша назва 4</h3>
-            <p class="card__desc">Гортаєте сайт, і 3D-модель ПК розбирається на деталі. Місце в залі клієнт обирає на схемі.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/nocta/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 4">Відкрити</a>
-              <a class="btn btn--solid" href="#contact" data-like="Ваша назва 4" aria-label="Замовити сайт, схожий на Ваша назва 4">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="projects/ran/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/ran-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
-            <h3>Ваша назва 5</h3>
-            <p class="card__desc">Камера занурюється в чашку. Клієнт складає каву, бачить ціну й показує замовлення бариста.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/ran/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 5">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=1" data-preset="s=4&amp;d=3&amp;c=1" aria-label="Зібрати сайт, схожий на Ваша назва 5">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="book">
-          <a class="work-shot" href="projects/hlad/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/hlad-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Косметологія</span><span class="card__price">від 90 $</span></p>
-            <h3>Ваша назва 6</h3>
-            <p class="card__desc">Клієнт обирає зону й бачить процедуру, час і ціну. Далі вибір дня й години запису.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/hlad/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 6">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=5&amp;d=7&amp;c=4" data-preset="s=5&amp;d=7&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 6">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop">
-          <a class="work-shot" href="projects/vechir/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/vechir-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Майстерня ламп</span><span class="card__price">від 120 $</span></p>
-            <h3>Ваша назва 7</h3>
-            <p class="card__desc">Повзунок переводить сторінку з дня у вечір. Кожну лампу можна ввімкнути й замовити.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/vechir/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 7">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=7&amp;c=4" data-preset="s=3&amp;d=7&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 7">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop book">
-          <a class="work-shot" href="projects/vellare/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/vellare-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Автосалон</span><span class="card__price">від 130 $</span></p>
-            <h3>Ваша назва 8</h3>
-            <p class="card__desc">Каталог авто з фільтром, лізинговий калькулятор і запис на тест-драйв.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/vellare/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 8">Відкрити</a>
-              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=1&amp;c=4" data-preset="s=3&amp;d=1&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 8">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop 3d">
-          <a class="work-shot" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Ваша назва 9</span><span class="card__price">ціна після брифу</span></p>
-            <h3>Які анімації може робити ваш сайт</h3>
-            <p class="card__desc">3D-банка енергетика крутиться під час гортання й перетворюється на іншу. Смак змінює її колір.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener" aria-label="Відкрити приклад анімацій, Ваша назва 9">Відкрити</a>
-              <a class="btn btn--solid" href="#contact" data-like="Ваша назва 9" aria-label="Замовити сайт, схожий на Ваша назва 9">Хочу схожий</a>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
-    </div>
+  <!-- 2. Numbers -->
+  <section class="nums" aria-label="Коротко">
+    <ul class="wrap nums__in">
+      <li><b>від 50 $</b><span>лендінг під ключ</span></li>
+      <li><b>1–2 тижні</b><span>зазвичай займає лендінг</span></li>
+      <li><b>2 роки</b><span>роблю сайти</span></li>
+      <li><b>320 px+</b><span>адаптив під будь-який телефон</span></li>
+    </ul>
   </section>
 
-  <!-- 3. Constructor -->
-  <section class="build" id="konstruktor" aria-labelledby="konstr-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="konstr-h">Зберіть свій сайт самі</h2>
-        <p class="head__lead">Структура, дизайн, кольори. Превʼю й ціна змінюються одразу. Далі я роблю його під ваш бізнес.</p>
-      </div>
-      <div class="konstr konstr--home" data-konstr="home" data-start="s=0&amp;d=7&amp;c=0">
-        <noscript><p class="konstr__off">Конструктор працює з увімкненим JavaScript. Або <a href="https://t.me/AWDBerd">напишіть мені в Telegram</a>.</p></noscript>
-      </div>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact" data-konstr-order>Замовити сайт</a></p>
-    </div>
-  </section>
-
-  <!-- 4. 3D model -->
-  <section class="spin" aria-labelledby="spin-h">
-    <div class="wrap spin__grid">
-      <div class="spin__text">
-        <h2 id="spin-h">Ваш товар у 3D просто на сайті</h2>
-        <p class="head__lead">Покрутіть ПК мишкою або пальцем і змініть колір підсвітки. Ця модель працює на сайті комп'ютерного клубу «Ваша назва 4».</p>
-        <a class="link-arrow" href="projects/nocta/" target="_blank" rel="noopener">Відкрити сайт клубу</a>
-      </div>
-      <div class="rig3d">
-        <div class="browser rig3d__frame">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">ваша-назва-4 / 3D-модель ПК</span></div>
-          <div class="rig3d__stage" data-rig>
-            <canvas tabindex="0" role="img" aria-label="3D-модель ігрового ПК із сайту клубу «Ваша назва 4». Потягніть або натисніть стрілки, щоб покрутити"></canvas>
-            <p class="rig3d__hint" aria-hidden="true">Потягніть, щоб покрутити</p>
-            <p class="rig3d__fallback" hidden>3D-модель не завантажилась у цьому браузері. <a href="projects/nocta/" target="_blank" rel="noopener">Відкрийте сайт клубу «Ваша назва 4»</a>, щоб подивитися.</p>
-          </div>
-        </div>
-      </div>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
-    </div>
-  </section>
-
-  <!-- 5. Prices -->
-  <section class="prices surface" id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="services-h">Ціни. <span class="muted">Фіксовані до старту.</span></h2>
-        <p class="head__lead">Ціну називаю після короткого брифу, і вона не змінюється, якщо завдання те саме. Половина на старті, половина після запуску.</p>
-      </div>
-      <ul class="plans">
-        <li class="plan">
-          <h3>Лендінг</h3>
-          <p class="plan__price">від 50 $</p>
-          <p class="plan__desc">Одна сторінка під рекламу або Instagram.</p>
-          <ul class="plan__list"><li>Що продаєте і скільки коштує</li><li>Відгуки клієнтів</li><li>Форма заявки</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=0&amp;d=7&amp;c=0" data-preset="s=0&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Лендінг">Зібрати в конструкторі</a>
-        </li>
-        <li class="plan">
-          <h3>Сайт-візитка</h3>
-          <p class="plan__price">від 75 $</p>
-          <p class="plan__desc">Кілька розділів про вашу справу.</p>
-          <ul class="plan__list"><li>Послуги й прайс</li><li>Фото робіт і команда</li><li>Контакти й запис</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=1&amp;d=7&amp;c=0" data-preset="s=1&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Сайт-візитка">Зібрати в конструкторі</a>
-        </li>
-        <li class="plan">
-          <h3>Інтернет-магазин</h3>
-          <p class="plan__price">від 200 $</p>
-          <p class="plan__desc">Каталог, з якого замовляють.</p>
-          <ul class="plan__list"><li>Каталог із фільтрами</li><li>Кошик</li><li>Замовлення на пошту або в Telegram</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=2&amp;d=7&amp;c=0" data-preset="s=2&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Інтернет-магазин">Зібрати в конструкторі</a>
-        </li>
-      </ul>
-      <ul class="rows">
-        <li class="row row--2">
-          <div class="row__body"><h3>Telegram-бот для замовлень</h3><p>Меню з кнопками, кошик, контакт клієнта. Заявка приходить вам у Telegram цілодобово.</p></div>
-          <span class="row__price">8 $</span>
-        </li>
-        <li class="row row--2">
-          <div class="row__body"><h3>Доробка готового сайту</h3><p>Нові блоки, правки текстів, прискорення завантаження, адаптив під телефон.</p></div>
-          <span class="row__price">від 10 $</span>
-        </li>
-      </ul>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
-    </div>
-  </section>
-
-  <!-- 6. Moment: word-highlight -->
-  <section class="statement" aria-labelledby="statement-h">
-    <div class="wrap">
-      <h2 class="eyebrow eyebrow--light" id="statement-h">Що має робити сайт малого бізнесу</h2>
-      <p class="statement__text">Людина відкриває сайт із <em>телефона,</em> за п'ять секунд розуміє, що ви <em>продаєте</em> і скільки це <em>коштує,</em> і за хвилину залишає <em>заявку.</em> Усе інше — прикраси.</p>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
-    </div>
-  </section>
-
-  <!-- 7. Included + tools -->
+  <!-- 3. Included + tools -->
   <section class="included" id="included" aria-labelledby="included-h">
     <div class="wrap">
       <div class="head">
@@ -347,7 +136,67 @@
     </div>
   </section>
 
-  <!-- 8. Process -->
+  <!-- 4. Prices -->
+  <section class="prices surface" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-h">Ціни. <span class="muted">Фіксовані до старту.</span></h2>
+        <p class="head__lead">Ціну називаю після короткого брифу, і вона не змінюється, якщо завдання те саме. Половина на старті, половина після запуску.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan">
+          <h3>Лендінг</h3>
+          <p class="plan__price">від 50 $</p>
+          <p class="plan__desc">Одна сторінка під рекламу або Instagram.</p>
+          <ul class="plan__list"><li>Що продаєте і скільки коштує</li><li>Відгуки клієнтів</li><li>Форма заявки</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=0&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Лендінг">Зібрати в конструкторі</a>
+        </li>
+        <li class="plan">
+          <h3>Сайт-візитка</h3>
+          <p class="plan__price">від 75 $</p>
+          <p class="plan__desc">Кілька розділів про вашу справу.</p>
+          <ul class="plan__list"><li>Послуги й прайс</li><li>Фото робіт і команда</li><li>Контакти й запис</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=1&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Сайт-візитка">Зібрати в конструкторі</a>
+        </li>
+        <li class="plan">
+          <h3>Інтернет-магазин</h3>
+          <p class="plan__price">від 200 $</p>
+          <p class="plan__desc">Каталог, з якого замовляють.</p>
+          <ul class="plan__list"><li>Каталог із фільтрами</li><li>Кошик</li><li>Замовлення на пошту або в Telegram</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=2&amp;d=7&amp;c=0" aria-label="Зібрати в конструкторі: Інтернет-магазин">Зібрати в конструкторі</a>
+        </li>
+      </ul>
+      <ul class="rows">
+        <li class="row row--2">
+          <div class="row__body"><h3>Telegram-бот для замовлень</h3><p>Меню з кнопками, кошик, контакт клієнта. Заявка приходить вам у Telegram цілодобово.</p></div>
+          <span class="row__price">8 $</span>
+        </li>
+        <li class="row row--2">
+          <div class="row__body"><h3>Доробка готового сайту</h3><p>Нові блоки, правки текстів, прискорення завантаження, адаптив під телефон.</p></div>
+          <span class="row__price">від 10 $</span>
+        </li>
+      </ul>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
+    </div>
+  </section>
+
+  <!-- 5. Constructor: the constructor itself lives on its own page, konstruktor/ -->
+  <section class="build" id="konstruktor" aria-labelledby="konstr-h">
+    <div class="wrap build__in">
+      <div class="build__text">
+        <h2 id="konstr-h">Зберіть свій сайт самі</h2>
+        <p class="head__lead">Оберіть структуру, дизайн і кольори. Сайт одразу видно на екрані, а ціна рахується сама.</p>
+        <ul class="plan__list"><li>10 структур: від лендінгу до магазину</li><li>10 стилів і 10 палітр або свій колір</li><li>Готовий варіант надсилаєте мені прямо звідти</li></ul>
+        <a class="btn btn--solid btn--lg" href="konstruktor/">Відкрити конструктор</a>
+      </div>
+      <a class="browser build__shot" href="konstruktor/" tabindex="-1" aria-hidden="true">
+        <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url">конструктор сайту</span></span>
+        <img src="assets/img/demos/konstruktor-ua.webp" width="1200" height="750" loading="lazy" alt="">
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Process -->
   <section class="process surface" id="process" aria-labelledby="process-h">
     <div class="wrap">
       <div class="head">
@@ -364,8 +213,39 @@
     </div>
   </section>
 
+  <!-- 7. Moment: word-highlight -->
+  <section class="statement" aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 class="eyebrow eyebrow--light" id="statement-h">Що має робити сайт малого бізнесу</h2>
+      <p class="statement__text">Людина відкриває сайт із <em>телефона,</em> за п'ять секунд розуміє, що ви <em>продаєте</em> і скільки це <em>коштує,</em> і за хвилину залишає <em>заявку.</em> Усе інше — прикраси.</p>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
+    </div>
+  </section>
+
+  <!-- 8. 3D model -->
+  <section class="spin" aria-labelledby="spin-h">
+    <div class="wrap spin__grid">
+      <div class="spin__text">
+        <h2 id="spin-h">Ваш товар у 3D просто на сайті</h2>
+        <p class="head__lead">Покрутіть ПК мишкою або пальцем і змініть колір підсвітки. Ця модель працює на сайті комп'ютерного клубу «Ваша назва 4».</p>
+        <a class="link-arrow" href="projects/nocta/" target="_blank" rel="noopener">Відкрити сайт клубу</a>
+      </div>
+      <div class="rig3d">
+        <div class="browser rig3d__frame">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">ваша-назва-4 / 3D-модель ПК</span></div>
+          <div class="rig3d__stage" data-rig>
+            <canvas tabindex="0" role="img" aria-label="3D-модель ігрового ПК із сайту клубу «Ваша назва 4». Потягніть або натисніть стрілки, щоб покрутити"></canvas>
+            <p class="rig3d__hint" aria-hidden="true">Потягніть, щоб покрутити</p>
+            <p class="rig3d__fallback" hidden>3D-модель не завантажилась у цьому браузері. <a href="projects/nocta/" target="_blank" rel="noopener">Відкрийте сайт клубу «Ваша назва 4»</a>, щоб подивитися.</p>
+          </div>
+        </div>
+      </div>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
+    </div>
+  </section>
+
   <!-- 9. About -->
-  <section class="about screen" id="about" aria-labelledby="about-h">
+  <section class="about screen surface" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <div class="about__text">
         <h2 id="about-h">Про мене</h2>
@@ -398,7 +278,7 @@
   </section>
 
   <!-- 10. FAQ -->
-  <section class="faq screen surface" id="faq" aria-labelledby="faq-h">
+  <section class="faq screen" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq__grid">
       <div class="head head--side">
         <h2 id="faq-h">Питання перед замовленням</h2>
@@ -430,7 +310,147 @@
     </div>
   </section>
 
-  <!-- 11. Contact -->
+  <!-- 11. Works catalogue -->
+  <section class="works surface" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="work-h">Мої роботи</h2>
+        <p class="head__lead">Відкрийте будь-яку й погортайте. Сподобалась — натисніть «Хочу схожий». Усі сайти — концепти: замість «Ваша назва» стане назва вашого бізнесу.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фільтр робіт" data-filters>
+        <button type="button" class="chip" data-f="" aria-pressed="true">Усі</button>
+        <button type="button" class="chip" data-f="place" aria-pressed="false">Заклади</button>
+        <button type="button" class="chip" data-f="shop" aria-pressed="false">Товари й каталоги</button>
+        <button type="button" class="chip" data-f="book" aria-pressed="false">Запис і бронювання</button>
+        <button type="button" class="chip" data-f="3d" aria-pressed="false">3D</button>
+      </div>
+      <ul class="cards" data-cards aria-live="polite">
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="projects/nazva-1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-1-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
+            <h3>Ваша назва 1</h3>
+            <p class="card__desc">Темний преміум. Наводите на напій у меню, і поруч змінюється фото. Впишіть свою назву в логотип.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/nazva-1/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 1">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=1&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 1">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="projects/nazva-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-2-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
+            <h3>Ваша назва 2</h3>
+            <p class="card__desc">Чорно-білий журнал. Назва кав'ярні стоїть на всю обкладинку, далі великі фото й багато повітря.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/nazva-2/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 2">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=4&amp;c=8" aria-label="Зібрати сайт, схожий на Ваша назва 2">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="projects/nazva-3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-3-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
+            <h3>Ваша назва 3</h3>
+            <p class="card__desc">М'який, із темною та світлою темою. Повзунок доливає молоко в чашку, і напій змінюється від еспресо до лате.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/nazva-3/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 3">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=0" aria-label="Зібрати сайт, схожий на Ваша назва 3">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place book 3d">
+          <a class="work-shot" href="projects/nocta/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nocta-desktop.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Комп'ютерний клуб</span><span class="card__price">ціна після брифу</span></p>
+            <h3>Ваша назва 4</h3>
+            <p class="card__desc">Гортаєте сайт, і 3D-модель ПК розбирається на деталі. Місце в залі клієнт обирає на схемі.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/nocta/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 4">Відкрити</a>
+              <a class="btn btn--solid" href="#contact" data-like="Ваша назва 4" aria-label="Замовити сайт, схожий на Ваша назва 4">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="projects/ran/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/ran-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Кав'ярня</span><span class="card__price">від 90 $</span></p>
+            <h3>Ваша назва 5</h3>
+            <p class="card__desc">Камера занурюється в чашку. Клієнт складає каву, бачить ціну й показує замовлення бариста.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/ran/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 5">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=1" aria-label="Зібрати сайт, схожий на Ваша назва 5">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="book">
+          <a class="work-shot" href="projects/hlad/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/hlad-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Косметологія</span><span class="card__price">від 90 $</span></p>
+            <h3>Ваша назва 6</h3>
+            <p class="card__desc">Клієнт обирає зону й бачить процедуру, час і ціну. Далі вибір дня й години запису.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/hlad/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 6">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=5&amp;d=7&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 6">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop">
+          <a class="work-shot" href="projects/vechir/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/vechir-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Майстерня ламп</span><span class="card__price">від 120 $</span></p>
+            <h3>Ваша назва 7</h3>
+            <p class="card__desc">Повзунок переводить сторінку з дня у вечір. Кожну лампу можна ввімкнути й замовити.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/vechir/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 7">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=7&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 7">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop book">
+          <a class="work-shot" href="projects/vellare/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/vellare-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Автосалон</span><span class="card__price">від 130 $</span></p>
+            <h3>Ваша назва 8</h3>
+            <p class="card__desc">Каталог авто з фільтром, лізинговий калькулятор і запис на тест-драйв.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/vellare/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 8">Відкрити</a>
+              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=1&amp;c=4" aria-label="Зібрати сайт, схожий на Ваша назва 8">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop 3d">
+          <a class="work-shot" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Ваша назва 9</span><span class="card__price">ціна після брифу</span></p>
+            <h3>Які анімації може робити ваш сайт</h3>
+            <p class="card__desc">3D-банка енергетика крутиться під час гортання й перетворюється на іншу. Смак змінює її колір.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/ripclaw-voltwing/" target="_blank" rel="noopener" aria-label="Відкрити приклад анімацій, Ваша назва 9">Відкрити</a>
+              <a class="btn btn--solid" href="#contact" data-like="Ваша назва 9" aria-label="Замовити сайт, схожий на Ваша назва 9">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="book 3d">
+          <a class="work-shot" href="projects/nazva-11/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/demos/nazva-11-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Планетарій</span><span class="card__price">ціна після брифу</span></p>
+            <h3>Ваша назва 11</h3>
+            <p class="card__desc">3D Сонячна система обертається. Гортаєте й летите від Сонця до Нептуна, а кожну планету можна покрутити.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="projects/nazva-11/" target="_blank" rel="noopener" aria-label="Відкрити сайт Ваша назва 11">Відкрити</a>
+              <a class="btn btn--solid" href="#contact" data-like="Ваша назва 11" aria-label="Замовити сайт, схожий на Ваша назва 11">Хочу схожий</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Замовити сайт</a></p>
+    </div>
+  </section>
+
+  <!-- 12. Contact -->
   <section class="contact screen" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact__grid">
       <div class="contact__text">
@@ -479,11 +499,11 @@
     <div class="footer__row">
       <a class="btn btn--light btn--lg" href="#contact">Замовити сайт</a>
       <nav class="footer__nav" aria-label="Нижнє меню">
-        <a href="#konstruktor">Конструктор</a>
         <a href="#services">Послуги й ціни</a>
-        <a href="#work">Роботи</a>
+        <a href="konstruktor/">Конструктор</a>
         <a href="#process">Як я працюю</a>
         <a href="#faq">Питання</a>
+        <a href="#work">Роботи</a>
         <a href="https://t.me/AWDBerd" rel="noopener noreferrer" target="_blank">Telegram</a>
         <a href="en/" hreflang="en" lang="en">English</a>
       </nav>

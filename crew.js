@@ -193,7 +193,7 @@
   const q = (s) => document.querySelector(s);
   const hero = {
     eyebrow: q('.hero .eyebrow'), h1: q('.hero h1'), lead: q('.hero .lead'),
-    actions: q('.hero__actions'), facts: q('.hero__facts'),
+    actions: q('.hero__actions'), facts: q('.hero__facts, .hero__checks'),
     browser: q('.hero .browser') || q('[data-wire="frame"]'), phone: q('.hero .phone')
   };
   // The Ukrainian home has the constructor in place of the laptop + phone and no facts row

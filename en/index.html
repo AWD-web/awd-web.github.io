@@ -26,13 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../konstruktor/konstruktor.css">
   <link rel="stylesheet" href="../home.css">
   <link rel="stylesheet" href="../crew.css">
   <script src="../intro-flag.js"></script>
   <script src="../script.js" defer></script>
-  <script src="../konstruktor/en.js" defer></script>
-  <script src="../konstruktor/konstruktor.js" defer></script>
   <script src="../crew.js" defer></script>
   <script src="../projects/nocta/rig-plus.js" defer></script>
   <script src="../pc3d.js" defer></script>
@@ -50,12 +47,12 @@
       <span class="logo__mark" aria-hidden="true">AWD</span>
     </a>
     <nav class="nav__links" id="menu" aria-label="Main menu">
-      <a href="#work">Work</a>
-      <a href="#konstruktor">Constructor</a>
       <a href="#services">Prices</a>
+      <a href="konstruktor/">Constructor</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
+      <a href="#work">Work</a>
       <a class="btn btn--solid nav__menu-cta" href="#contact">Order a website</a>
     </nav>
     <a class="lang" href="../" hreflang="uk" lang="uk" aria-label="Українська версія сайту">UA</a>
@@ -79,10 +76,8 @@
           <a class="btn btn--solid btn--lg" href="#contact">Order a website</a>
           <a class="link-arrow" href="#work">See my work</a>
         </div>
-        <ul class="hero__facts m-in" aria-label="In short" data-wire="facts">
-          <li><b>from&nbsp;$50</b><span>turnkey landing page</span></li>
-          <li><b>2 years</b><span>building websites</span></li>
-          <li><b>320 px+</b><span>fits any phone screen</span></li>
+        <ul class="hero__checks m-in" aria-label="What you get" data-wire="facts">
+          <li>Fixed price</li><li>You own the site</li><li>SEO included</li><li>A month of small edits for free</li>
         </ul>
       </div>
 
@@ -100,224 +95,17 @@
     </div>
   </section>
 
-  <!-- 2. Works catalogue -->
-  <section class="works surface" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="work-h">My work</h2>
-        <p class="head__lead">Open any of them and scroll. If you like one, press “Get one like it”. All of them are concepts: your business name goes in place of “Your name”. The sites are in Ukrainian.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter works" data-filters>
-        <button type="button" class="chip" data-f="" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-f="place" aria-pressed="false">Places</button>
-        <button type="button" class="chip" data-f="shop" aria-pressed="false">Products &amp; catalogues</button>
-        <button type="button" class="chip" data-f="book" aria-pressed="false">Booking</button>
-        <button type="button" class="chip" data-f="3d" aria-pressed="false">3D</button>
-      </div>
-      <ul class="cards" data-cards aria-live="polite">
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="../projects/nazva-1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-1-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
-            <h3>Your name 1</h3>
-            <p class="card__desc">Dark and premium. Point at a drink on the menu and its photo appears. Type your own name into the logo.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/nazva-1/" target="_blank" rel="noopener" aria-label="Open the website of Your name 1">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=1&amp;c=4" data-preset="s=4&amp;d=1&amp;c=4" aria-label="Build a website like Your name 1">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="../projects/nazva-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-2-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
-            <h3>Your name 2</h3>
-            <p class="card__desc">A black and white magazine. The café name fills the cover, followed by large photos and plenty of air.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/nazva-2/" target="_blank" rel="noopener" aria-label="Open the website of Your name 2">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=4&amp;c=8" data-preset="s=4&amp;d=4&amp;c=8" aria-label="Build a website like Your name 2">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="../projects/nazva-3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-3-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
-            <h3>Your name 3</h3>
-            <p class="card__desc">Soft, with a dark and a light theme. A slider pours milk into the cup, and the drink changes from espresso to latte.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/nazva-3/" target="_blank" rel="noopener" aria-label="Open the website of Your name 3">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=0" data-preset="s=4&amp;d=3&amp;c=0" aria-label="Build a website like Your name 3">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place book 3d">
-          <a class="work-shot" href="../projects/nocta/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nocta-desktop.jpg" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Gaming club</span><span class="card__price">price after a brief</span></p>
-            <h3>Your name 4</h3>
-            <p class="card__desc">Scroll the site and a 3D PC comes apart piece by piece. Guests pick their seat on a floor plan.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/nocta/" target="_blank" rel="noopener" aria-label="Open the website of Your name 4">Open</a>
-              <a class="btn btn--solid" href="#contact" data-like="Your name 4" aria-label="Order a website like Your name 4">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="place">
-          <a class="work-shot" href="../projects/ran/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/ran-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Café</span><span class="card__price">from $90</span></p>
-            <h3>Your name 5</h3>
-            <p class="card__desc">The camera dives into the cup. Guests build their coffee, see the price and show the order to the barista.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/ran/" target="_blank" rel="noopener" aria-label="Open the website of Your name 5">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=1" data-preset="s=4&amp;d=3&amp;c=1" aria-label="Build a website like Your name 5">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="book">
-          <a class="work-shot" href="../projects/hlad/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/hlad-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Cosmetology</span><span class="card__price">from $90</span></p>
-            <h3>Your name 6</h3>
-            <p class="card__desc">Clients pick a part of the face and see the treatment, its length and price. Then they choose a day and time.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/hlad/" target="_blank" rel="noopener" aria-label="Open the website of Your name 6">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=5&amp;d=7&amp;c=4" data-preset="s=5&amp;d=7&amp;c=4" aria-label="Build a website like Your name 6">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop">
-          <a class="work-shot" href="../projects/vechir/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/vechir-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Lamp studio</span><span class="card__price">from $120</span></p>
-            <h3>Your name 7</h3>
-            <p class="card__desc">A slider takes the page from day to evening. Each lamp can be switched on and ordered.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/vechir/" target="_blank" rel="noopener" aria-label="Open the website of Your name 7">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=7&amp;c=4" data-preset="s=3&amp;d=7&amp;c=4" aria-label="Build a website like Your name 7">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop book">
-          <a class="work-shot" href="../projects/vellare/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/vellare-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Car showroom</span><span class="card__price">from $130</span></p>
-            <h3>Your name 8</h3>
-            <p class="card__desc">A car catalogue with a filter, a leasing calculator and test drive booking.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/vellare/" target="_blank" rel="noopener" aria-label="Open the website of Your name 8">Open</a>
-              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=1&amp;c=4" data-preset="s=3&amp;d=1&amp;c=4" aria-label="Build a website like Your name 8">Get one like it</a>
-            </div>
-          </div>
-        </li>
-        <li class="card" data-tags="shop 3d">
-          <a class="work-shot" href="../projects/ripclaw-voltwing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
-          <div class="card__body">
-            <p class="card__top"><span>Your name 9</span><span class="card__price">price after a brief</span></p>
-            <h3>What animations your site can do</h3>
-            <p class="card__desc">A 3D energy drink can spins as you scroll and turns into another. Picking a flavour changes its colour.</p>
-            <div class="card__acts">
-              <a class="btn btn--line" href="../projects/ripclaw-voltwing/" target="_blank" rel="noopener" aria-label="Open the animation example, Your name 9">Open</a>
-              <a class="btn btn--solid" href="#contact" data-like="Your name 9" aria-label="Order a website like Your name 9">Get one like it</a>
-            </div>
-          </div>
-        </li>
-      </ul>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
-    </div>
+  <!-- 2. Numbers -->
+  <section class="nums" aria-label="In short">
+    <ul class="wrap nums__in">
+      <li><b>from $50</b><span>turnkey landing page</span></li>
+      <li><b>1–2 weeks</b><span>a landing page usually takes</span></li>
+      <li><b>2 years</b><span>building websites</span></li>
+      <li><b>320 px+</b><span>fits any phone screen</span></li>
+    </ul>
   </section>
 
-  <!-- 3. Constructor -->
-  <section class="build" id="konstruktor" aria-labelledby="konstr-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="konstr-h">Build your own site</h2>
-        <p class="head__lead">Structure, design, colours. The preview and price change as you go. Then I make it for your business.</p>
-      </div>
-      <div class="konstr konstr--home" data-konstr="home" data-start="s=0&amp;d=7&amp;c=0">
-        <noscript><p class="konstr__off">The constructor needs JavaScript. Or <a href="https://t.me/AWDBerd">message me on Telegram</a>.</p></noscript>
-      </div>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact" data-konstr-order>Order a website</a></p>
-    </div>
-  </section>
-
-  <!-- 4. 3D model -->
-  <section class="spin" aria-labelledby="spin-h">
-    <div class="wrap spin__grid">
-      <div class="spin__text">
-        <h2 id="spin-h">Your product in 3D, right on the site</h2>
-        <p class="head__lead">Rotate the PC with your mouse or finger and change its lighting. This model runs on the website of the “Your name 4” gaming club.</p>
-        <a class="link-arrow" href="../projects/nocta/" target="_blank" rel="noopener">Open the club's website</a>
-      </div>
-      <div class="rig3d">
-        <div class="browser rig3d__frame">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">your-name-4 / 3D PC model</span></div>
-          <div class="rig3d__stage" data-rig>
-            <canvas tabindex="0" role="img" aria-label="3D model of a gaming PC from the Your name 4 club website. Drag or press the arrow keys to rotate it"></canvas>
-            <p class="rig3d__hint" aria-hidden="true">Drag to rotate</p>
-            <p class="rig3d__fallback" hidden>The 3D model did not load in this browser. <a href="../projects/nocta/" target="_blank" rel="noopener">Open the “Your name 4” club website</a> to take a look.</p>
-          </div>
-        </div>
-      </div>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
-    </div>
-  </section>
-
-  <!-- 5. Prices -->
-  <section class="prices surface" id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="services-h">Prices. <span class="muted">Fixed before we start.</span></h2>
-        <p class="head__lead">I give you the price after a short brief, and it stays the same as long as the task does. Half at the start, half after launch.</p>
-      </div>
-      <ul class="plans">
-        <li class="plan">
-          <h3>Landing page</h3>
-          <p class="plan__price">from $50</p>
-          <p class="plan__desc">One page for ads or Instagram.</p>
-          <ul class="plan__list"><li>What you sell and what it costs</li><li>Customer reviews</li><li>Request form</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=0&amp;d=7&amp;c=0" data-preset="s=0&amp;d=7&amp;c=0" aria-label="Build in the constructor: Landing page">Build in the constructor</a>
-        </li>
-        <li class="plan">
-          <h3>Business website</h3>
-          <p class="plan__price">from $75</p>
-          <p class="plan__desc">Several sections about your business.</p>
-          <ul class="plan__list"><li>Services and price list</li><li>Photos of your work, team</li><li>Contacts and booking</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=1&amp;d=7&amp;c=0" data-preset="s=1&amp;d=7&amp;c=0" aria-label="Build in the constructor: Business website">Build in the constructor</a>
-        </li>
-        <li class="plan">
-          <h3>Online store</h3>
-          <p class="plan__price">from $200</p>
-          <p class="plan__desc">A catalogue people order from.</p>
-          <ul class="plan__list"><li>Catalogue with filters</li><li>Cart</li><li>Orders to your email or Telegram</li></ul>
-          <a class="btn btn--line" href="konstruktor/#s=2&amp;d=7&amp;c=0" data-preset="s=2&amp;d=7&amp;c=0" aria-label="Build in the constructor: Online store">Build in the constructor</a>
-        </li>
-      </ul>
-      <ul class="rows">
-        <li class="row row--2">
-          <div class="row__body"><h3>Telegram ordering bot</h3><p>A menu with buttons, a cart, the customer's contact. Orders reach your Telegram around the clock.</p></div>
-          <span class="row__price">$8</span>
-        </li>
-        <li class="row row--2">
-          <div class="row__body"><h3>Improving an existing website</h3><p>New sections, text edits, faster loading, a layout that works on phones.</p></div>
-          <span class="row__price">from $10</span>
-        </li>
-      </ul>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
-    </div>
-  </section>
-
-  <!-- 6. Moment: word-highlight -->
-  <section class="statement" aria-labelledby="statement-h">
-    <div class="wrap">
-      <h2 class="eyebrow eyebrow--light" id="statement-h">What a small business website should do</h2>
-      <p class="statement__text">A person opens your site on a <em>phone,</em> understands in five seconds what you <em>sell</em> and what it <em>costs,</em> and leaves a <em>request</em> within a minute. Everything else is decoration.</p>
-      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
-    </div>
-  </section>
-
-  <!-- 7. Included + tools -->
+  <!-- 3. Included + tools -->
   <section class="included" id="included" aria-labelledby="included-h">
     <div class="wrap">
       <div class="head">
@@ -346,7 +134,67 @@
     </div>
   </section>
 
-  <!-- 8. Process -->
+  <!-- 4. Prices -->
+  <section class="prices surface" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-h">Prices. <span class="muted">Fixed before we start.</span></h2>
+        <p class="head__lead">I give you the price after a short brief, and it stays the same as long as the task does. Half at the start, half after launch.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan">
+          <h3>Landing page</h3>
+          <p class="plan__price">from $50</p>
+          <p class="plan__desc">One page for ads or Instagram.</p>
+          <ul class="plan__list"><li>What you sell and what it costs</li><li>Customer reviews</li><li>Request form</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=0&amp;d=7&amp;c=0" aria-label="Build in the constructor: Landing page">Build in the constructor</a>
+        </li>
+        <li class="plan">
+          <h3>Business website</h3>
+          <p class="plan__price">from $75</p>
+          <p class="plan__desc">Several sections about your business.</p>
+          <ul class="plan__list"><li>Services and price list</li><li>Photos of your work, team</li><li>Contacts and booking</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=1&amp;d=7&amp;c=0" aria-label="Build in the constructor: Business website">Build in the constructor</a>
+        </li>
+        <li class="plan">
+          <h3>Online store</h3>
+          <p class="plan__price">from $200</p>
+          <p class="plan__desc">A catalogue people order from.</p>
+          <ul class="plan__list"><li>Catalogue with filters</li><li>Cart</li><li>Orders to your email or Telegram</li></ul>
+          <a class="btn btn--line" href="konstruktor/#s=2&amp;d=7&amp;c=0" aria-label="Build in the constructor: Online store">Build in the constructor</a>
+        </li>
+      </ul>
+      <ul class="rows">
+        <li class="row row--2">
+          <div class="row__body"><h3>Telegram ordering bot</h3><p>A menu with buttons, a cart, the customer's contact. Orders reach your Telegram around the clock.</p></div>
+          <span class="row__price">$8</span>
+        </li>
+        <li class="row row--2">
+          <div class="row__body"><h3>Improving an existing website</h3><p>New sections, text edits, faster loading, a layout that works on phones.</p></div>
+          <span class="row__price">from $10</span>
+        </li>
+      </ul>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
+    </div>
+  </section>
+
+  <!-- 5. Constructor: the constructor itself lives on its own page, konstruktor/ -->
+  <section class="build" id="konstruktor" aria-labelledby="konstr-h">
+    <div class="wrap build__in">
+      <div class="build__text">
+        <h2 id="konstr-h">Build your own site</h2>
+        <p class="head__lead">Choose the structure, design and colours. You see the site right away, and the price adds up by itself.</p>
+        <ul class="plan__list"><li>10 structures, from a landing page to a store</li><li>10 styles and 10 palettes, or your own colour</li><li>Send me the finished version straight from there</li></ul>
+        <a class="btn btn--solid btn--lg" href="konstruktor/">Open the constructor</a>
+      </div>
+      <a class="browser build__shot" href="konstruktor/" tabindex="-1" aria-hidden="true">
+        <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url">website constructor</span></span>
+        <img src="../assets/img/demos/konstruktor-en.webp" width="1200" height="750" loading="lazy" alt="">
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Process -->
   <section class="process surface" id="process" aria-labelledby="process-h">
     <div class="wrap">
       <div class="head">
@@ -363,8 +211,39 @@
     </div>
   </section>
 
+  <!-- 7. Moment: word-highlight -->
+  <section class="statement" aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 class="eyebrow eyebrow--light" id="statement-h">What a small business website should do</h2>
+      <p class="statement__text">A person opens your site on a <em>phone,</em> understands in five seconds what you <em>sell</em> and what it <em>costs,</em> and leaves a <em>request</em> within a minute. Everything else is decoration.</p>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
+    </div>
+  </section>
+
+  <!-- 8. 3D model -->
+  <section class="spin" aria-labelledby="spin-h">
+    <div class="wrap spin__grid">
+      <div class="spin__text">
+        <h2 id="spin-h">Your product in 3D, right on the site</h2>
+        <p class="head__lead">Rotate the PC with your mouse or finger and change its lighting. This model runs on the website of the “Your name 4” gaming club.</p>
+        <a class="link-arrow" href="../projects/nocta/" target="_blank" rel="noopener">Open the club's website</a>
+      </div>
+      <div class="rig3d">
+        <div class="browser rig3d__frame">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">your-name-4 / 3D PC model</span></div>
+          <div class="rig3d__stage" data-rig>
+            <canvas tabindex="0" role="img" aria-label="3D model of a gaming PC from the Your name 4 club website. Drag or press the arrow keys to rotate it"></canvas>
+            <p class="rig3d__hint" aria-hidden="true">Drag to rotate</p>
+            <p class="rig3d__fallback" hidden>The 3D model did not load in this browser. <a href="../projects/nocta/" target="_blank" rel="noopener">Open the “Your name 4” club website</a> to take a look.</p>
+          </div>
+        </div>
+      </div>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
+    </div>
+  </section>
+
   <!-- 9. About -->
-  <section class="about screen" id="about" aria-labelledby="about-h">
+  <section class="about screen surface" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <div class="about__text">
         <h2 id="about-h">About me</h2>
@@ -397,7 +276,7 @@
   </section>
 
   <!-- 10. FAQ -->
-  <section class="faq screen surface" id="faq" aria-labelledby="faq-h">
+  <section class="faq screen" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq__grid">
       <div class="head head--side">
         <h2 id="faq-h">Questions before you order</h2>
@@ -429,7 +308,147 @@
     </div>
   </section>
 
-  <!-- 11. Contact -->
+  <!-- 11. Works catalogue -->
+  <section class="works surface" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="work-h">My work</h2>
+        <p class="head__lead">Open any of them and scroll. If you like one, press “Get one like it”. All of them are concepts: your business name goes in place of “Your name”. The sites are in Ukrainian.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter works" data-filters>
+        <button type="button" class="chip" data-f="" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-f="place" aria-pressed="false">Places</button>
+        <button type="button" class="chip" data-f="shop" aria-pressed="false">Products &amp; catalogues</button>
+        <button type="button" class="chip" data-f="book" aria-pressed="false">Booking</button>
+        <button type="button" class="chip" data-f="3d" aria-pressed="false">3D</button>
+      </div>
+      <ul class="cards" data-cards aria-live="polite">
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="../projects/nazva-1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-1-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
+            <h3>Your name 1</h3>
+            <p class="card__desc">Dark and premium. Point at a drink on the menu and its photo appears. Type your own name into the logo.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/nazva-1/" target="_blank" rel="noopener" aria-label="Open the website of Your name 1">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=1&amp;c=4" aria-label="Build a website like Your name 1">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="../projects/nazva-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-2-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
+            <h3>Your name 2</h3>
+            <p class="card__desc">A black and white magazine. The café name fills the cover, followed by large photos and plenty of air.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/nazva-2/" target="_blank" rel="noopener" aria-label="Open the website of Your name 2">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=4&amp;c=8" aria-label="Build a website like Your name 2">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="../projects/nazva-3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-3-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Coffee shop</span><span class="card__price">from $90</span></p>
+            <h3>Your name 3</h3>
+            <p class="card__desc">Soft, with a dark and a light theme. A slider pours milk into the cup, and the drink changes from espresso to latte.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/nazva-3/" target="_blank" rel="noopener" aria-label="Open the website of Your name 3">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=0" aria-label="Build a website like Your name 3">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place book 3d">
+          <a class="work-shot" href="../projects/nocta/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nocta-desktop.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Gaming club</span><span class="card__price">price after a brief</span></p>
+            <h3>Your name 4</h3>
+            <p class="card__desc">Scroll the site and a 3D PC comes apart piece by piece. Guests pick their seat on a floor plan.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/nocta/" target="_blank" rel="noopener" aria-label="Open the website of Your name 4">Open</a>
+              <a class="btn btn--solid" href="#contact" data-like="Your name 4" aria-label="Order a website like Your name 4">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="place">
+          <a class="work-shot" href="../projects/ran/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/ran-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Café</span><span class="card__price">from $90</span></p>
+            <h3>Your name 5</h3>
+            <p class="card__desc">The camera dives into the cup. Guests build their coffee, see the price and show the order to the barista.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/ran/" target="_blank" rel="noopener" aria-label="Open the website of Your name 5">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=4&amp;d=3&amp;c=1" aria-label="Build a website like Your name 5">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="book">
+          <a class="work-shot" href="../projects/hlad/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/hlad-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Cosmetology</span><span class="card__price">from $90</span></p>
+            <h3>Your name 6</h3>
+            <p class="card__desc">Clients pick a part of the face and see the treatment, its length and price. Then they choose a day and time.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/hlad/" target="_blank" rel="noopener" aria-label="Open the website of Your name 6">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=5&amp;d=7&amp;c=4" aria-label="Build a website like Your name 6">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop">
+          <a class="work-shot" href="../projects/vechir/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/vechir-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Lamp studio</span><span class="card__price">from $120</span></p>
+            <h3>Your name 7</h3>
+            <p class="card__desc">A slider takes the page from day to evening. Each lamp can be switched on and ordered.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/vechir/" target="_blank" rel="noopener" aria-label="Open the website of Your name 7">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=7&amp;c=4" aria-label="Build a website like Your name 7">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop book">
+          <a class="work-shot" href="../projects/vellare/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/vellare-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Car showroom</span><span class="card__price">from $130</span></p>
+            <h3>Your name 8</h3>
+            <p class="card__desc">A car catalogue with a filter, a leasing calculator and test drive booking.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/vellare/" target="_blank" rel="noopener" aria-label="Open the website of Your name 8">Open</a>
+              <a class="btn btn--solid" href="konstruktor/#s=3&amp;d=1&amp;c=4" aria-label="Build a website like Your name 8">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="shop 3d">
+          <a class="work-shot" href="../projects/ripclaw-voltwing/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/ripclaw-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Your name 9</span><span class="card__price">price after a brief</span></p>
+            <h3>What animations your site can do</h3>
+            <p class="card__desc">A 3D energy drink can spins as you scroll and turns into another. Picking a flavour changes its colour.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/ripclaw-voltwing/" target="_blank" rel="noopener" aria-label="Open the animation example, Your name 9">Open</a>
+              <a class="btn btn--solid" href="#contact" data-like="Your name 9" aria-label="Order a website like Your name 9">Get one like it</a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-tags="book 3d">
+          <a class="work-shot" href="../projects/nazva-11/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/demos/nazva-11-desktop.webp" width="1200" height="750" loading="lazy" alt=""></a>
+          <div class="card__body">
+            <p class="card__top"><span>Planetarium</span><span class="card__price">price after a brief</span></p>
+            <h3>Your name 11</h3>
+            <p class="card__desc">A 3D solar system that keeps turning. Scroll to fly from the Sun to Neptune and spin every planet yourself.</p>
+            <div class="card__acts">
+              <a class="btn btn--line" href="../projects/nazva-11/" target="_blank" rel="noopener" aria-label="Open the website of Your name 11">Open</a>
+              <a class="btn btn--solid" href="#contact" data-like="Your name 11" aria-label="Order a website like Your name 11">Get one like it</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="order"><a class="btn btn--solid btn--lg" href="#contact">Order a website</a></p>
+    </div>
+  </section>
+
+  <!-- 12. Contact -->
   <section class="contact screen" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact__grid">
       <div class="contact__text">
@@ -478,11 +497,11 @@
     <div class="footer__row">
       <a class="btn btn--light btn--lg" href="#contact">Order a website</a>
       <nav class="footer__nav" aria-label="Footer menu">
-        <a href="#konstruktor">Constructor</a>
         <a href="#services">Services &amp; prices</a>
-        <a href="#work">Work</a>
+        <a href="konstruktor/">Constructor</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
+        <a href="#work">Work</a>
         <a href="https://t.me/AWDBerd" rel="noopener noreferrer" target="_blank">Telegram</a>
         <a href="../" hreflang="uk" lang="uk">Українською</a>
       </nav>
